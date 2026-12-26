@@ -1,0 +1,27 @@
+{
+ "id": "k11",
+ "art": "eintrag",
+ "schluessel": "civic_bench_11",
+ "fehler": "",
+ "loesung": "+2,5 % im Text und 0.025 im Skript sind dasselbe.",
+ "falle": "Krumme Zahl, richtig umgerechnet",
+ "skript": [
+  "civic_bench_11 = {",
+  "\tdescription = civic_bench_11_tooltip",
+  "\tmodifier = { ship_speed_mult = 0.025 }",
+  "}"
+ ],
+ "texte": {
+  "english": {
+   "civic_bench_11": "Careful Surveyors",
+   "civic_bench_11_desc": "They measure twice and fly once.",
+   "civic_bench_11_tooltip": "+2.5% Sublight Speed.",
+   "mod_ship_speed_mult": "Sublight Speed"
+  },
+  "german": {
+   "civic_bench_11": "Sorgfältige Vermesser",
+   "civic_bench_11_desc": "Sie messen zweimal und fliegen einmal.",
+   "civic_bench_11_tooltip": "+2,5 % Unterlichtgeschwindigkeit."
+  }
+ }
+}

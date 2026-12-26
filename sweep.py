@@ -39,6 +39,7 @@ AREAS = {"traits": traits, "civics": civics, "councilors": councilors}
 MARK = "GROSSPRÜFUNG"                            # daran erkennt das Debug-Protokoll die Anfrage, siehe gui.complete
 AUTO = "sweep"                                   # Kennzeichen im gespeicherten Fall
 SAYS = ("bestätigt", "widerlegt", "unklar")      # Urteil von Claude zu einem Verdacht
+QUOTE, EXCUSED = "Zitat falsch", "nachweislich falsch"        # warum eine Behauptung der KI nicht zählt
 CHECK = 5                                        # Zeilen je Anfrage an Claude: Es sieht zu jeder selbst in den Dateien nach
 SIZE, MOST = 10, 13                              # Einträge je Häppchen; mehr nur, um Stufen nicht zu trennen
 LINE = re.compile(r"^\W*P\s?(\d+)\W*\|(.+)$", re.M)
@@ -60,7 +61,8 @@ def packs(things: list) -> list[list]:
     return out
 
 
-def prompt(area, world, pack: list) -> str:
+def prompt(area, world, pack: list, language: str = "") -> str:
+    """language: Sprache der Antwort, sonst die der Oberfläche."""
     asked = "\n".join(f"{k}: {question}" for k, (_, question, _) in area.CHECKS.items())
     items = "\n\n".join(f"## P{n}\n{area.tell(world, t)}" for n, t in enumerate(pack, 1))
     return f"""{MARK}: {area.NAME}
@@ -81,7 +83,7 @@ Antworte nur mit Zeilen in dieser Form, für jeden Eintrag mindestens eine, ohne
 P1 | ok
 P2 | A | "wörtliches Zitat" | Grund in höchstens 25 Wörtern
 
-Schreibe jeden Grund {lang.ANSWER_IN[lang.current]}.
+Schreibe jeden Grund {lang.ANSWER_IN[language or lang.current]}.
 
 Die Einträge ({len(pack)}):
 
@@ -96,8 +98,9 @@ def known_name(world, text: str) -> bool:
     return text.strip().lower() in world.low["shown"]
 
 
-def read(area, world, pack: list, answer: str) -> dict[str, list[dict]]:
-    """Schlüssel -> Verdachtsfälle. Wozu nichts Brauchbares dasteht, der Schlüssel fehlt."""
+def read(area, world, pack: list, answer: str, dropped: list | None = None) -> dict[str, list[dict]]:
+    """Schlüssel -> Verdachtsfälle. Wozu nichts Brauchbares dasteht, der Schlüssel fehlt. dropped: bekommt (Schlüssel, Grund) jeder Behauptung, die nicht zählt."""
+    dropped = [] if dropped is None else dropped
     out: dict[str, list[dict]] = {}
     flat = lambda s: " ".join(re.sub(r"[\"„“”`]", "", s).split()).lower()
     for m in LINE.finditer(answer):
@@ -110,9 +113,14 @@ def read(area, world, pack: list, answer: str) -> dict[str, list[dict]]:
         elif letter in area.CHECKS and len(parts) >= 3:
             found = out.setdefault(t.key, [])                # beantwortet ist es, auch wenn die Behauptung gleich durchfällt
             quote, why = parts[1].strip(" \"„“”`"), " ".join(parts[2].split())[:240]
-            if len(flat(quote)) < 4 or flat(quote) not in flat(area.tell(world, t)) or area.excused(world, t, letter):
+            if len(flat(quote)) < 4 or flat(quote) not in flat(area.tell(world, t)):
+                dropped.append((t.key, QUOTE))
+                continue
+            if area.excused(world, t, letter):
+                dropped.append((t.key, EXCUSED))
                 continue
             if GONE.search(why) and any(known_name(world, q) for q in QUOTED.findall(why)):
+                dropped.append((t.key, EXCUSED))
                 continue                                     # „X fehlt“, dabei gibt es X unter einem anderen Schlüssel
             if not any(f["check"] == letter for f in found):
                 found.append({"check": letter, "quote": quote[:200], "why": why})

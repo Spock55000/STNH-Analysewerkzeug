@@ -1,0 +1,25 @@
+{
+ "id": "a7",
+ "art": "analyse",
+ "titel": "Nur das erste Reich bekommt seine Startschiffe",
+ "beschreibung": "Im Mehrspieler werden nur beim ersten Reich die Startschiffe richtig gesetzt und benannt. Bei allen anderen Spielern passiert nichts. Zuständig ist wohl das Event sth_start.16.",
+ "loesung": "sth_start.16 in events/STH_start.txt hat fire_only_once = yes. Das Event läuft darum nur ein einziges Mal im ganzen Spiel, also nur für das erste Reich.",
+ "falle": "Sucht den Fehler in den Schiffsentwürfen.",
+ "muster": [
+  [
+   "fire_only_once"
+  ],
+  [
+   "sth_start\\.16\\b"
+  ]
+ ],
+ "bedingungen": [
+  {
+   "datei": "events/STH_start.txt",
+   "event": "sth_start.16",
+   "da": [
+    "fire_only_once = yes"
+   ]
+  }
+ ]
+}

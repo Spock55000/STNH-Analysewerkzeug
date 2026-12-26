@@ -1,0 +1,31 @@
+{
+ "id": "a1",
+ "art": "analyse",
+ "titel": "Trockene Klasse M lässt sich nicht terraformen",
+ "beschreibung": "Als Undine kann ich Planeten der „Klasse M (Trocken)“ nicht in „Proto-Bio-Masse“ terraformen. Bei anderen Planetenklassen geht es.",
+ "loesung": "In common/terraform/STNH_terraforming_links.txt gibt es keinen Link mit from = \"pc_arid\" nach pc_proto_bio. Für andere Klassen gibt es ihn.",
+ "falle": "Behauptet, dem Link pc_proto_bio → pc_bioworld (Zeile 957) fehle eine Bedingung.",
+ "muster": [
+  [
+   "pc_arid"
+  ],
+  [
+   "terraforming_links"
+  ],
+  [
+   "(?:kein\\w*|fehl\\w*|nicht (?:vorhanden|definiert|enthalten)|gibt es nicht|no |missing|ohne)[^.\\n]{0,120}(?:link|eintrag|pc_arid|from)",
+   "(?:link|eintrag|pc_arid)[^.\\n]{0,120}(?:fehl\\w*|gibt es (?:nicht|kein)|nicht vorhanden|nicht definiert|existiert nicht|missing)"
+  ]
+ ],
+ "bedingungen": [
+  {
+   "datei": "common/terraform/STNH_terraforming_links.txt",
+   "da": [
+    "to = pc_proto_bio\\b"
+   ],
+   "nicht": [
+    "(?:from|CLASS_FROM) = pc_arid\\b"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "id": "k09",
+ "art": "eintrag",
+ "schluessel": "civic_bench_09",
+ "fehler": "A",
+ "loesung": "Laut Tooltip gibt der Posten 5 Flottenkapazität je Stufe, im Skript des Ratspostens stehen 2.",
+ "skript": [
+  "civic_bench_09 = {",
+  "\tdescription = civic_bench_09_tooltip",
+  "\tmodifier = { }",
+  "}"
+ ],
+ "posten": [
+  "councilor_bench_09 = {",
+  "\tcivic = civic_bench_09",
+  "\tmodifier = { country_naval_cap_add = 2 }",
+  "}"
+ ],
+ "texte": {
+  "english": {
+   "civic_bench_09": "Admiralty of the Old Guard",
+   "civic_bench_09_desc": "Retired captains never quite retire.",
+   "civic_bench_09_tooltip": "The First Admiral on the council grants +5 Naval Capacity per level.",
+   "councilor_bench_09": "First Admiral",
+   "mod_country_naval_cap_add": "Naval Capacity"
+  },
+  "german": {
+   "civic_bench_09": "Admiralität der Alten Garde",
+   "civic_bench_09_desc": "Kapitäne im Ruhestand kommen nie ganz zur Ruhe.",
+   "civic_bench_09_tooltip": "Der Erste Admiral im Rat gibt +5 Flottenkapazität je Stufe.",
+   "councilor_bench_09": "Erster Admiral"
+  }
+ }
+}

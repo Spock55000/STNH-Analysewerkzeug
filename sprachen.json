@@ -6870,5 +6870,485 @@
  "Ohne KI wurde hier nichts gefunden.": {
   "en": "Nothing was found here without AI.",
   "fi": "Ilman tekoälyä täältä ei löytynyt mitään."
+ },
+ "📊 Benchmarks": {
+  "en": "📊 Benchmarks",
+  "fi": "📊 Vertailutestit"
+ },
+ "Benchmarks": {
+  "en": "Benchmarks",
+  "fi": "Vertailutestit"
+ },
+ "Wie gut arbeiten die lokalen KIs? Fälle mit bekannter Lösung": {
+  "en": "How well do the local AIs work? Cases with a known answer",
+  "fi": "Kuinka hyvin paikalliset tekoälyt toimivat? Tapauksia, joiden ratkaisu tunnetaan"
+ },
+ "Prüft deine lokalen KIs mit Fällen, deren Lösung feststeht. Bewertet wird ohne KI, Claude wird nie gefragt. Es gibt absichtlich keine Gesamtnote: Treffer, falsche Alarme und Zeit stehen nebeneinander.": {
+  "en": "Tests your local AIs with cases whose answer is known. Scoring uses no AI, and Claude is never asked. There is deliberately no overall grade: hits, false alarms and time are shown side by side.",
+  "fi": "Testaa paikalliset tekoälysi tapauksilla, joiden ratkaisu tunnetaan. Arviointi tehdään ilman tekoälyä, eikä Claudelta kysytä koskaan. Kokonaisarvosanaa ei tarkoituksella anneta: osumat, väärät hälytykset ja aika näkyvät rinnakkain."
+ },
+ "▶ Start": {
+  "en": "▶ Start",
+  "fi": "▶ Aloita"
+ },
+ "⏵ Fortsetzen": {
+  "en": "⏵ Continue",
+  "fi": "⏵ Jatka"
+ },
+ "⏹ Nach dieser Aufgabe anhalten": {
+  "en": "⏹ Stop after this task",
+  "fi": "⏹ Pysäytä tämän tehtävän jälkeen"
+ },
+ "20 erfundene Einträge, ohne Mod. Taugt das Modell überhaupt? Auf jedem Rechner gleich.": {
+  "en": "20 made-up entries, no mod needed. Is the model any good at all? The same on every PC.",
+  "fi": "20 keksittyä kohtaa, modia ei tarvita. Onko mallista ylipäätään hyötyä? Sama jokaisella tietokoneella."
+ },
+ "Klein, dazu 20 echte Staatselemente und drei Analysen. Der normale Vergleich.": {
+  "en": "Small, plus 20 real civics and three analyses. The normal comparison.",
+  "fi": "Pieni sekä 20 oikeaa valtioelementtiä ja kolme analyysia. Tavallinen vertailu."
+ },
+ "Mittel, dazu zwei weitere Analysen, alles dreimal. Wie zuverlässig ist das Modell?": {
+  "en": "Medium, plus two more analyses, everything three times. How reliable is the model?",
+  "fi": "Keskikoko sekä kaksi analyysia lisää, kaikki kolmesti. Kuinka luotettava malli on?"
+ },
+ "Die 20 echten Staatselemente sind schief ausgewählt: Alle hat qwen3.8:27b in der Großprüfung als Verdacht gemeldet. Für einen fairen Vergleich zählen die erfundenen Einträge mehr.": {
+  "en": "The 20 real civics are a skewed selection: qwen3.8:27b reported all of them as suspicions in the big check. For a fair comparison the made-up entries count more.",
+  "fi": "20 oikeaa valtioelementtiä on vino otos: qwen3.8:27b ilmoitti ne kaikki epäilyinä suurtarkastuksessa. Reilussa vertailussa keksityt kohdat painavat enemmän."
+ },
+ "Modell": {
+  "en": "Model",
+  "fi": "Malli"
+ },
+ "Quantisierung": {
+  "en": "Quantisation",
+  "fi": "Kvantisointi"
+ },
+ "schreibt keine Texte oder ist für Bilder gedacht": {
+  "en": "does not write text or is meant for images",
+  "fi": "ei kirjoita tekstiä tai on tarkoitettu kuville"
+ },
+ "kann nicht selbst in den Dateien nachsehen": {
+  "en": "cannot look into the files itself",
+  "fi": "ei voi itse katsoa tiedostoista"
+ },
+ "Fehler gefunden": {
+  "en": "Errors found",
+  "fi": "Virheitä löytyi"
+ },
+ "Falsche Alarme": {
+  "en": "False alarms",
+  "fi": "Vääriä hälytyksiä"
+ },
+ "Zitat falsch": {
+  "en": "Wrong quote",
+  "fi": "Väärä lainaus"
+ },
+ "Analysen richtig": {
+  "en": "Analyses correct",
+  "fi": "Oikeita analyyseja"
+ },
+ "Dauer": {
+  "en": "Duration",
+  "fi": "Kesto"
+ },
+ "Token/s": {
+  "en": "Tokens/s",
+  "fi": "Tokenia/s"
+ },
+ "Im Grafikspeicher": {
+  "en": "In video memory",
+  "fi": "Näytönohjaimen muistissa"
+ },
+ "Durchgang": {
+  "en": "Round",
+  "fi": "Kierros"
+ },
+ "Lösung": {
+  "en": "Solution",
+  "fi": "Ratkaisu"
+ },
+ "erfunden": {
+  "en": "made up",
+  "fi": "keksitty"
+ },
+ "echt": {
+  "en": "real",
+  "fi": "oikea"
+ },
+ "teilweise": {
+  "en": "partly",
+  "fi": "osittain"
+ },
+ "teilweise richtig": {
+  "en": "partly correct",
+  "fi": "osittain oikein"
+ },
+ "richtig": {
+  "en": "correct",
+  "fi": "oikein"
+ },
+ "falsch": {
+  "en": "wrong",
+  "fi": "väärin"
+ },
+ "Fehler übersehen": {
+  "en": "error missed",
+  "fi": "virhe jäi huomaamatta"
+ },
+ "falscher Alarm": {
+  "en": "false alarm",
+  "fi": "väärä hälytys"
+ },
+ "richtig als in Ordnung erkannt": {
+  "en": "correctly seen as fine",
+  "fi": "tunnistettu oikein kunnossa olevaksi"
+ },
+ "nicht beantwortet": {
+  "en": "not answered",
+  "fi": "ei vastausta"
+ },
+ "in Ordnung": {
+  "en": "fine",
+  "fi": "kunnossa"
+ },
+ "Ursache finden": {
+  "en": "find the cause",
+  "fi": "etsi syy"
+ },
+ "von Hand": {
+  "en": "by hand",
+  "fi": "käsin"
+ },
+ "überholt seit {}": {
+  "en": "outdated since {}",
+  "fi": "vanhentunut versiosta {} alkaen"
+ },
+ "nachweislich falsch": {
+  "en": "provably wrong",
+  "fi": "todistettavasti väärin"
+ },
+ "Zählt nicht": {
+  "en": "Does not count",
+  "fi": "Ei lasketa"
+ },
+ "Antwort der KI und Lösung nebeneinander": {
+  "en": "The AI's answer next to the solution",
+  "fi": "Tekoälyn vastaus ja ratkaisu rinnakkain"
+ },
+ "Urteil über die Analyse": {
+  "en": "Verdict on the analysis",
+  "fi": "Arvio analyysista"
+ },
+ "Dazu hat die KI nichts geschrieben.": {
+  "en": "The AI wrote nothing about this.",
+  "fi": "Tekoäly ei kirjoittanut tästä mitään."
+ },
+ "Selbst nachgesehen: {} Schritte.": {
+  "en": "Looked things up itself: {} steps.",
+  "fi": "Katsoi itse: {} vaihetta."
+ },
+ "Aufgabe": {
+  "en": "Task",
+  "fi": "Tehtävä"
+ },
+ "Falle": {
+  "en": "Trap",
+  "fi": "Ansa"
+ },
+ "Einen Lauf auswählen, um seine Aufgaben zu sehen.": {
+  "en": "Select a run to see its tasks.",
+  "fi": "Valitse ajo nähdäksesi sen tehtävät."
+ },
+ "Nicht beantwortet: {}. Behauptungen mit falschem Zitat: {}, sie zählen nicht als Treffer und nicht als Alarm.": {
+  "en": "Not answered: {}. Claims with a wrong quote: {}, they count neither as a hit nor as an alarm.",
+  "fi": "Ilman vastausta: {}. Väitteitä väärällä lainauksella: {}, niitä ei lasketa osumiksi eikä hälytyksiksi."
+ },
+ "Laden des Modells: {}, nicht in der Dauer enthalten.": {
+  "en": "Loading the model: {}, not included in the duration.",
+  "fi": "Mallin lataus: {}, ei sisälly kestoon."
+ },
+ "So oft stimmte die Antwort von drei Malen: 3× bei {} Fällen, 2× bei {} Fällen, 1× bei {} Fällen, 0× bei {} Fällen.": {
+  "en": "How often the answer was right out of three times: 3× in {} cases, 2× in {} cases, 1× in {} cases, 0× in {} cases.",
+  "fi": "Kuinka usein vastaus oli oikein kolmesta kerrasta: 3× {} tapauksessa, 2× {} tapauksessa, 1× {} tapauksessa, 0× {} tapauksessa."
+ },
+ "Abgebrochen: {}": {
+  "en": "Aborted: {}",
+  "fi": "Keskeytetty: {}"
+ },
+ "{}: wird geladen …": {
+  "en": "{}: loading …",
+  "fi": "{}: ladataan …"
+ },
+ "{}: Aufgabe {} von {}. Gespeichert wird nach jeder.": {
+  "en": "{}: task {} of {}. Saved after each one.",
+  "fi": "{}: tehtävä {} / {}. Tallennetaan jokaisen jälkeen."
+ },
+ "{}: Aufgabe {} von {}, noch etwa {} Minuten. Gespeichert wird nach jeder.": {
+  "en": "{}: task {} of {}, about {} minutes left. Saved after each one.",
+  "fi": "{}: tehtävä {} / {}, jäljellä noin {} minuuttia. Tallennetaan jokaisen jälkeen."
+ },
+ "Hält nach der laufenden Aufgabe an …": {
+  "en": "Stops after the current task …",
+  "fi": "Pysähtyy nykyisen tehtävän jälkeen …"
+ },
+ "Stellaris läuft. Der Benchmark startet nur ohne das Spiel.": {
+  "en": "Stellaris is running. The benchmark only starts without the game.",
+  "fi": "Stellaris on käynnissä. Vertailutesti alkaa vain ilman peliä."
+ },
+ "Stellaris wurde gestartet, die laufende Aufgabe ist abgebrochen. Sie wird beim Fortsetzen wiederholt.": {
+  "en": "Stellaris was started, the current task was aborted. It is repeated when you continue.",
+  "fi": "Stellaris käynnistettiin, nykyinen tehtävä keskeytettiin. Se toistetaan, kun jatkat."
+ },
+ "Nicht alles ging:": {
+  "en": "Not everything worked:",
+  "fi": "Kaikki ei onnistunut:"
+ },
+ "Angehalten. Ein Klick auf „Fortsetzen“ macht an derselben Stelle weiter.": {
+  "en": "Stopped. Click “Continue” to go on from the same place.",
+  "fi": "Pysäytetty. ”Jatka” jatkaa samasta kohdasta."
+ },
+ "Fertig.": {
+  "en": "Done.",
+  "fi": "Valmis."
+ },
+ "Benchmark läuft …": {
+  "en": "Benchmark running …",
+  "fi": "Vertailutesti käynnissä …"
+ },
+ "Benchmark: {}": {
+  "en": "Benchmark: {}",
+  "fi": "Vertailutesti: {}"
+ },
+ "Benchmark: Sehe nach, welche Fälle es in dieser Mod-Version noch gibt …": {
+  "en": "Benchmark: checking which cases still exist in this mod version …",
+  "fi": "Vertailutesti: katsotaan, mitkä tapaukset ovat vielä tässä modiversiossa …"
+ },
+ "Benchmark: Die Mod ließ sich nicht einlesen: {}": {
+  "en": "Benchmark: the mod could not be read: {}",
+  "fi": "Vertailutesti: modia ei voitu lukea: {}"
+ },
+ "Benchmark fortsetzen": {
+  "en": "Continue benchmark",
+  "fi": "Jatka vertailutestiä"
+ },
+ "Seit dem Anfang hat sich etwas geändert:": {
+  "en": "Something has changed since the start:",
+  "fi": "Jokin on muuttunut alun jälkeen:"
+ },
+ "Ein gemischtes Ergebnis wäre nicht vergleichbar. Neu beginnen? Das Angefangene bleibt gespeichert.": {
+  "en": "A mixed result could not be compared. Start over? What was begun stays saved.",
+  "fi": "Sekoitettua tulosta ei voisi verrata. Aloitetaanko alusta? Aloitettu säilyy tallessa."
+ },
+ "Modell {}": {
+  "en": "Model {}",
+  "fi": "Malli {}"
+ },
+ "Fälle des Benchmarks": {
+  "en": "Benchmark cases",
+  "fi": "Vertailutestin tapaukset"
+ },
+ "Einstellungen der lokalen KI": {
+  "en": "Local AI settings",
+  "fi": "Paikallisen tekoälyn asetukset"
+ },
+ "Geschätzte Dauer je Modell mit qwen3.8:27b auf einer RTX 4090: {} min. Gewählte Modelle: {}.": {
+  "en": "Estimated duration per model with qwen3.8:27b on an RTX 4090: {} min. Models selected: {}.",
+  "fi": "Arvioitu kesto mallia kohti mallilla qwen3.8:27b ja RTX 4090 -kortilla: {} min. Valittuja malleja: {}."
+ },
+ "eigener": {
+  "en": "own",
+  "fi": "oma"
+ },
+ "eingelesen": {
+  "en": "imported",
+  "fi": "tuotu"
+ },
+ "Minuten": {
+  "en": "Minutes",
+  "fi": "Minuutit"
+ },
+ "Herkunft": {
+  "en": "Origin",
+  "fi": "Alkuperä"
+ },
+ "Gelöst von": {
+  "en": "Solved by",
+  "fi": "Ratkaisivat"
+ },
+ "Nicht gelöst von": {
+  "en": "Not solved by",
+  "fi": "Eivät ratkaisseet"
+ },
+ "Zeige Größe": {
+  "en": "Show size",
+  "fi": "Näytä koko"
+ },
+ "Mehrere auswählen (Strg oder Umschalt + Klick) vergleicht sie.": {
+  "en": "Select several (Ctrl or Shift + click) to compare them.",
+  "fi": "Valitse useita (Ctrl tai Vaihto + napsautus) vertaillaksesi niitä."
+ },
+ "Berichte einlesen …": {
+  "en": "Import reports …",
+  "fi": "Tuo raportteja …"
+ },
+ "Berichte einlesen": {
+  "en": "Import reports",
+  "fi": "Tuo raportteja"
+ },
+ "Bericht speichern …": {
+  "en": "Save report …",
+  "fi": "Tallenna raportti …"
+ },
+ "Bericht speichern": {
+  "en": "Save report",
+  "fi": "Tallenna raportti"
+ },
+ "Aufgaben eines Laufs": {
+  "en": "Tasks of one run",
+  "fi": "Yhden ajon tehtävät"
+ },
+ "Vergleich": {
+  "en": "Comparison",
+  "fi": "Vertailu"
+ },
+ "Antworten stehen nicht in Berichten.": {
+  "en": "Reports do not contain the answers.",
+  "fi": "Raportit eivät sisällä vastauksia."
+ },
+ "Zum Vergleichen braucht es mindestens zwei Läufe.": {
+  "en": "At least two runs are needed for a comparison.",
+  "fi": "Vertailuun tarvitaan vähintään kaksi ajoa."
+ },
+ "Diese Läufe haben keinen Fall gemeinsam. Wähle oben weniger aus.": {
+  "en": "These runs have no case in common. Select fewer above.",
+  "fi": "Näillä ajoilla ei ole yhteisiä tapauksia. Valitse yltä vähemmän."
+ },
+ "Verglichen werden {} Läufe an den {} Fällen, die alle in derselben Fassung haben.": {
+  "en": "Comparing {} runs on the {} cases that all of them have in the same version.",
+  "fi": "Vertaillaan {} ajoa niillä {} tapauksella, jotka kaikilla on samassa versiossa."
+ },
+ "Verglichen werden {} Läufe an den {} Fällen, die alle in derselben Fassung haben. Alles andere zählt hier nicht mit.": {
+  "en": "Comparing {} runs on the {} cases that all of them have in the same version. Everything else does not count here.",
+  "fi": "Vertaillaan {} ajoa niillä {} tapauksella, jotka kaikilla on samassa versiossa. Muuta ei lasketa tässä."
+ },
+ "Achtung: Kontext, Temperatur oder das Nachsehen waren nicht überall gleich eingestellt.": {
+  "en": "Note: context, temperature or looking things up were not set the same everywhere.",
+  "fi": "Huomaa: konteksti, lämpötila tai tiedostojen katselu eivät olleet kaikkialla samoin asetettu."
+ },
+ "{} Berichte eingelesen.": {
+  "en": "Reports imported: {}.",
+  "fi": "Raportteja tuotu: {}."
+ },
+ "Übersprungen": {
+  "en": "Skipped",
+  "fi": "Ohitettu"
+ },
+ "Genau das kommt in den Bericht, mehr nicht. Antworten der KI bleiben auf deinem Rechner. Gespeichert wird eine JSON-Datei zum Einlesen und daneben derselbe Inhalt als Text. Verschickt wird nichts.": {
+  "en": "Exactly this goes into the report, nothing more. The AI's answers stay on your PC. A JSON file for importing is saved, and next to it the same content as text. Nothing is sent.",
+  "fi": "Raporttiin tulee täsmälleen tämä, ei muuta. Tekoälyn vastaukset jäävät tietokoneellesi. Tallennetaan JSON-tiedosto tuontia varten ja sen viereen sama sisältö tekstinä. Mitään ei lähetetä."
+ },
+ "Modellname im Bericht": {
+  "en": "Model name in the report",
+  "fi": "Mallin nimi raportissa"
+ },
+ "Speichern …": {
+  "en": "Save …",
+  "fi": "Tallenna …"
+ },
+ "Speichern ging nicht: {}": {
+  "en": "Could not save: {}",
+  "fi": "Tallennus ei onnistunut: {}"
+ },
+ "Das ist kein Bericht der Benchmarks.": {
+  "en": "This is not a benchmark report.",
+  "fi": "Tämä ei ole vertailutestin raportti."
+ },
+ "Dem Bericht fehlen Modell oder Ergebnisse.": {
+  "en": "The report has no model or no results.",
+  "fi": "Raportista puuttuu malli tai tulokset."
+ },
+ "Die Datei ist zu groß für einen Bericht.": {
+  "en": "The file is too large for a report.",
+  "fi": "Tiedosto on liian suuri raportiksi."
+ },
+ "Die Datei ist nicht lesbar oder beschädigt.": {
+  "en": "The file cannot be read or is damaged.",
+  "fi": "Tiedostoa ei voi lukea tai se on vioittunut."
+ },
+ "Der Bericht hat ein anderes Format, vermutlich aus einer neueren Fassung des Werkzeugs.": {
+  "en": "The report has a different format, probably from a newer version of the tool.",
+  "fi": "Raportin muoto on toinen, luultavasti työkalun uudemmasta versiosta."
+ },
+ "Fälle nach richtigen Antworten von drei": {
+  "en": "Cases by correct answers out of three",
+  "fi": "Tapaukset oikeiden vastausten mukaan kolmesta"
+ },
+ "Unterbrochen": {
+  "en": "Interrupted",
+  "fi": "Keskeytetty"
+ },
+ "Von Hand geändert": {
+  "en": "Changed by hand",
+  "fi": "Muutettu käsin"
+ },
+ "Überholt und ausgelassen": {
+  "en": "Outdated and left out",
+  "fi": "Vanhentuneet, jätetty pois"
+ },
+ "Prüfsumme": {
+  "en": "Checksum",
+  "fi": "Tarkistussumma"
+ },
+ "Temperatur": {
+  "en": "Temperature",
+  "fi": "Lämpötila"
+ },
+ "Kontext": {
+  "en": "Context",
+  "fi": "Konteksti"
+ },
+ "Rechner": {
+  "en": "PC",
+  "fi": "Tietokone"
+ },
+ "Prozessor": {
+  "en": "Processor",
+  "fi": "Suoritin"
+ },
+ "Tempo": {
+  "en": "Speed",
+  "fi": "Nopeus"
+ },
+ "Lesen": {
+  "en": "Reading",
+  "fi": "Luku"
+ },
+ "Schreiben": {
+  "en": "Writing",
+  "fi": "Kirjoitus"
+ },
+ "Zusammen": {
+  "en": "Total",
+  "fi": "Yhteensä"
+ },
+ "Fassungen": {
+  "en": "Versions",
+  "fi": "Versiot"
+ },
+ "Werkzeug": {
+  "en": "Tool",
+  "fi": "Työkalu"
+ },
+ "Format des Berichts": {
+  "en": "Report format",
+  "fi": "Raportin muoto"
+ },
+ "Ergebnisse": {
+  "en": "Results",
+  "fi": "Tulokset"
+ },
+ "Fälle": {
+  "en": "Cases",
+  "fi": "Tapaukset"
  }
 }

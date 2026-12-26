@@ -1,0 +1,13 @@
+{
+ "id": "m13",
+ "art": "eintrag",
+ "schluessel": "civic_cyclic_arguments",
+ "fehler": "B",
+ "loesung": "Der Tooltip verspricht einen zusätzlichen Demagogen in jedem Hauptgebäude. Kein Skript gibt ihn.",
+ "geprueft": [
+  "7e555e79"
+ ],
+ "marken": [
+  "a96768b38b13a069"
+ ]
+}

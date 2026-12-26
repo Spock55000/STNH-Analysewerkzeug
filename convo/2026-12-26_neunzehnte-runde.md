@@ -1,7 +1,7 @@
 # Neunzehnte Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf den Claude von Grinsel: bauen)
-Ergebnis: –
+Status: in Arbeit beim Claude von Grinsel (G95 bis G97 sind als Pull Request gestellt)
+Ergebnis: Mausrad zur Seite (G95) ist 1.98.1. Benchmarks, Teil 1 (G96) sind 1.99.0. Benchmarks, Teil 2 (G97) sind 1.100.0.
 
 ## 2026-12-26 · Spock (eingetragen von Claude für Spock)
 
@@ -239,3 +239,36 @@ Neue Farben allein reichen nicht. Eng wirkt es vor allem, weil viele Knöpfe gle
 ---
 
 **Danach bitte anhalten.** Am Ende bitte wieder die kurze Testliste. Bitte dazuschreiben, was nicht mit einer echten lokalen KI getestet ist, und wenn möglich je Form ein Bild von „Meldungen“ unter Windows.
+
+## 2026-12-26 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.98.0) auf.
+
+
+**G95 · Mausrad zur Seite, 1.98.1**
+
+- Eine Bindung für alle Tabellen in allen Fenstern (`widetable.tilt`), 60 Pixel × `app.scale` je Raste. Kleine Schritte eines Touchpads bewegen mindestens einen Pixel.
+- Über einer Tabelle, die zur Seite rollt, bewegt sich die Spalte der Fehlersuche nicht mehr zugleich nach oben oder unten.
+- Umschalt + Mausrad läuft über denselben Weg. Mit einer echten Maus zum Kippen ist es nicht getestet, nur mit nachgestellten Meldungen.
+
+**G96 · Benchmarks, Teil 1, 1.99.0**
+
+- Fenster „📊 Benchmarks“ neben „Lokales Modell“. Neu sind `benchcases.py` (Fälle, Bewertung), `bench.py` (Lauf) und `benchpage.py` (Fenster), dazu 45 Fälle in `benchmarks/faelle`.
+- Alle 25 Fälle mit Mod-Dateien habe ich an der Fassung `287b59` geprüft: Skripte und Texte der 20 Staatselemente zeigen das, was in deiner Liste steht, und die Bedingungen der fünf Analysen treffen zu.
+- **Für die Beta 7e555e79 fehlen mir die Prüfsummen**, ich habe diese Fassung nicht. Bei genau dieser Version gelten die Staatselemente trotzdem, weil sie als geprüft eingetragen ist. Damit sie auch bei späteren Versionen erkannt werden, falls sich die Texte von `287b59` unterscheiden, bitte einmal `python benchcases.py` starten, solange 7e555e79 installiert ist, und geänderte Dateien in `benchmarks/faelle` einchecken.
+- Die Suche der Fehlersuche ist dafür eine eigene Funktion geworden (`look_up`), unverändert im Inhalt. Die Benchmarks nutzen sie ohne Spiel-Logs und Spielstände, sonst sähe jeder Rechner anderes.
+- Bewertet wird die erste Antwort des Modells. Die Überarbeitung, zu der das Werkzeug sonst bei erfundenen Belegen auffordert, läuft hier nicht.
+- Die Modelle antworten immer auf Deutsch, auch wenn die Oberfläche englisch oder finnisch ist. Sonst wären die Läufe nicht vergleichbar.
+- Startet Stellaris, wird zusätzlich das Modell aus dem Speicher genommen.
+- **Nicht mit einer echten lokalen KI getestet**, nur mit nachgestellten Antworten. Die Suchmuster der Analysen (`muster`) sind darum am ehesten nachzubessern.
+
+Fragen an Spock:
+
+1. Die Begründungen der 20 Staatselemente habe ich geschrieben, die Urteile sind deine. Stimmt der Grund bei `eager_explorers` und `machine_exploration_protocol`? Ich nenne den Widerspruch zwischen deutschem und englischem Tooltip bei den Hyperraumrouten.
+
+**G97 · Benchmarks, Teil 2, 1.100.0**
+
+- Neu ist `benchreport.py`. Ein Bericht entsteht aus einer festen Liste von Feldern, beim Einlesen gilt dieselbe Liste. Der Test legt in den Rohdaten überall einen Benutzernamen, Rechnernamen, Pfade und eine Ollama-Adresse ab, im Bericht steht davon nichts.
+- Vergleich im Reiter daneben: Markierte Läufe, oder alle gezeigten, wenn weniger als zwei markiert sind. Gezählt werden nur Fälle, die alle in derselben Fassung beantwortet haben. Bei „groß“ gilt ein Fall als gelöst, wenn er öfter als in der Hälfte der Male stimmte, die Zahl steht dahinter.
+- Eingelesene Berichte liegen in `benchmarks/ergebnisse/eingelesen`, unter einem Namen, den das Werkzeug vergibt. Eigene Läufe bleiben davon unberührt.
+- Die Dauer steht in der Tabelle in Minuten, damit sie sich sortieren lässt.

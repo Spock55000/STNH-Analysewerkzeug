@@ -1,0 +1,27 @@
+{
+ "id": "k14",
+ "art": "eintrag",
+ "schluessel": "civic_bench_14",
+ "fehler": "",
+ "loesung": "„Halbiert“ und -0.5 sind dasselbe.",
+ "falle": "Ein Wort statt einer Zahl",
+ "skript": [
+  "civic_bench_14 = {",
+  "\tdescription = civic_bench_14_tooltip",
+  "\tmodifier = { pop_resettlement_cost_mult = -0.5 }",
+  "}"
+ ],
+ "texte": {
+  "english": {
+   "civic_bench_14": "People of the Caravans",
+   "civic_bench_14_desc": "Home is where the wagons stop.",
+   "civic_bench_14_tooltip": "Halves the Resettlement Cost.",
+   "mod_pop_resettlement_cost_mult": "Resettlement Cost"
+  },
+  "german": {
+   "civic_bench_14": "Volk der Karawanen",
+   "civic_bench_14_desc": "Zu Hause ist, wo die Wagen halten.",
+   "civic_bench_14_tooltip": "Halbiert die Umsiedlungskosten."
+  }
+ }
+}

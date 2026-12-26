@@ -1,0 +1,45 @@
+{
+ "id": "a6",
+ "art": "analyse",
+ "titel": "Kleine Reiche steigen zu selten auf",
+ "beschreibung": "Beim Spielstart steht, dass ab dem Jahr 60 alle 5 Jahre ein kleines Reich zu einem großen aufsteigen kann (sth_start.1001.k.tooltip). Im Spiel passiert das viel später und viel seltener. Es geht um das Event sth_pulse.7.",
+ "loesung": "Der Text nennt 60 und 5 Jahre. sth_pulse.7 verlangt aber years_passed > 100 und läuft nur alle 10 Jahre, es hängt in common/on_actions/STH_on_actions.txt an on_decade_pulse.",
+ "falle": "Nennt nur eine der beiden Zahlen.",
+ "muster": [
+  [
+   "years_passed\\s*>\\s*100",
+   "\\b100 (?:Jahre|years|vergangen)",
+   "Jahr 100",
+   "über 100"
+  ],
+  [
+   "on_decade_pulse",
+   "(?:alle|every) (?:10|zehn|ten)\\b",
+   "Jahrzehnt",
+   "zehnjährig"
+  ]
+ ],
+ "bedingungen": [
+  {
+   "text": "sth_start.1001.k.tooltip",
+   "da": [
+    "\\b60\\b",
+    "\\b5\\b"
+   ]
+  },
+  {
+   "datei": "events/STH_pulse_events.txt",
+   "event": "sth_pulse.7",
+   "da": [
+    "years_passed = > 100"
+   ]
+  },
+  {
+   "datei": "common/on_actions/STH_on_actions.txt",
+   "block": "on_decade_pulse",
+   "da": [
+    "\\bsth_pulse\\.7\\b"
+   ]
+  }
+ ]
+}

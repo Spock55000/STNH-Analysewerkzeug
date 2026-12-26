@@ -1,0 +1,13 @@
+{
+ "id": "m20",
+ "art": "eintrag",
+ "schluessel": "civic_machine_exploration_protocol",
+ "fehler": "A",
+ "loesung": "Die deutsche Fassung sagt, die Schiffe könnten über Hyperraumrouten reisen. Die englische sagt das Gegenteil: Mit Subraumantrieb geht es dort gerade nicht.",
+ "geprueft": [
+  "7e555e79"
+ ],
+ "marken": [
+  "701ea0d0b1f261d3"
+ ]
+}

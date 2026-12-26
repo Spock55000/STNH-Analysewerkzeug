@@ -1,0 +1,13 @@
+{
+ "id": "m01",
+ "art": "eintrag",
+ "schluessel": "civic_salvager_enclave",
+ "fehler": "",
+ "loesung": "Der Eintrag verspricht nichts: Es gibt weder Beschreibung noch Tooltip.",
+ "geprueft": [
+  "7e555e79"
+ ],
+ "marken": [
+  "36c6c1d8a338c721"
+ ]
+}

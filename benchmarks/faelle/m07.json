@@ -1,0 +1,13 @@
+{
+ "id": "m07",
+ "art": "eintrag",
+ "schluessel": "civic_carpe_diem",
+ "fehler": "B",
+ "loesung": "Der Tooltip verspricht einen zusätzlichen Zeitwissenschaftler in jedem Hauptgebäude. Kein Skript gibt ihn.",
+ "geprueft": [
+  "7e555e79"
+ ],
+ "marken": [
+  "55a649f4e7bc206e"
+ ]
+}

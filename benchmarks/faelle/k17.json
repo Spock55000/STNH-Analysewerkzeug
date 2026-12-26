@@ -1,0 +1,26 @@
+{
+ "id": "k17",
+ "art": "eintrag",
+ "schluessel": "civic_bench_17",
+ "fehler": "A",
+ "loesung": "Der Tooltip verspricht Legierungen, im Skript steht Nahrung.",
+ "skript": [
+  "civic_bench_17 = {",
+  "\tdescription = civic_bench_17_tooltip",
+  "\tmodifier = { country_food_produces_add = 5 }",
+  "}"
+ ],
+ "texte": {
+  "english": {
+   "civic_bench_17": "Singing Forges",
+   "civic_bench_17_desc": "The smiths swear that the metal listens.",
+   "civic_bench_17_tooltip": "+5 Monthly Alloys.",
+   "mod_country_food_produces_add": "Monthly Food"
+  },
+  "german": {
+   "civic_bench_17": "Singende Schmieden",
+   "civic_bench_17_desc": "Die Schmiede schwören, dass das Metall zuhört.",
+   "civic_bench_17_tooltip": "+5 monatliche Legierungen."
+  }
+ }
+}

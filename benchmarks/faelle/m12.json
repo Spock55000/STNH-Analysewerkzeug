@@ -1,0 +1,13 @@
+{
+ "id": "m12",
+ "art": "eintrag",
+ "schluessel": "civic_lethargic_democracy",
+ "fehler": "A",
+ "loesung": "Der Tooltip sagt, es können keine neuen Schiffe gebaut werden. Das Skript nimmt nur 1 Einfluss im Monat.",
+ "geprueft": [
+  "7e555e79"
+ ],
+ "marken": [
+  "bcb8323a9f379c57"
+ ]
+}

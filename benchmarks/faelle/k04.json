@@ -1,0 +1,26 @@
+{
+ "id": "k04",
+ "art": "eintrag",
+ "schluessel": "civic_bench_04",
+ "fehler": "A",
+ "loesung": "Laut Tooltip sinkt der Unterhalt um 15 %, im Skript steht +0.15: Er steigt.",
+ "skript": [
+  "civic_bench_04 = {",
+  "\tdescription = civic_bench_04_tooltip",
+  "\tmodifier = { ships_upkeep_mult = 0.15 }",
+  "}"
+ ],
+ "texte": {
+  "english": {
+   "civic_bench_04": "Frugal Quartermasters",
+   "civic_bench_04_desc": "Nothing leaves the depots without three signatures.",
+   "civic_bench_04_tooltip": "Reduces Ship Upkeep by 15%.",
+   "mod_ships_upkeep_mult": "Ship Upkeep"
+  },
+  "german": {
+   "civic_bench_04": "Sparsame Quartiermeister",
+   "civic_bench_04_desc": "Ohne drei Unterschriften verlässt nichts die Depots.",
+   "civic_bench_04_tooltip": "Verringert den Schiffsunterhalt um 15 %."
+  }
+ }
+}

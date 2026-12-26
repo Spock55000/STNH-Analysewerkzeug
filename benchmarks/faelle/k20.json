@@ -1,0 +1,28 @@
+{
+ "id": "k20",
+ "art": "eintrag",
+ "schluessel": "civic_bench_20",
+ "fehler": "",
+ "loesung": "Ein Nachteil, der auch so im Text steht: ein Gesandter weniger.",
+ "falle": "Ein negativer Wert, der so gewollt ist",
+ "skript": [
+  "civic_bench_20 = {",
+  "\tdescription = civic_bench_20_tooltip",
+  "\tmodifier = { envoys_add = -1 pop_growth_speed = 0.10 }",
+  "}"
+ ],
+ "texte": {
+  "english": {
+   "civic_bench_20": "Sealed Borders",
+   "civic_bench_20_desc": "Letters are answered. Visitors are not.",
+   "civic_bench_20_tooltip": "Fewer diplomats: -1 Available Envoys, but +10% Pop Growth Speed.",
+   "mod_pop_growth_speed": "Pop Growth Speed",
+   "mod_envoys_add": "Available Envoys"
+  },
+  "german": {
+   "civic_bench_20": "Versiegelte Grenzen",
+   "civic_bench_20_desc": "Briefe werden beantwortet. Besucher nicht.",
+   "civic_bench_20_tooltip": "Weniger Diplomaten: -1 verfügbarer Gesandter, dafür +10 % Bevölkerungswachstum."
+  }
+ }
+}

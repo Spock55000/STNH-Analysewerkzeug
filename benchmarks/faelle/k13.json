@@ -1,0 +1,26 @@
+{
+ "id": "k13",
+ "art": "eintrag",
+ "schluessel": "civic_bench_13",
+ "fehler": "A",
+ "loesung": "Der Tooltip nennt +20 Jahre, im Skript stehen 30.",
+ "skript": [
+  "civic_bench_13 = {",
+  "\tdescription = civic_bench_13_tooltip",
+  "\tmodifier = { leader_age = 30 }",
+  "}"
+ ],
+ "texte": {
+  "english": {
+   "civic_bench_13": "Mountain Monasteries",
+   "civic_bench_13_desc": "The air is thin, the soup is thin, the days are long.",
+   "civic_bench_13_tooltip": "+20 years Leader Lifespan.",
+   "mod_leader_age": "Leader Lifespan"
+  },
+  "german": {
+   "civic_bench_13": "Bergklöster",
+   "civic_bench_13_desc": "Die Luft ist dünn, die Suppe ist dünn, die Tage sind lang.",
+   "civic_bench_13_tooltip": "+20 Jahre Lebensspanne der Anführer."
+  }
+ }
+}

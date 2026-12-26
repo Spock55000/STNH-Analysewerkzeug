@@ -1,0 +1,13 @@
+{
+ "id": "m11",
+ "art": "eintrag",
+ "schluessel": "civic_medical_society",
+ "fehler": "B",
+ "loesung": "Der Tooltip verspricht einen zusätzlichen Oberarzt in jedem Hauptgebäude. Kein Skript gibt ihn.",
+ "geprueft": [
+  "7e555e79"
+ ],
+ "marken": [
+  "b957e4b1105155ad"
+ ]
+}

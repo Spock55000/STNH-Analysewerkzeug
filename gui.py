@@ -31,12 +31,14 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
+from types import SimpleNamespace
 from tkinter import ttk, filedialog, font as tkfont, messagebox
 
 import activity
 import aftergame
 import auditpage
 import beginner
+import benchpage
 import bugsearch
 import casefiles
 import caseflow
@@ -89,7 +91,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.98.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.99.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -459,6 +461,10 @@ class Cancelled(Exception):
     """Vom Nutzer abgebrochen."""
 
 
+class NoAnswer(RuntimeError):
+    """Das Modell hat nichts geschrieben."""
+
+
 class App(tk.Tk):
     def __init__(self):
         self.cfg = load_config()
@@ -479,6 +485,7 @@ class App(tk.Tk):
         self._ai_verdict = self._ai_session = ""            # Urteil und Sitzung dieser Anfrage; in den Fall kommen sie erst am Ende
         self.title(f"STNH Werkzeug {VERSION} – Lokalisierung & Fehlersuche")
         self.scale = self.winfo_fpixels("1i") / 96.0
+        widetable.tilt(self, self.scale)
         self.mode = self.cfg["mode"]
         self._busy = False
         self.minsize(int(1000 * self.scale), int(600 * self.scale))
@@ -907,6 +914,7 @@ class App(tk.Tk):
         self.cmb_model.pack(side="right", padx=4)
         ttk.Label(bar, text="Lokales Modell:").pack(side="right")
         tip(ttk.Button(bar, text="↻", width=3, command=self.refresh_engines), "Lokale KI und Claude neu suchen").pack(side="right", padx=4)
+        tip(ttk.Button(bar, text="📊 Benchmarks", command=lambda: benchpage.show(self)), "Wie gut arbeiten die lokalen KIs? Fälle mit bekannter Lösung").pack(side="right", padx=4)
 
         # Verlauf und Debug-Verlauf haben eigene Fenster (logwin.py). Hier unten stehen nur ihre Knöpfe.
         logf = self.log_row = ttk.Frame(self, padding=(10, 0, 10, 6))
@@ -2295,99 +2303,116 @@ class App(tk.Tk):
         if attached and self.case_id(create=False):           # die Kopie: Das Spiel überschreibt Autosaves
             attached = [self.files.copies(self.case_id()).get(str(attached[0]), attached[0])]
 
+        ask = SimpleNamespace(desc=desc, named=named, terms=terms, asked=asked, event_ids=event_ids, text_search=text_search, task_text=task_text, case_title=case_title,
+                              states=states, attached=attached, typos_ok=typos_ok, logs=True)
+
         def work():
             try:
                 self._ensure_index(mod, game)
-                s = self.search
-                ev_hits, ev_part = s.search_events(event_ids, progress=lambda m: self.q.put(("info", m)))
-                s._load_files(lambda m: self.q.put(("info", m)))
-                dbg = bugsearch.find_debug_keys(named, known=lambda k: k in s.defs)
-                keys = chain.resolve_keys(s, named)          # exakt genannte Schlüssel, Schreibweise egal
-                known = {k.lower() for k in keys}
-                dbg = keys + [k for k in dbg if k.lower() not in known]
-                got = precheck.Asked()                       # Namen aus dem Spiel und Varianten; ein Fehler hier darf die Suche nicht verhindern
-                try:
-                    got = precheck.asked(s, self.index, named, case_title)
-                except Exception as exc:  # noqa: BLE001
-                    self.q.put(("info", f"Vorprüfung nicht möglich: {exc}"))
-                varied = {k.lower() for k in got.swaps}      # eine Variante ist kein eigenes Objekt
-                dbg = list(dict.fromkeys([k for k in dbg if k.lower() not in varied or k in s.defs] + got.objects))[:8]
-                self.q.put(("info", "Verfolge Auslösekette …"))
-                ch_hits, ch_part, ch_facts, ch_events = chain.search_chain(s, dbg)
-                obj_hits, obj_part, obj_facts = s.search_objects(dbg)
-                ev_hits += [h for h in ch_hits if h.key not in event_ids] + obj_hits
-                if not chain.is_text_issue(desc, task_text):      # Skript-Auffälligkeiten nur bei Mechanikfehlern
-                    obj_facts = ch_facts + obj_facts
-                ev_part = "\n".join(p for p in (ev_part, ch_part, obj_part) if p)
-                self.q.put(("info", "Suche Anzeigetexte …"))
-                found_by: dict[str, set[str]] = {}
-                loc_hits = s.search_loc(terms, found=found_by) if terms else []
-                if asked:
-                    loc_hits = bugsearch.merge_hits(loc_hits, s.search_loc(asked, found=found_by))
-                if event_ids or obj_hits:             # Event/Objekt steht im Vordergrund, keine doppelten Texte
-                    ev_keys = {h.key for h in ev_hits}
-                    loc_hits = [h for h in loc_hits if h.key not in ev_keys][:8]
-                    if keys and not text_search:      # sonst findet „Benea“ auch „Beneath the Waves“
-                        loc_hits = [h for h in loc_hits if any(k in h.key.lower() for k in known)]
-                script_hits = s.search_script([h.key for h in loc_hits[:10]],
-                                              progress=lambda m: self.q.put(("info", m)), found=found_by) if loc_hits else []
-                # Textabgleich Screenshot <-> Lokalisierung (exakt, ohne KI)
-                entries = []
-                for h in ev_hits + loc_hits:
-                    if h.art == "Text":
-                        for lang in scanner.LANGS:
-                            e = self.index.entries.get(lang, {}).get(h.key)
-                            if e:
-                                entries.append((f"{h.key} ({lang})", e.text))
-                facts = bugsearch.compare_with_screen(desc, entries) + obj_facts
-                pre_part = ""                         # ein Fehler hier darf die Suche nicht verhindern
-                try:
-                    pre_facts, pre_part = precheck.run(s, self.index, dbg, [h.key for h in ev_hits if h.art == "Text"], got,
-                                                       named, chain.is_text_issue(desc, task_text), game, lambda m: self.q.put(("info", m)))
-                    facts = pre_facts + facts
-                except Exception as exc:  # noqa: BLE001
-                    self.q.put(("info", f"Vorprüfung nicht möglich: {exc}"))
-                unknown = []                          # „Meintest du …?“, ein Fehler hier darf die Suche nicht verhindern
-                try:
-                    if self._names is None or self._names.s is not s:
-                        self._names = typos.Names(s, self.index, game)
-                    unknown = typos.look(self._names, f"{case_title}\n{named}", typos_ok)
-                    facts = facts + [typos.finding(t) for t in unknown]
-                except Exception as exc:  # noqa: BLE001
-                    self.q.put(("info", f"Schlüssel nicht prüfbar: {exc}"))
-                self._found_typos = unknown
-                # Spiel-Logs
-                self.q.put(("info", "Durchsuche Logs …"))
-                needles = event_ids + ch_events + dbg + [h.key for h in ev_hits + loc_hits[:6] if h.art in ("Text", "Event")]
-                log_hits = logs.search_logs(Path(self.cfg.get("log_dir", "")), needles)
-                log_part = logs.format_log_hits(log_hits)
-                # Abhängigkeiten der Events dieses Falls; ein Fehler hier darf die Suche nicht verhindern
-                dep_events: list[str] = []
-                try:
-                    ix = self.deps_page.index()
-                    low = {k.lower(): k for k in ix.event_defs}
-                    dep_events = list(dict.fromkeys(low[e.lower()] for e in event_ids + ch_events if e.lower() in low))
-                    ev_part = "\n".join([deps.summary(ix, e) for e in dep_events[:2]] + [ev_part]).strip("\n")
-                except Exception as exc:  # noqa: BLE001
-                    self.q.put(("info", f"Abhängigkeiten nicht lesbar: {exc}"))
-                self._dep_events = dep_events
-                ev_part = "\n\n".join(p for p in (pre_part, ev_part) if p)
-                ctx = bugsearch.build_context_text(desc, loc_hits, script_hits, s, event_part=ev_part,
-                                                   facts=facts, log_part=log_part)
-                log_as_hits = [bugsearch.Hit("Log", h.file, h.text, h.file, h.line, 0) for h in log_hits]
-                saves = None                          # Befunde aus den Spielständen auf den neuen Stand des Falls bringen
-                try:
-                    look = states
-                    if not look and attached and savediff.tech_names(named, mod, game, self.index):
-                        self.q.put(("info", "Sehe im Spielstand nach …"))
-                        look = [savediff.load(attached[0])]
-                    saves = savediff.report(look, named, ctx, mod, game, self.index) if look else None
-                except Exception as exc:  # noqa: BLE001
-                    self.q.put(("info", f"Spielstände konnten nicht ausgewertet werden: {exc}"))
-                self.q.put(("for_case", (case, "bug_done", (ev_hits + loc_hits, script_hits + log_as_hits, ctx, facts, saves))))
+                got, self._found_typos, self._dep_events = self.look_up(ask, game)
+                self.q.put(("for_case", (case, "bug_done", got)))
             except Exception as exc:  # noqa: BLE001
                 self.q.put(("error", f"Suche fehlgeschlagen: {exc}"))
         threading.Thread(target=work, daemon=True).start()
+
+    @staticmethod
+    def plain_ask(desc: str) -> SimpleNamespace:
+        """Suchauftrag nur aus einer Beschreibung: ohne Fall, ohne Spiel-Logs und ohne Spielstände, also auf jedem Rechner gleich."""
+        ids = bugsearch.find_event_ids(desc)
+        found = [t for t in bugsearch.extract_terms(desc) if t.lower() not in {e.lower() for e in ids}]
+        return SimpleNamespace(desc=desc, named=desc, terms=found, asked=[], event_ids=ids, text_search=bool(re.search(r'[„"“»]', desc)), task_text="", case_title="",
+                               states=None, attached=[], typos_ok=[], logs=False)
+
+    def look_up(self, ask: SimpleNamespace, game: Path | None) -> tuple:
+        """Suche im Mod, im Hintergrund und nach _ensure_index. Ergibt (Treffer, Skriptstellen, Kontext für die KI, Befunde, Spielstände), unbekannte Namen, Events."""
+        desc, named, terms, asked, event_ids = ask.desc, ask.named, ask.terms, ask.asked, ask.event_ids
+        text_search, task_text, case_title, states, attached, typos_ok = ask.text_search, ask.task_text, ask.case_title, ask.states, ask.attached, ask.typos_ok
+        mod = self.search.mod_root
+        s = self.search
+        ev_hits, ev_part = s.search_events(event_ids, progress=lambda m: self.q.put(("info", m)))
+        s._load_files(lambda m: self.q.put(("info", m)))
+        dbg = bugsearch.find_debug_keys(named, known=lambda k: k in s.defs)
+        keys = chain.resolve_keys(s, named)          # exakt genannte Schlüssel, Schreibweise egal
+        known = {k.lower() for k in keys}
+        dbg = keys + [k for k in dbg if k.lower() not in known]
+        got = precheck.Asked()                       # Namen aus dem Spiel und Varianten; ein Fehler hier darf die Suche nicht verhindern
+        try:
+            got = precheck.asked(s, self.index, named, case_title)
+        except Exception as exc:  # noqa: BLE001
+            self.q.put(("info", f"Vorprüfung nicht möglich: {exc}"))
+        varied = {k.lower() for k in got.swaps}      # eine Variante ist kein eigenes Objekt
+        dbg = list(dict.fromkeys([k for k in dbg if k.lower() not in varied or k in s.defs] + got.objects))[:8]
+        self.q.put(("info", "Verfolge Auslösekette …"))
+        ch_hits, ch_part, ch_facts, ch_events = chain.search_chain(s, dbg)
+        obj_hits, obj_part, obj_facts = s.search_objects(dbg)
+        ev_hits += [h for h in ch_hits if h.key not in event_ids] + obj_hits
+        if not chain.is_text_issue(desc, task_text):      # Skript-Auffälligkeiten nur bei Mechanikfehlern
+            obj_facts = ch_facts + obj_facts
+        ev_part = "\n".join(p for p in (ev_part, ch_part, obj_part) if p)
+        self.q.put(("info", "Suche Anzeigetexte …"))
+        found_by: dict[str, set[str]] = {}
+        loc_hits = s.search_loc(terms, found=found_by) if terms else []
+        if asked:
+            loc_hits = bugsearch.merge_hits(loc_hits, s.search_loc(asked, found=found_by))
+        if event_ids or obj_hits:             # Event/Objekt steht im Vordergrund, keine doppelten Texte
+            ev_keys = {h.key for h in ev_hits}
+            loc_hits = [h for h in loc_hits if h.key not in ev_keys][:8]
+            if keys and not text_search:      # sonst findet „Benea“ auch „Beneath the Waves“
+                loc_hits = [h for h in loc_hits if any(k in h.key.lower() for k in known)]
+        script_hits = s.search_script([h.key for h in loc_hits[:10]],
+                                      progress=lambda m: self.q.put(("info", m)), found=found_by) if loc_hits else []
+        # Textabgleich Screenshot <-> Lokalisierung (exakt, ohne KI)
+        entries = []
+        for h in ev_hits + loc_hits:
+            if h.art == "Text":
+                for lang in scanner.LANGS:
+                    e = self.index.entries.get(lang, {}).get(h.key)
+                    if e:
+                        entries.append((f"{h.key} ({lang})", e.text))
+        facts = bugsearch.compare_with_screen(desc, entries) + obj_facts
+        pre_part = ""                         # ein Fehler hier darf die Suche nicht verhindern
+        try:
+            pre_facts, pre_part = precheck.run(s, self.index, dbg, [h.key for h in ev_hits if h.art == "Text"], got,
+                                               named, chain.is_text_issue(desc, task_text), game, lambda m: self.q.put(("info", m)))
+            facts = pre_facts + facts
+        except Exception as exc:  # noqa: BLE001
+            self.q.put(("info", f"Vorprüfung nicht möglich: {exc}"))
+        unknown = []                          # „Meintest du …?“, ein Fehler hier darf die Suche nicht verhindern
+        try:
+            if self._names is None or self._names.s is not s:
+                self._names = typos.Names(s, self.index, game)
+            unknown = typos.look(self._names, f"{case_title}\n{named}", typos_ok)
+            facts = facts + [typos.finding(t) for t in unknown]
+        except Exception as exc:  # noqa: BLE001
+            self.q.put(("info", f"Schlüssel nicht prüfbar: {exc}"))
+        # Spiel-Logs
+        self.q.put(("info", "Durchsuche Logs …"))
+        needles = event_ids + ch_events + dbg + [h.key for h in ev_hits + loc_hits[:6] if h.art in ("Text", "Event")]
+        log_hits = logs.search_logs(Path(self.cfg.get("log_dir", "")), needles) if ask.logs else []
+        log_part = logs.format_log_hits(log_hits)
+        # Abhängigkeiten der Events dieses Falls; ein Fehler hier darf die Suche nicht verhindern
+        dep_events: list[str] = []
+        try:
+            ix = self.deps_page.index()
+            low = {k.lower(): k for k in ix.event_defs}
+            dep_events = list(dict.fromkeys(low[e.lower()] for e in event_ids + ch_events if e.lower() in low))
+            ev_part = "\n".join([deps.summary(ix, e) for e in dep_events[:2]] + [ev_part]).strip("\n")
+        except Exception as exc:  # noqa: BLE001
+            self.q.put(("info", f"Abhängigkeiten nicht lesbar: {exc}"))
+        ev_part = "\n\n".join(p for p in (pre_part, ev_part) if p)
+        ctx = bugsearch.build_context_text(desc, loc_hits, script_hits, s, event_part=ev_part,
+                                           facts=facts, log_part=log_part)
+        log_as_hits = [bugsearch.Hit("Log", h.file, h.text, h.file, h.line, 0) for h in log_hits]
+        saves = None                          # Befunde aus den Spielständen auf den neuen Stand des Falls bringen
+        try:
+            look = states
+            if not look and attached and savediff.tech_names(named, mod, game, self.index):
+                self.q.put(("info", "Sehe im Spielstand nach …"))
+                look = [savediff.load(attached[0])]
+            saves = savediff.report(look, named, ctx, mod, game, self.index) if look else None
+        except Exception as exc:  # noqa: BLE001
+            self.q.put(("info", f"Spielstände konnten nicht ausgewertet werden: {exc}"))
+        return (ev_hits + loc_hits, script_hits + log_as_hits, ctx, facts, saves), unknown, dep_events
 
     def _on_bug_done(self, payload):
         loc_hits, script_hits, ctx, facts, saves = payload
@@ -3946,17 +3971,17 @@ class App(tk.Tk):
         threading.Thread(target=work, daemon=True).start()
 
     def _run_ollama(self, prompt: str, model: str, stopped=None, reader: localtools.Reader | None = None,
-                    enough=None) -> str:
-        """Lokale KI fragen. Mit reader darf sie selbst nachsehen, der Gedankengang denkender Modelle kommt nicht in die Antwort."""
+                    enough=None, extra: dict | None = None) -> str:
+        """extra: weitere „options“ für Ollama. Lokale KI fragen. Mit reader darf sie selbst nachsehen, der Gedankengang denkender Modelle kommt nicht in die Antwort."""
         stopped = stopped or (lambda: self._cancel)
         think = ("### Ursache" in prompt or "URTEIL:" in prompt) if "thinking" in self._abilities.get(model, ()) else None
-        answer = localtools.converse(lambda messages, tools, th: self._ollama_turn(messages, model, tools, th, stopped), prompt,
+        answer = localtools.converse(lambda messages, tools, th: self._ollama_turn(messages, model, tools, th, stopped, extra), prompt,
                                      int(self.cfg.get("ollama_num_ctx", 32768)), reader, think,
                                      lambda text: stopped() or self.q.put(("ai_chunk", text)), enough or (lambda answer: True), self._cut)
         if stopped():
             raise Cancelled()
         if not answer and (reader or think):
-            raise RuntimeError("Das Modell hat keine Antwort geschrieben. Bitte noch einmal versuchen oder ein anderes Modell wählen.")
+            raise NoAnswer("Das Modell hat keine Antwort geschrieben. Bitte noch einmal versuchen oder ein anderes Modell wählen.")
         self._usage["gpu"] = self._ollama_gpu_share(model)
         return answer
 
@@ -3968,12 +3993,13 @@ class App(tk.Tk):
 
     LONGEST = 3000                                       # Token je Antwort beim Vorsortieren, Übersetzen und in der Großprüfung
 
-    def _ollama_turn(self, messages: list[dict], model: str, tools: list | None, think: bool | None, stopped) -> dict:
+    def _ollama_turn(self, messages: list[dict], model: str, tools: list | None, think: bool | None, stopped, extra: dict | None = None) -> dict:
         """Eine Anfrage an Ollama. Die Antwort erscheint, während sie entsteht, beim Nachdenken nur ein Hinweis in der Statuszeile."""
         body = {"model": model, "stream": True, "messages": messages, "keep_alive": self.cfg.get("ollama_keep_alive", "3m"),
                 "options": {"num_ctx": int(self.cfg.get("ollama_num_ctx", 32768)), "temperature": 0.2}}
         # Ein Modell, das sich festschreibt, hielte sonst alles Weitere auf. Kurze, feste Antworten brauchen wenig, eine Analyse reichlich
         body["options"]["num_predict"] = self.LONGEST if self._apart else 2 * localtools.ANSWER + (localtools.THINKING if think else 0)
+        body["options"] |= extra or {}
         body |= ({"tools": tools} if tools else {}) | ({} if think is None else {"think": think})
         url = urllib.parse.urlsplit(self.cfg["ollama_url"].rstrip("/") + "/api/chat")
         conn = (http.client.HTTPSConnection if url.scheme == "https" else http.client.HTTPConnection)(url.netloc, timeout=900)
@@ -4017,6 +4043,8 @@ class App(tk.Tk):
                         got["read"] = part.get("prompt_eval_count", 0) or 0
                         got["tokens"] = (part.get("prompt_eval_count", 0) or 0) + (part.get("eval_count", 0) or 0)
                         dur = (part.get("eval_duration", 0) or 0) / 1e9
+                        self._usage["write_s"] = self._usage.get("write_s", 0) + dur
+                        self._usage["read_s"] = self._usage.get("read_s", 0) + (part.get("prompt_eval_duration", 0) or 0) / 1e9
                         if dur > 0:
                             self._usage["tps"] = (part.get("eval_count", 0) or 0) / dur
                         break

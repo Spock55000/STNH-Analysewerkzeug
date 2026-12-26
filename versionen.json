@@ -1,5 +1,37 @@
 [
  {
+  "version": "1.99.0",
+  "datum": "26.12.2026",
+  "de": [
+   "Neu: 📊 Benchmarks neben „Lokales Modell“ prüfen deine lokalen KIs mit Fällen, deren Lösung feststeht, in drei Größen",
+   "Gezeigt werden gefundene Fehler, falsche Alarme, richtige Analysen und Zeit nebeneinander, ohne Gesamtnote und ohne Claude",
+   "Anhalten und fortsetzen geht jederzeit. Startet Stellaris, bricht der Benchmark sofort ab"
+  ],
+  "en": [
+   "New: 📊 Benchmarks next to “Local model” test your local AIs with cases whose answer is known, in three sizes",
+   "Errors found, false alarms, correct analyses and time are shown side by side, with no overall grade and without Claude",
+   "You can stop and continue at any time. If Stellaris starts, the benchmark aborts at once"
+  ],
+  "fi": [
+   "Uutta: 📊 Vertailutestit ”Paikallinen malli” -kohdan vieressä testaavat paikalliset tekoälysi tapauksilla, joiden ratkaisu tunnetaan, kolmessa koossa",
+   "Löydetyt virheet, väärät hälytykset, oikeat analyysit ja aika näkyvät rinnakkain, ilman kokonaisarvosanaa ja ilman Claudea",
+   "Pysäyttää ja jatkaa voi milloin tahansa. Jos Stellaris käynnistyy, testi keskeytyy heti"
+  ]
+ },
+ {
+  "version": "1.98.1",
+  "datum": "26.12.2026",
+  "de": [
+   "Mausrad zur Seite kippen (oder Umschalt + Mausrad): Breite Tabellen rollen jetzt ein ordentliches Stück je Raste statt nur einen Pixel"
+  ],
+  "en": [
+   "Tilting the mouse wheel (or Shift + wheel): wide tables now move a proper distance per notch instead of a single pixel"
+  ],
+  "fi": [
+   "Hiiren rullan kallistus (tai Vaihto + rulla): leveät taulukot liikkuvat nyt kunnolla joka pykälällä eivätkä vain yhtä pikseliä"
+  ]
+ },
+ {
   "version": "1.98.0",
   "datum": "26.12.2026",
   "de": [

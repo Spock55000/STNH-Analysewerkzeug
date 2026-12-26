@@ -1,0 +1,13 @@
+{
+ "id": "m02",
+ "art": "eintrag",
+ "schluessel": "civic_post_apocalyptic_teplan",
+ "fehler": "B",
+ "loesung": "Der Tooltip verspricht die Eigenschaft Talos-Überlebender. Dafür steht beim Eintrag keine Wirkung, und kein Skript fragt danach.",
+ "geprueft": [
+  "7e555e79"
+ ],
+ "marken": [
+  "2ce1e262deac1e36"
+ ]
+}

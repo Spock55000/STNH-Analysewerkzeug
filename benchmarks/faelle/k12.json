@@ -1,0 +1,25 @@
+{
+ "id": "k12",
+ "art": "eintrag",
+ "schluessel": "civic_bench_12",
+ "fehler": "B",
+ "loesung": "Der Tooltip verspricht drei Forschungsschiffe zum Start. Nichts im Skript und kein anderes Skript gibt sie.",
+ "skript": [
+  "civic_bench_12 = {",
+  "\tdescription = civic_bench_12_tooltip",
+  "\tmodifier = { }",
+  "}"
+ ],
+ "texte": {
+  "english": {
+   "civic_bench_12": "Restless Cartographers",
+   "civic_bench_12_desc": "Blank spaces on a map make them nervous.",
+   "civic_bench_12_tooltip": "Start the game with three additional Science Ships."
+  },
+  "german": {
+   "civic_bench_12": "Rastlose Kartografen",
+   "civic_bench_12_desc": "Weiße Flecken auf einer Karte machen sie nervös.",
+   "civic_bench_12_tooltip": "Beginnt das Spiel mit drei zusätzlichen Forschungsschiffen."
+  }
+ }
+}

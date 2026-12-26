@@ -1,0 +1,26 @@
+{
+ "id": "k16",
+ "art": "eintrag",
+ "schluessel": "civic_bench_16",
+ "fehler": "",
+ "loesung": "Text und Skript stimmen überein: +1 Einfluss im Monat.",
+ "skript": [
+  "civic_bench_16 = {",
+  "\tdescription = civic_bench_16_tooltip",
+  "\tmodifier = { country_influence_produces_add = 1 }",
+  "}"
+ ],
+ "texte": {
+  "english": {
+   "civic_bench_16": "Hall of Portraits",
+   "civic_bench_16_desc": "Every ruler since the founding looks down from these walls.",
+   "civic_bench_16_tooltip": "+1 Monthly Influence.",
+   "mod_country_influence_produces_add": "Monthly Influence"
+  },
+  "german": {
+   "civic_bench_16": "Halle der Porträts",
+   "civic_bench_16_desc": "Jeder Herrscher seit der Gründung blickt von diesen Wänden herab.",
+   "civic_bench_16_tooltip": "+1 monatlicher Einfluss."
+  }
+ }
+}

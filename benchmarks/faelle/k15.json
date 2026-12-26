@@ -1,0 +1,26 @@
+{
+ "id": "k15",
+ "art": "eintrag",
+ "schluessel": "civic_bench_15",
+ "fehler": "A",
+ "loesung": "Laut Tooltip steigt die Zufriedenheit, im Skript sinkt sie um 5 %.",
+ "skript": [
+  "civic_bench_15 = {",
+  "\tdescription = civic_bench_15_tooltip",
+  "\tmodifier = { pop_happiness = -0.05 }",
+  "}"
+ ],
+ "texte": {
+  "english": {
+   "civic_bench_15": "Laughing Courts",
+   "civic_bench_15_desc": "A judge who cannot laugh may not judge.",
+   "civic_bench_15_tooltip": "Increases Pop Happiness by 5%.",
+   "mod_pop_happiness": "Pop Happiness"
+  },
+  "german": {
+   "civic_bench_15": "Lachende Gerichte",
+   "civic_bench_15_desc": "Wer nicht lachen kann, darf nicht richten.",
+   "civic_bench_15_tooltip": "Erhöht die Zufriedenheit der Bevölkerung um 5 %."
+  }
+ }
+}

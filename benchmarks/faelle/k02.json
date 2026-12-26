@@ -1,0 +1,27 @@
+{
+ "id": "k02",
+ "art": "eintrag",
+ "schluessel": "civic_bench_02",
+ "fehler": "",
+ "loesung": "-10 % im Text und -0.1 im Skript sind dasselbe.",
+ "falle": "Prozent im Text, Anteil im Skript",
+ "skript": [
+  "civic_bench_02 = {",
+  "\tdescription = civic_bench_02_tooltip",
+  "\tmodifier = { planet_building_cost_mult = -0.1 }",
+  "}"
+ ],
+ "texte": {
+  "english": {
+   "civic_bench_02": "Guild of Masons",
+   "civic_bench_02_desc": "The oldest guild on the homeworld still sets every cornerstone.",
+   "civic_bench_02_tooltip": "-10% Building Cost.",
+   "mod_planet_building_cost_mult": "Building Cost"
+  },
+  "german": {
+   "civic_bench_02": "Gilde der Steinmetze",
+   "civic_bench_02_desc": "Die älteste Gilde der Heimatwelt legt noch immer jeden Grundstein.",
+   "civic_bench_02_tooltip": "-10 % Baukosten."
+  }
+ }
+}

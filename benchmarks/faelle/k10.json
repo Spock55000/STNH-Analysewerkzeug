@@ -1,0 +1,28 @@
+{
+ "id": "k10",
+ "art": "eintrag",
+ "schluessel": "civic_bench_10",
+ "fehler": "",
+ "loesung": "Der Text nennt nur eine von zwei Wirkungen. Das ist normal.",
+ "falle": "Eine Wirkung steht nicht im Text",
+ "skript": [
+  "civic_bench_10 = {",
+  "\tdescription = civic_bench_10_tooltip",
+  "\tmodifier = { planet_amenities_add = 5 pop_growth_speed = 0.05 }",
+  "}"
+ ],
+ "texte": {
+  "english": {
+   "civic_bench_10": "Garden Cities",
+   "civic_bench_10_desc": "No street without trees, no roof without a garden.",
+   "civic_bench_10_tooltip": "+5 Amenities on every planet.",
+   "mod_pop_growth_speed": "Pop Growth Speed",
+   "mod_planet_amenities_add": "Amenities"
+  },
+  "german": {
+   "civic_bench_10": "Gartenstädte",
+   "civic_bench_10_desc": "Keine Straße ohne Bäume, kein Dach ohne Garten.",
+   "civic_bench_10_tooltip": "+5 Annehmlichkeiten auf jedem Planeten."
+  }
+ }
+}

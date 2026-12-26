@@ -81,6 +81,19 @@ def cards() -> list[str]:
         return []
 
 
+def cpu() -> str:
+    """Name des Prozessors, z. B. „AMD Ryzen 9 7950X“."""
+    try:
+        if sys.platform == "win32":
+            import winreg
+            with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"HARDWARE\DESCRIPTION\System\CentralProcessor\0") as k:
+                return " ".join(str(winreg.QueryValueEx(k, "ProcessorNameString")[0]).split())
+        m = re.search(r"^model name\s*:\s*(.+)$", Path("/proc/cpuinfo").read_text(encoding="utf-8", errors="replace"), re.M)
+        return " ".join(m.group(1).split()) if m else ""
+    except (OSError, ValueError):
+        return ""
+
+
 def memory() -> str:
     """Eingebauter Arbeitsspeicher."""
     try:

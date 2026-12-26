@@ -1,0 +1,13 @@
+{
+ "id": "m05",
+ "art": "eintrag",
+ "schluessel": "civic_shroudwalker_enclave",
+ "fehler": "",
+ "loesung": "Der Eintrag verspricht nichts: Es gibt weder Beschreibung noch Tooltip.",
+ "geprueft": [
+  "7e555e79"
+ ],
+ "marken": [
+  "33cadbfe620f5637"
+ ]
+}

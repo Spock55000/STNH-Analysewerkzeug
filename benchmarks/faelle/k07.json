@@ -1,0 +1,25 @@
+{
+ "id": "k07",
+ "art": "eintrag",
+ "schluessel": "civic_bench_07",
+ "fehler": "B",
+ "loesung": "Der Tooltip verspricht schnelleren Schiffbau. Es gibt keinen Modifikator, keinen Ratsposten und kein Skript, das danach fragt.",
+ "skript": [
+  "civic_bench_07 = {",
+  "\tdescription = civic_bench_07_tooltip",
+  "\tmodifier = { }",
+  "}"
+ ],
+ "texte": {
+  "english": {
+   "civic_bench_07": "Shipwright Dynasties",
+   "civic_bench_07_desc": "The same twelve families have laid every keel for nine hundred years.",
+   "civic_bench_07_tooltip": "All Shipyards build ships 20% faster."
+  },
+  "german": {
+   "civic_bench_07": "Dynastien der Schiffbauer",
+   "civic_bench_07_desc": "Seit neunhundert Jahren legen dieselben zwölf Familien jeden Kiel.",
+   "civic_bench_07_tooltip": "Alle Werften bauen Schiffe 20 % schneller."
+  }
+ }
+}

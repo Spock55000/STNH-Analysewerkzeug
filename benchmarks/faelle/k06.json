@@ -1,0 +1,35 @@
+{
+ "id": "k06",
+ "art": "eintrag",
+ "schluessel": "civic_bench_06",
+ "fehler": "",
+ "loesung": "Die Wirkung steht im Ratsposten: 2 Stabilität je Stufe.",
+ "falle": "Das eigene Skript ist leer, die Wirkung steht im Ratsposten",
+ "skript": [
+  "civic_bench_06 = {",
+  "\tdescription = civic_bench_06_tooltip",
+  "\tmodifier = { }",
+  "}"
+ ],
+ "posten": [
+  "councilor_bench_06 = {",
+  "\tcivic = civic_bench_06",
+  "\tmodifier = { planet_stability_add = 2 }",
+  "}"
+ ],
+ "texte": {
+  "english": {
+   "civic_bench_06": "Council of Mediators",
+   "civic_bench_06_desc": "No quarrel is too small to be heard.",
+   "civic_bench_06_tooltip": "The Chief Mediator on the council raises Stability by 2 per level.",
+   "councilor_bench_06": "Chief Mediator",
+   "mod_planet_stability_add": "Stability"
+  },
+  "german": {
+   "civic_bench_06": "Rat der Schlichter",
+   "civic_bench_06_desc": "Kein Streit ist zu klein, um gehört zu werden.",
+   "civic_bench_06_tooltip": "Der Oberste Schlichter im Rat erhöht die Stabilität um 2 je Stufe.",
+   "councilor_bench_06": "Oberster Schlichter"
+  }
+ }
+}

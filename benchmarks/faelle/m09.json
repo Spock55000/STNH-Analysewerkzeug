@@ -1,0 +1,13 @@
+{
+ "id": "m09",
+ "art": "eintrag",
+ "schluessel": "civic_circle_of_elders",
+ "fehler": "B",
+ "loesung": "Der Tooltip verspricht einen zusätzlichen Ältesten in jedem Hauptgebäude. Kein Skript gibt ihn.",
+ "geprueft": [
+  "7e555e79"
+ ],
+ "marken": [
+  "6259a9cbafc01c0d"
+ ]
+}

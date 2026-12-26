@@ -1,0 +1,13 @@
+{
+ "id": "m10",
+ "art": "eintrag",
+ "schluessel": "civic_prophet_2",
+ "fehler": "A",
+ "loesung": "Der Tooltip verspricht 0.5 Einigkeit auf Farmen, Museen und Monumenten. Das Skript ändert nur Umsiedlungskosten und Armeeunterhalt.",
+ "geprueft": [
+  "7e555e79"
+ ],
+ "marken": [
+  "03e18ef13531342a"
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "id": "k01",
+ "art": "eintrag",
+ "schluessel": "civic_bench_01",
+ "fehler": "A",
+ "loesung": "Der Tooltip verspricht +10 %, im Skript steht 0.05, also +5 %.",
+ "skript": [
+  "civic_bench_01 = {",
+  "\tdescription = civic_bench_01_tooltip",
+  "\tmodifier = { all_technology_research_speed = 0.05 }",
+  "}"
+ ],
+ "texte": {
+  "english": {
+   "civic_bench_01": "Open Laboratories",
+   "civic_bench_01_desc": "Every citizen may walk into a laboratory and ask questions.",
+   "civic_bench_01_tooltip": "+10% Research Speed.",
+   "mod_all_technology_research_speed": "Research Speed"
+  },
+  "german": {
+   "civic_bench_01": "Offene Labore",
+   "civic_bench_01_desc": "Jeder Bürger darf ein Labor betreten und Fragen stellen.",
+   "civic_bench_01_tooltip": "+10 % Forschungsgeschwindigkeit."
+  }
+ }
+}

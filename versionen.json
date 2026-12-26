@@ -1,5 +1,69 @@
 [
  {
+  "version": "1.101.0",
+  "datum": "26.12.2026",
+  "de": [
+   "Neues Aussehen: zwei Formen „Eckig“ und „Rund“ und zwei Farben „Sternentag“ und „Sternennacht“, unter ⚙ Einstellungen frei kombinierbar. Wer das Werkzeug schon hat, behält sein Aussehen",
+   "Bei „Eckig“ und „Rund“: Kopfzeile mit Mod- und Spielversion, der wichtigste Knopf in Orange, der Status in „Meldungen“ als farbiges Schild"
+  ],
+  "en": [
+   "New look: two shapes “Square” and “Round” and two colours “Starry Day” and “Starry Night”, freely combined under ⚙ Settings. If you already have the tool, it keeps its look",
+   "With “Square” and “Round”: a header with mod and game version, the most important button in orange, the status in “Reports” as a coloured label"
+  ],
+  "fi": [
+   "Uusi ulkoasu: kaksi muotoa ”Kulmikas” ja ”Pyöreä” sekä kaksi väriä ”Tähtipäivä” ja ”Tähtiyö”, vapaasti yhdisteltävissä kohdassa ⚙ Asetukset. Jos työkalu on jo käytössä, sen ulkoasu säilyy",
+   "Muodoissa ”Kulmikas” ja ”Pyöreä”: otsikkopalkki, jossa modin ja pelin versio, tärkein painike oranssina ja ilmoitusten tila värillisenä kylttinä"
+  ]
+ },
+ {
+  "version": "1.100.0",
+  "datum": "26.12.2026",
+  "de": [
+   "Benchmarks: Mehrere Läufe vergleichen, mit Balken und je Fall, wer ihn gelöst hat",
+   "Berichte speichern und einlesen. Vor dem Speichern siehst du alles, was hineinkommt; Namen, Pfade und Antworten der KI sind nie dabei"
+  ],
+  "en": [
+   "Benchmarks: compare several runs, with bars and, for each case, who solved it",
+   "Save and import reports. Before saving you see everything that goes in; names, paths and AI answers are never included"
+  ],
+  "fi": [
+   "Vertailutestit: vertaa useita ajoja, palkeilla ja tapauksittain, kuka ratkaisi sen",
+   "Tallenna ja tuo raportteja. Ennen tallennusta näet kaiken, mitä niihin tulee; nimiä, polkuja tai tekoälyn vastauksia ei ole koskaan mukana"
+  ]
+ },
+ {
+  "version": "1.99.0",
+  "datum": "26.12.2026",
+  "de": [
+   "Neu: 📊 Benchmarks neben „Lokales Modell“ prüfen deine lokalen KIs mit Fällen, deren Lösung feststeht, in drei Größen",
+   "Gezeigt werden gefundene Fehler, falsche Alarme, richtige Analysen und Zeit nebeneinander, ohne Gesamtnote und ohne Claude",
+   "Anhalten und fortsetzen geht jederzeit. Startet Stellaris, bricht der Benchmark sofort ab"
+  ],
+  "en": [
+   "New: 📊 Benchmarks next to “Local model” test your local AIs with cases whose answer is known, in three sizes",
+   "Errors found, false alarms, correct analyses and time are shown side by side, with no overall grade and without Claude",
+   "You can stop and continue at any time. If Stellaris starts, the benchmark aborts at once"
+  ],
+  "fi": [
+   "Uutta: 📊 Vertailutestit ”Paikallinen malli” -kohdan vieressä testaavat paikalliset tekoälysi tapauksilla, joiden ratkaisu tunnetaan, kolmessa koossa",
+   "Löydetyt virheet, väärät hälytykset, oikeat analyysit ja aika näkyvät rinnakkain, ilman kokonaisarvosanaa ja ilman Claudea",
+   "Pysäyttää ja jatkaa voi milloin tahansa. Jos Stellaris käynnistyy, testi keskeytyy heti"
+  ]
+ },
+ {
+  "version": "1.98.1",
+  "datum": "26.12.2026",
+  "de": [
+   "Mausrad zur Seite kippen (oder Umschalt + Mausrad): Breite Tabellen rollen jetzt ein ordentliches Stück je Raste statt nur einen Pixel"
+  ],
+  "en": [
+   "Tilting the mouse wheel (or Shift + wheel): wide tables now move a proper distance per notch instead of a single pixel"
+  ],
+  "fi": [
+   "Hiiren rullan kallistus (tai Vaihto + rulla): leveät taulukot liikkuvat nyt kunnolla joka pykälällä eivätkä vain yhtä pikseliä"
+  ]
+ },
+ {
   "version": "1.98.0",
   "datum": "26.12.2026",
   "de": [

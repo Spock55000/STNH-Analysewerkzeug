@@ -1,0 +1,13 @@
+{
+ "id": "m19",
+ "art": "eintrag",
+ "schluessel": "civic_convergent_evolution",
+ "fehler": "",
+ "loesung": "Die gemischte Bevölkerung zum Start steht in einer anderen Datei, die die KI hier nicht sieht.",
+ "geprueft": [
+  "7e555e79"
+ ],
+ "marken": [
+  "8cfd1e640a56c891"
+ ]
+}

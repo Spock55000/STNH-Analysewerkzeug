@@ -1,0 +1,30 @@
+{
+ "id": "k08",
+ "art": "eintrag",
+ "schluessel": "civic_bench_08",
+ "fehler": "",
+ "loesung": "Ein anderes Skript fragt nach dem Staatselement. Die Entscheidung steht dort.",
+ "falle": "Der Text nennt etwas, das nicht im eigenen Skript steht",
+ "skript": [
+  "civic_bench_08 = {",
+  "\tdescription = civic_bench_08_tooltip",
+  "\tmodifier = { country_trust_growth = 0.1 }",
+  "}"
+ ],
+ "fragt": [
+  "common/decisions/bench_decisions.txt"
+ ],
+ "texte": {
+  "english": {
+   "civic_bench_08": "Festival of Lamps",
+   "civic_bench_08_desc": "Once a year every window on every world is lit.",
+   "civic_bench_08_tooltip": "Unlocks the Festival of Lamps planetary decision.",
+   "mod_country_trust_growth": "Trust Growth"
+  },
+  "german": {
+   "civic_bench_08": "Fest der Lampen",
+   "civic_bench_08_desc": "Einmal im Jahr leuchtet auf jeder Welt jedes Fenster.",
+   "civic_bench_08_tooltip": "Schaltet die planetare Entscheidung „Fest der Lampen“ frei."
+  }
+ }
+}

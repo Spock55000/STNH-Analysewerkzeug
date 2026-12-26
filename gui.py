@@ -31,12 +31,14 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
+from types import SimpleNamespace
 from tkinter import ttk, filedialog, font as tkfont, messagebox
 
 import activity
 import aftergame
 import auditpage
 import beginner
+import benchpage
 import bugsearch
 import casefiles
 import caseflow
@@ -63,6 +65,7 @@ import savediff
 import loclang
 import logpage
 import logwin
+import look
 import logs
 import pages
 import places
@@ -89,7 +92,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.98.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.101.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -119,7 +122,8 @@ DEFAULTS = {
         "beta-orga & debug": "orion1988", "discord": "carré"},
     "claude_timeout_s": 600,
     "claude_timeout_complex_s": 1800,   # Haken „Komplexes Thema“
-    "theme": "black",            # light, lightgray, gray, black, blue
+    "theme": "black",            # Farbe und Form, siehe look.py
+    "form": "classic",
     "lang": "de",                # Oberfläche: de, en (britisch), fi
 }
 
@@ -157,27 +161,6 @@ KAT_EN = {
     "Job": "Job", "Traditionskategorie": "Tradition category", "Übersetzung": "Translation", "Datei": "File",
 }
 
-# Farbdesigns. „Schwarz“ ist das frühere Dunkel. DARK: Titelleiste und Zeilenfarben in der dunklen Fassung
-THEME_NAMES = {"light": "Hell", "lightgray": "Hellgrau", "gray": "Grau", "black": "Schwarz", "blue": "Dunkelblau"}
-DARK = ("gray", "black", "blue")
-THEMES = {
-    "light": dict(bg="#f3f3f3", fg="#1b1b1b", field="#ffffff", border="#c8c8c8", sel="#cce4ff",
-                  selfg="#000000", head="#e6e6e6", muted="#555555", accent="#1f4e79", hit="#ffe08a",
-                  ok="#1e7e34", bad="#a71d2a", warn="#b35900", button="#e4e4e4", active="#d6d6d6"),
-    "lightgray": dict(bg="#d2d5d8", fg="#141414", field="#e3e5e8", border="#a5aab0", sel="#a6caf0",
-                      selfg="#000000", head="#c4c8cc", muted="#41454a", accent="#123f66", hit="#ffd766",
-                      ok="#125220", bad="#8a1220", warn="#713700", button="#c2c6ca", active="#b1b6bb"),
-    "gray": dict(bg="#3a3c40", fg="#f1f1f1", field="#46494e", border="#5f636a", sel="#4a6d99",
-                 selfg="#ffffff", head="#4c4f55", muted="#c3c6cb", accent="#a3cfff", hit="#776400",
-                 ok="#7ee08d", bad="#ffaba6", warn="#f4c377", button="#50545a", active="#5f646c"),
-    "black": dict(bg="#1e1f22", fg="#e3e3e3", field="#2b2d31", border="#3b3d44", sel="#3d5a80",
-                  selfg="#ffffff", head="#2f3136", muted="#a0a0a0", accent="#79b8ff", hit="#6b5a00",
-                  ok="#3fb950", bad="#f85149", warn="#e3a33a", button="#33353b", active="#40434a"),
-    "blue": dict(bg="#0b1424", fg="#dfe7f3", field="#121e33", border="#26385a", sel="#27528a",
-                 selfg="#ffffff", head="#172642", muted="#93a4bf", accent="#7db7ff", hit="#5c5200",
-                 ok="#45c463", bad="#ff7b74", warn="#e8ad4c", button="#1a2b4a", active="#25395f"),
-}
-
 
 # --------------------------------------------------------------------------
 # Hilfsfunktionen
@@ -196,13 +179,16 @@ def load_config() -> dict:
         cfg.pop("dark", None)
     except FileNotFoundError:
         cfg["mode"] = "anfaenger"                       # erster Start
+        cfg["theme"], cfg["form"] = "starnight", look.ROUND
         cfg["ask_edition"] = len(locate.editions(locate.documents())) > 1      # beide Fassungen da: einmal fragen
     except (OSError, ValueError):
         pass
     if cfg["mode"] not in MODES:
         cfg["mode"] = "experte"
-    if cfg["theme"] not in THEMES:
+    if cfg["theme"] not in look.THEMES:
         cfg["theme"] = DEFAULTS["theme"]
+    if cfg["form"] not in look.FORMS:
+        cfg["form"] = look.CLASSIC
     cfg.update(locate.settings(cfg))                    # sucht nur Ordner, die es unter dem eingetragenen Pfad nicht gibt
     return cfg
 
@@ -459,6 +445,10 @@ class Cancelled(Exception):
     """Vom Nutzer abgebrochen."""
 
 
+class NoAnswer(RuntimeError):
+    """Das Modell hat nichts geschrieben."""
+
+
 class App(tk.Tk):
     def __init__(self):
         self.cfg = load_config()
@@ -479,6 +469,7 @@ class App(tk.Tk):
         self._ai_verdict = self._ai_session = ""            # Urteil und Sitzung dieser Anfrage; in den Fall kommen sie erst am Ende
         self.title(f"STNH Werkzeug {VERSION} – Lokalisierung & Fehlersuche")
         self.scale = self.winfo_fpixels("1i") / 96.0
+        widetable.tilt(self, self.scale)
         self.mode = self.cfg["mode"]
         self._busy = False
         self.minsize(int(1000 * self.scale), int(600 * self.scale))
@@ -537,6 +528,7 @@ class App(tk.Tk):
             self.style.theme_use("clam")
         except tk.TclError:
             pass
+        self.look, self.header = look.Look(self), look.Header(self)
         self._build()
         self.apply_theme()
         self._mark_language()
@@ -660,6 +652,7 @@ class App(tk.Tk):
         self.cfg["lang"] = lang.current
         save_config(self.cfg)
         self._mark_language()
+        self.header.show(self._header_line())
         self.cmb_reviewer.configure(values=[tr(x) for x in self.REVIEWERS])
         self.cmb_reviewer.current(self.REVIEWERS.index(rev))
         tables.relabel()
@@ -728,76 +721,16 @@ class App(tk.Tk):
     # ======================================================================
     @property
     def pal(self) -> dict:
-        return THEMES[self.cfg["theme"]]
+        return look.THEMES[self.cfg["theme"]]
 
     @property
     def dark(self) -> bool:
-        return self.cfg["theme"] in DARK
+        return self.cfg["theme"] in look.DARK
 
     def apply_theme(self):
-        p, s = self.pal, self.style
-        f_ui, f_bold = ("Segoe UI", 10), ("Segoe UI", 10, "bold")
-        self.configure(bg=p["bg"])
-        s.configure(".", background=p["bg"], foreground=p["fg"], fieldbackground=p["field"], font=f_ui,
-                    bordercolor=p["border"], lightcolor=p["bg"], darkcolor=p["bg"], troughcolor=p["field"],
-                    selectbackground=p["sel"], selectforeground=p["selfg"], insertcolor=p["fg"])
-        s.configure("TFrame", background=p["bg"])
-        s.configure("TLabel", background=p["bg"], foreground=p["fg"])
-        s.configure("Muted.TLabel", foreground=p["muted"])
-        s.configure("Hint.TLabel", foreground=p["muted"], background=p["field"])   # Platzhalter in Eingabefeldern
-        s.configure("Head.TLabel", font=f_bold, foreground=p["accent"])
-        s.configure("Step.TLabel", font=f_bold, foreground=p["accent"], padding=(0, 1))
-        s.configure("NextStep.TLabel", font=f_bold, foreground=p["bg"], background=p["accent"], padding=(6, 1))
-        s.configure("Title.TLabel", font=("Segoe UI", 16, "bold"))
-        s.configure("Badge.TLabel", font=f_bold, padding=(8, 2))
-        s.configure("TButton", background=p["button"], foreground=p["fg"], bordercolor=p["border"],
-                    lightcolor=p["button"], darkcolor=p["button"], padding=(10, 4), focuscolor=p["button"])
-        s.map("TButton", background=[("disabled", p["bg"]), ("active", p["active"])],
-              foreground=[("disabled", p["muted"])])
-        s.configure("Small.TButton", font=("Segoe UI", 8), padding=(int(8 * self.scale), int(1 * self.scale)))
-        s.configure("SmallBad.TButton", font=("Segoe UI", 8, "bold"), padding=(int(8 * self.scale), int(1 * self.scale)), foreground=p["bad"])
-        s.configure("Accent.TButton", font=f_bold)
-        s.configure("Touch.TButton", font=("Segoe UI", 13, "bold"), padding=(int(12 * self.scale), int(16 * self.scale)))      # auch mit dem Finger zu treffen
-        s.configure("TouchOn.TButton", font=("Segoe UI", 13, "bold"), padding=(int(12 * self.scale), int(16 * self.scale)), background=p["sel"], foreground=p["selfg"])
-        s.map("TouchOn.TButton", background=[("active", p["sel"])])
-        s.configure(touch.BAR, arrowsize=int(30 * self.scale))
-        s.configure("Touch.Treeview", rowheight=int(36 * self.scale), font=("Segoe UI", 11))
-        s.configure("TMenubutton", background=p["button"], foreground=p["fg"], bordercolor=p["border"], arrowcolor=p["fg"],
-                    lightcolor=p["button"], darkcolor=p["button"], padding=(10, 4))
-        s.map("TMenubutton", background=[("active", p["active"])])
-        s.configure("TCheckbutton", background=p["bg"], foreground=p["fg"], indicatorbackground=p["field"],
-                    indicatorforeground=p["fg"], indicatorsize=int(13 * self.scale))
-        s.map("TCheckbutton", background=[("active", p["bg"])],
-              indicatorbackground=[("selected", p["sel"]), ("active", p["active"])])
-        s.configure("TEntry", fieldbackground=p["field"], foreground=p["fg"], insertcolor=p["fg"])
-        s.configure("TCombobox", fieldbackground=p["field"], foreground=p["fg"], background=p["button"],
-                    arrowcolor=p["fg"])
-        s.map("TCombobox", fieldbackground=[("readonly", p["field"])], foreground=[("readonly", p["fg"])])
-        self.option_add("*TCombobox*Listbox.background", p["field"])
-        self.option_add("*TCombobox*Listbox.foreground", p["fg"])
-        self.option_add("*TCombobox*Listbox.selectBackground", p["sel"])
-        s.configure("Treeview", background=p["field"], fieldbackground=p["field"], foreground=p["fg"],
-                    rowheight=int(24 * self.scale), bordercolor=p["border"])
-        s.map("Treeview", background=[("selected", p["sel"])], foreground=[("selected", p["selfg"])])
-        s.configure("Treeview.Heading", background=p["head"], foreground=p["fg"], font=f_bold,
-                    bordercolor=p["border"], lightcolor=p["head"], darkcolor=p["head"])
-        s.map("Treeview.Heading", background=[("active", p["active"])])
-        s.configure("TNotebook", background=p["bg"], bordercolor=p["border"], tabmargins=(2, 4, 2, 0))
-        s.configure("TNotebook.Tab", background=p["head"], foreground=p["muted"], padding=(14, 5),
-                    bordercolor=p["border"], lightcolor=p["head"])
-        s.map("TNotebook.Tab", background=[("selected", p["field"])], foreground=[("selected", p["fg"])])
-        s.configure("Big.TNotebook.Tab", font=f_bold, padding=(18, 7))
-        s.configure("TPanedwindow", background=p["bg"])
-        s.configure("Grip.TFrame", background=p["border"])
-        self.column.canvas.configure(bg=p["bg"])
-        s.configure("Sash", sashthickness=int(6 * self.scale), gripcount=0, background=p["border"])
-        for orient in ("Vertical", "Horizontal"):
-            s.configure(f"{orient}.TScrollbar", background=p["button"], troughcolor=p["bg"],
-                        bordercolor=p["bg"], arrowcolor=p["fg"], lightcolor=p["button"], darkcolor=p["button"])
-            s.map(f"{orient}.TScrollbar", background=[("disabled", p["bg"]), ("active", p["active"])],
-                  arrowcolor=[("disabled", p["border"])])
-        s.configure("TProgressbar", background=p["accent"], troughcolor=p["field"])
-
+        p = self.pal
+        self.look.apply()
+        self.header.show(self._header_line())
         for lb in getattr(self, "texts_extra", []):
             lb.configure(bg=p["field"], fg=p["fg"], selectbackground=p["sel"], selectforeground=p["selfg"])
         for t in self.texts:
@@ -825,6 +758,7 @@ class App(tk.Tk):
         self.glance_box.show(self.glance_box.data)
         if hasattr(self, "cases_page"):
             self.cases_page.dots.later()
+            self.cases_page.pills.later()
         self._show_mod()
         self._relabel_settings()
         for w in self._widgets(self):                        # schon einmal geöffnete Auswahllisten
@@ -834,6 +768,11 @@ class App(tk.Tk):
         for win in [self] + [w for w in self.winfo_children() if isinstance(w, tk.Toplevel)]:
             self._dark_titlebar(win)
         self._on_engines(getattr(self, "_engines", ([], False)))
+
+    def _header_line(self) -> str:
+        """Fassung, Mod- und Spielversion für die Kopfzeile."""
+        mod, game = pages.rp.mod_hash(read_beta_version(Path(self.cfg["mod_root"]))), pages.rp.game_version(Path(self.cfg["game_root"]))
+        return " · ".join(x for x in (f"{tr('Beta') if self.edition == locate.BETA else tr('Öffentliche Fassung')} {mod}" if mod else "", f"Stellaris {game}" if game else "") if x)
 
     @classmethod
     def _widgets(cls, w):
@@ -854,8 +793,9 @@ class App(tk.Tk):
         except (AttributeError, OSError):
             pass
 
-    def set_theme(self, name: str):
-        self.cfg["theme"] = name
+    def set_theme(self, name: str = "", form: str = ""):
+        """Farbe, Form oder beides."""
+        self.cfg["theme"], self.cfg["form"] = name or self.cfg["theme"], form or self.cfg["form"]
         save_config(self.cfg)
         self.apply_theme()
         self.report_page.preview()                           # Ampel und Hinweise tragen ihre Farbe selbst
@@ -907,6 +847,7 @@ class App(tk.Tk):
         self.cmb_model.pack(side="right", padx=4)
         ttk.Label(bar, text="Lokales Modell:").pack(side="right")
         tip(ttk.Button(bar, text="↻", width=3, command=self.refresh_engines), "Lokale KI und Claude neu suchen").pack(side="right", padx=4)
+        tip(ttk.Button(bar, text="📊 Benchmarks", command=lambda: benchpage.show(self)), "Wie gut arbeiten die lokalen KIs? Fälle mit bekannter Lösung").pack(side="right", padx=4)
 
         # Verlauf und Debug-Verlauf haben eigene Fenster (logwin.py). Hier unten stehen nur ihre Knöpfe.
         logf = self.log_row = ttk.Frame(self, padding=(10, 0, 10, 6))
@@ -961,7 +902,7 @@ class App(tk.Tk):
         self.main.bind("<<NotebookTabChanged>>", lambda e: self._tab_changed())
 
     def _textbox(self, parent, height=20, mono=True) -> tk.Text:
-        frame = ttk.Frame(parent)
+        frame = self.look.frame(parent)
         t = tk.Text(frame, wrap="word", font=("Consolas", 10) if mono else ("Segoe UI", 10), height=height,
                     relief="flat", padx=8, pady=6, undo=True, borderwidth=0)
         sb = ttk.Scrollbar(frame, orient="vertical", command=t.yview)
@@ -974,7 +915,7 @@ class App(tk.Tk):
 
     def _tree(self, parent, cols, sort: bool = True, wide: bool = True) -> ttk.Treeview:
         """wide=False: ohne waagerechten Rollbalken, die Spalten schrumpfen mit dem Fenster."""
-        frame = ttk.Frame(parent)
+        frame = self.look.frame(parent)
         tree = ttk.Treeview(frame, columns=[c[0] for c in cols], show="headings", selectmode="extended")
         for cid, title, width, stretch in cols:
             tree.heading(cid, text=title)
@@ -1343,7 +1284,7 @@ class App(tk.Tk):
         if self._settings and self._settings.winfo_exists():
             self._settings.lift()
             return
-        self._settings = settings.Settings(self, THEME_NAMES)
+        self._settings = settings.Settings(self)
         self._dark_titlebar(self._settings)
 
     def _relabel_settings(self):
@@ -1376,6 +1317,7 @@ class App(tk.Tk):
         if key in ("mod_root", "game_root"):
             self.index = self.search = None                  # gelesene Dateien gehören zum alten Ordner
             self.version = ""
+            self.header.show(self._header_line())
             self.check_mod_version()
             self._refresh_loc_langs()
             if key == "mod_root":
@@ -2295,99 +2237,116 @@ class App(tk.Tk):
         if attached and self.case_id(create=False):           # die Kopie: Das Spiel überschreibt Autosaves
             attached = [self.files.copies(self.case_id()).get(str(attached[0]), attached[0])]
 
+        ask = SimpleNamespace(desc=desc, named=named, terms=terms, asked=asked, event_ids=event_ids, text_search=text_search, task_text=task_text, case_title=case_title,
+                              states=states, attached=attached, typos_ok=typos_ok, logs=True)
+
         def work():
             try:
                 self._ensure_index(mod, game)
-                s = self.search
-                ev_hits, ev_part = s.search_events(event_ids, progress=lambda m: self.q.put(("info", m)))
-                s._load_files(lambda m: self.q.put(("info", m)))
-                dbg = bugsearch.find_debug_keys(named, known=lambda k: k in s.defs)
-                keys = chain.resolve_keys(s, named)          # exakt genannte Schlüssel, Schreibweise egal
-                known = {k.lower() for k in keys}
-                dbg = keys + [k for k in dbg if k.lower() not in known]
-                got = precheck.Asked()                       # Namen aus dem Spiel und Varianten; ein Fehler hier darf die Suche nicht verhindern
-                try:
-                    got = precheck.asked(s, self.index, named, case_title)
-                except Exception as exc:  # noqa: BLE001
-                    self.q.put(("info", f"Vorprüfung nicht möglich: {exc}"))
-                varied = {k.lower() for k in got.swaps}      # eine Variante ist kein eigenes Objekt
-                dbg = list(dict.fromkeys([k for k in dbg if k.lower() not in varied or k in s.defs] + got.objects))[:8]
-                self.q.put(("info", "Verfolge Auslösekette …"))
-                ch_hits, ch_part, ch_facts, ch_events = chain.search_chain(s, dbg)
-                obj_hits, obj_part, obj_facts = s.search_objects(dbg)
-                ev_hits += [h for h in ch_hits if h.key not in event_ids] + obj_hits
-                if not chain.is_text_issue(desc, task_text):      # Skript-Auffälligkeiten nur bei Mechanikfehlern
-                    obj_facts = ch_facts + obj_facts
-                ev_part = "\n".join(p for p in (ev_part, ch_part, obj_part) if p)
-                self.q.put(("info", "Suche Anzeigetexte …"))
-                found_by: dict[str, set[str]] = {}
-                loc_hits = s.search_loc(terms, found=found_by) if terms else []
-                if asked:
-                    loc_hits = bugsearch.merge_hits(loc_hits, s.search_loc(asked, found=found_by))
-                if event_ids or obj_hits:             # Event/Objekt steht im Vordergrund, keine doppelten Texte
-                    ev_keys = {h.key for h in ev_hits}
-                    loc_hits = [h for h in loc_hits if h.key not in ev_keys][:8]
-                    if keys and not text_search:      # sonst findet „Benea“ auch „Beneath the Waves“
-                        loc_hits = [h for h in loc_hits if any(k in h.key.lower() for k in known)]
-                script_hits = s.search_script([h.key for h in loc_hits[:10]],
-                                              progress=lambda m: self.q.put(("info", m)), found=found_by) if loc_hits else []
-                # Textabgleich Screenshot <-> Lokalisierung (exakt, ohne KI)
-                entries = []
-                for h in ev_hits + loc_hits:
-                    if h.art == "Text":
-                        for lang in scanner.LANGS:
-                            e = self.index.entries.get(lang, {}).get(h.key)
-                            if e:
-                                entries.append((f"{h.key} ({lang})", e.text))
-                facts = bugsearch.compare_with_screen(desc, entries) + obj_facts
-                pre_part = ""                         # ein Fehler hier darf die Suche nicht verhindern
-                try:
-                    pre_facts, pre_part = precheck.run(s, self.index, dbg, [h.key for h in ev_hits if h.art == "Text"], got,
-                                                       named, chain.is_text_issue(desc, task_text), game, lambda m: self.q.put(("info", m)))
-                    facts = pre_facts + facts
-                except Exception as exc:  # noqa: BLE001
-                    self.q.put(("info", f"Vorprüfung nicht möglich: {exc}"))
-                unknown = []                          # „Meintest du …?“, ein Fehler hier darf die Suche nicht verhindern
-                try:
-                    if self._names is None or self._names.s is not s:
-                        self._names = typos.Names(s, self.index, game)
-                    unknown = typos.look(self._names, f"{case_title}\n{named}", typos_ok)
-                    facts = facts + [typos.finding(t) for t in unknown]
-                except Exception as exc:  # noqa: BLE001
-                    self.q.put(("info", f"Schlüssel nicht prüfbar: {exc}"))
-                self._found_typos = unknown
-                # Spiel-Logs
-                self.q.put(("info", "Durchsuche Logs …"))
-                needles = event_ids + ch_events + dbg + [h.key for h in ev_hits + loc_hits[:6] if h.art in ("Text", "Event")]
-                log_hits = logs.search_logs(Path(self.cfg.get("log_dir", "")), needles)
-                log_part = logs.format_log_hits(log_hits)
-                # Abhängigkeiten der Events dieses Falls; ein Fehler hier darf die Suche nicht verhindern
-                dep_events: list[str] = []
-                try:
-                    ix = self.deps_page.index()
-                    low = {k.lower(): k for k in ix.event_defs}
-                    dep_events = list(dict.fromkeys(low[e.lower()] for e in event_ids + ch_events if e.lower() in low))
-                    ev_part = "\n".join([deps.summary(ix, e) for e in dep_events[:2]] + [ev_part]).strip("\n")
-                except Exception as exc:  # noqa: BLE001
-                    self.q.put(("info", f"Abhängigkeiten nicht lesbar: {exc}"))
-                self._dep_events = dep_events
-                ev_part = "\n\n".join(p for p in (pre_part, ev_part) if p)
-                ctx = bugsearch.build_context_text(desc, loc_hits, script_hits, s, event_part=ev_part,
-                                                   facts=facts, log_part=log_part)
-                log_as_hits = [bugsearch.Hit("Log", h.file, h.text, h.file, h.line, 0) for h in log_hits]
-                saves = None                          # Befunde aus den Spielständen auf den neuen Stand des Falls bringen
-                try:
-                    look = states
-                    if not look and attached and savediff.tech_names(named, mod, game, self.index):
-                        self.q.put(("info", "Sehe im Spielstand nach …"))
-                        look = [savediff.load(attached[0])]
-                    saves = savediff.report(look, named, ctx, mod, game, self.index) if look else None
-                except Exception as exc:  # noqa: BLE001
-                    self.q.put(("info", f"Spielstände konnten nicht ausgewertet werden: {exc}"))
-                self.q.put(("for_case", (case, "bug_done", (ev_hits + loc_hits, script_hits + log_as_hits, ctx, facts, saves))))
+                got, self._found_typos, self._dep_events = self.look_up(ask, game)
+                self.q.put(("for_case", (case, "bug_done", got)))
             except Exception as exc:  # noqa: BLE001
                 self.q.put(("error", f"Suche fehlgeschlagen: {exc}"))
         threading.Thread(target=work, daemon=True).start()
+
+    @staticmethod
+    def plain_ask(desc: str) -> SimpleNamespace:
+        """Suchauftrag nur aus einer Beschreibung: ohne Fall, ohne Spiel-Logs und ohne Spielstände, also auf jedem Rechner gleich."""
+        ids = bugsearch.find_event_ids(desc)
+        found = [t for t in bugsearch.extract_terms(desc) if t.lower() not in {e.lower() for e in ids}]
+        return SimpleNamespace(desc=desc, named=desc, terms=found, asked=[], event_ids=ids, text_search=bool(re.search(r'[„"“»]', desc)), task_text="", case_title="",
+                               states=None, attached=[], typos_ok=[], logs=False)
+
+    def look_up(self, ask: SimpleNamespace, game: Path | None) -> tuple:
+        """Suche im Mod, im Hintergrund und nach _ensure_index. Ergibt (Treffer, Skriptstellen, Kontext für die KI, Befunde, Spielstände), unbekannte Namen, Events."""
+        desc, named, terms, asked, event_ids = ask.desc, ask.named, ask.terms, ask.asked, ask.event_ids
+        text_search, task_text, case_title, states, attached, typos_ok = ask.text_search, ask.task_text, ask.case_title, ask.states, ask.attached, ask.typos_ok
+        mod = self.search.mod_root
+        s = self.search
+        ev_hits, ev_part = s.search_events(event_ids, progress=lambda m: self.q.put(("info", m)))
+        s._load_files(lambda m: self.q.put(("info", m)))
+        dbg = bugsearch.find_debug_keys(named, known=lambda k: k in s.defs)
+        keys = chain.resolve_keys(s, named)          # exakt genannte Schlüssel, Schreibweise egal
+        known = {k.lower() for k in keys}
+        dbg = keys + [k for k in dbg if k.lower() not in known]
+        got = precheck.Asked()                       # Namen aus dem Spiel und Varianten; ein Fehler hier darf die Suche nicht verhindern
+        try:
+            got = precheck.asked(s, self.index, named, case_title)
+        except Exception as exc:  # noqa: BLE001
+            self.q.put(("info", f"Vorprüfung nicht möglich: {exc}"))
+        varied = {k.lower() for k in got.swaps}      # eine Variante ist kein eigenes Objekt
+        dbg = list(dict.fromkeys([k for k in dbg if k.lower() not in varied or k in s.defs] + got.objects))[:8]
+        self.q.put(("info", "Verfolge Auslösekette …"))
+        ch_hits, ch_part, ch_facts, ch_events = chain.search_chain(s, dbg)
+        obj_hits, obj_part, obj_facts = s.search_objects(dbg)
+        ev_hits += [h for h in ch_hits if h.key not in event_ids] + obj_hits
+        if not chain.is_text_issue(desc, task_text):      # Skript-Auffälligkeiten nur bei Mechanikfehlern
+            obj_facts = ch_facts + obj_facts
+        ev_part = "\n".join(p for p in (ev_part, ch_part, obj_part) if p)
+        self.q.put(("info", "Suche Anzeigetexte …"))
+        found_by: dict[str, set[str]] = {}
+        loc_hits = s.search_loc(terms, found=found_by) if terms else []
+        if asked:
+            loc_hits = bugsearch.merge_hits(loc_hits, s.search_loc(asked, found=found_by))
+        if event_ids or obj_hits:             # Event/Objekt steht im Vordergrund, keine doppelten Texte
+            ev_keys = {h.key for h in ev_hits}
+            loc_hits = [h for h in loc_hits if h.key not in ev_keys][:8]
+            if keys and not text_search:      # sonst findet „Benea“ auch „Beneath the Waves“
+                loc_hits = [h for h in loc_hits if any(k in h.key.lower() for k in known)]
+        script_hits = s.search_script([h.key for h in loc_hits[:10]],
+                                      progress=lambda m: self.q.put(("info", m)), found=found_by) if loc_hits else []
+        # Textabgleich Screenshot <-> Lokalisierung (exakt, ohne KI)
+        entries = []
+        for h in ev_hits + loc_hits:
+            if h.art == "Text":
+                for lang in scanner.LANGS:
+                    e = self.index.entries.get(lang, {}).get(h.key)
+                    if e:
+                        entries.append((f"{h.key} ({lang})", e.text))
+        facts = bugsearch.compare_with_screen(desc, entries) + obj_facts
+        pre_part = ""                         # ein Fehler hier darf die Suche nicht verhindern
+        try:
+            pre_facts, pre_part = precheck.run(s, self.index, dbg, [h.key for h in ev_hits if h.art == "Text"], got,
+                                               named, chain.is_text_issue(desc, task_text), game, lambda m: self.q.put(("info", m)))
+            facts = pre_facts + facts
+        except Exception as exc:  # noqa: BLE001
+            self.q.put(("info", f"Vorprüfung nicht möglich: {exc}"))
+        unknown = []                          # „Meintest du …?“, ein Fehler hier darf die Suche nicht verhindern
+        try:
+            if self._names is None or self._names.s is not s:
+                self._names = typos.Names(s, self.index, game)
+            unknown = typos.look(self._names, f"{case_title}\n{named}", typos_ok)
+            facts = facts + [typos.finding(t) for t in unknown]
+        except Exception as exc:  # noqa: BLE001
+            self.q.put(("info", f"Schlüssel nicht prüfbar: {exc}"))
+        # Spiel-Logs
+        self.q.put(("info", "Durchsuche Logs …"))
+        needles = event_ids + ch_events + dbg + [h.key for h in ev_hits + loc_hits[:6] if h.art in ("Text", "Event")]
+        log_hits = logs.search_logs(Path(self.cfg.get("log_dir", "")), needles) if ask.logs else []
+        log_part = logs.format_log_hits(log_hits)
+        # Abhängigkeiten der Events dieses Falls; ein Fehler hier darf die Suche nicht verhindern
+        dep_events: list[str] = []
+        try:
+            ix = self.deps_page.index()
+            low = {k.lower(): k for k in ix.event_defs}
+            dep_events = list(dict.fromkeys(low[e.lower()] for e in event_ids + ch_events if e.lower() in low))
+            ev_part = "\n".join([deps.summary(ix, e) for e in dep_events[:2]] + [ev_part]).strip("\n")
+        except Exception as exc:  # noqa: BLE001
+            self.q.put(("info", f"Abhängigkeiten nicht lesbar: {exc}"))
+        ev_part = "\n\n".join(p for p in (pre_part, ev_part) if p)
+        ctx = bugsearch.build_context_text(desc, loc_hits, script_hits, s, event_part=ev_part,
+                                           facts=facts, log_part=log_part)
+        log_as_hits = [bugsearch.Hit("Log", h.file, h.text, h.file, h.line, 0) for h in log_hits]
+        saves = None                          # Befunde aus den Spielständen auf den neuen Stand des Falls bringen
+        try:
+            look = states
+            if not look and attached and savediff.tech_names(named, mod, game, self.index):
+                self.q.put(("info", "Sehe im Spielstand nach …"))
+                look = [savediff.load(attached[0])]
+            saves = savediff.report(look, named, ctx, mod, game, self.index) if look else None
+        except Exception as exc:  # noqa: BLE001
+            self.q.put(("info", f"Spielstände konnten nicht ausgewertet werden: {exc}"))
+        return (ev_hits + loc_hits, script_hits + log_as_hits, ctx, facts, saves), unknown, dep_events
 
     def _on_bug_done(self, payload):
         loc_hits, script_hits, ctx, facts, saves = payload
@@ -3307,7 +3266,7 @@ class App(tk.Tk):
         note, c = self.activity.note, self.cfg
         note("Start", f"Werkzeug {VERSION}, Python {sys.version.split()[0]}, Tk {self.tk.call('info', 'patchlevel')}, {self.report_page.system_here()}")
         note("Start", f"Mod-Version {pages.rp.mod_hash(self.version) or '?'} ({'öffentliche Fassung' if self.edition == locate.PUBLIC else 'Beta'}), Ordner {c['mod_root']}")
-        note("Start", f"Stufe {MODES[self.mode]}, Sprache {lang.current}, Design {c['theme']}")
+        note("Start", f"Stufe {MODES[self.mode]}, Sprache {lang.current}, Design {c['theme']}, {c['form']}")
         note("Start", f"lokales Modell {c['ollama_model']}, Bildmodell {c.get('vision_model', '')}, Gegenprüfung {'an' if self.var_review.get() else 'aus'}, "
                       f"Prüfer {self.reviewer()}")
         for i, (x, y, right, bottom, main) in enumerate(winhelp.monitors(), 1):
@@ -3946,17 +3905,17 @@ class App(tk.Tk):
         threading.Thread(target=work, daemon=True).start()
 
     def _run_ollama(self, prompt: str, model: str, stopped=None, reader: localtools.Reader | None = None,
-                    enough=None) -> str:
-        """Lokale KI fragen. Mit reader darf sie selbst nachsehen, der Gedankengang denkender Modelle kommt nicht in die Antwort."""
+                    enough=None, extra: dict | None = None) -> str:
+        """extra: weitere „options“ für Ollama. Lokale KI fragen. Mit reader darf sie selbst nachsehen, der Gedankengang denkender Modelle kommt nicht in die Antwort."""
         stopped = stopped or (lambda: self._cancel)
         think = ("### Ursache" in prompt or "URTEIL:" in prompt) if "thinking" in self._abilities.get(model, ()) else None
-        answer = localtools.converse(lambda messages, tools, th: self._ollama_turn(messages, model, tools, th, stopped), prompt,
+        answer = localtools.converse(lambda messages, tools, th: self._ollama_turn(messages, model, tools, th, stopped, extra), prompt,
                                      int(self.cfg.get("ollama_num_ctx", 32768)), reader, think,
                                      lambda text: stopped() or self.q.put(("ai_chunk", text)), enough or (lambda answer: True), self._cut)
         if stopped():
             raise Cancelled()
         if not answer and (reader or think):
-            raise RuntimeError("Das Modell hat keine Antwort geschrieben. Bitte noch einmal versuchen oder ein anderes Modell wählen.")
+            raise NoAnswer("Das Modell hat keine Antwort geschrieben. Bitte noch einmal versuchen oder ein anderes Modell wählen.")
         self._usage["gpu"] = self._ollama_gpu_share(model)
         return answer
 
@@ -3968,12 +3927,13 @@ class App(tk.Tk):
 
     LONGEST = 3000                                       # Token je Antwort beim Vorsortieren, Übersetzen und in der Großprüfung
 
-    def _ollama_turn(self, messages: list[dict], model: str, tools: list | None, think: bool | None, stopped) -> dict:
+    def _ollama_turn(self, messages: list[dict], model: str, tools: list | None, think: bool | None, stopped, extra: dict | None = None) -> dict:
         """Eine Anfrage an Ollama. Die Antwort erscheint, während sie entsteht, beim Nachdenken nur ein Hinweis in der Statuszeile."""
         body = {"model": model, "stream": True, "messages": messages, "keep_alive": self.cfg.get("ollama_keep_alive", "3m"),
                 "options": {"num_ctx": int(self.cfg.get("ollama_num_ctx", 32768)), "temperature": 0.2}}
         # Ein Modell, das sich festschreibt, hielte sonst alles Weitere auf. Kurze, feste Antworten brauchen wenig, eine Analyse reichlich
         body["options"]["num_predict"] = self.LONGEST if self._apart else 2 * localtools.ANSWER + (localtools.THINKING if think else 0)
+        body["options"] |= extra or {}
         body |= ({"tools": tools} if tools else {}) | ({} if think is None else {"think": think})
         url = urllib.parse.urlsplit(self.cfg["ollama_url"].rstrip("/") + "/api/chat")
         conn = (http.client.HTTPSConnection if url.scheme == "https" else http.client.HTTPConnection)(url.netloc, timeout=900)
@@ -4017,6 +3977,8 @@ class App(tk.Tk):
                         got["read"] = part.get("prompt_eval_count", 0) or 0
                         got["tokens"] = (part.get("prompt_eval_count", 0) or 0) + (part.get("eval_count", 0) or 0)
                         dur = (part.get("eval_duration", 0) or 0) / 1e9
+                        self._usage["write_s"] = self._usage.get("write_s", 0) + dur
+                        self._usage["read_s"] = self._usage.get("read_s", 0) + (part.get("prompt_eval_duration", 0) or 0) / 1e9
                         if dur > 0:
                             self._usage["tps"] = (part.get("eval_count", 0) or 0) / dur
                         break

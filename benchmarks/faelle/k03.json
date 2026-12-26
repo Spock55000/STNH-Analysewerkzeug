@@ -1,0 +1,23 @@
+{
+ "id": "k03",
+ "art": "eintrag",
+ "schluessel": "civic_bench_03",
+ "fehler": "",
+ "loesung": "Der Text verspricht nichts, darum fehlt auch keine Wirkung.",
+ "falle": "Keine Wirkung, aber auch keine versprochen",
+ "skript": [
+  "civic_bench_03 = {",
+  "\tmodifier = { }",
+  "}"
+ ],
+ "texte": {
+  "english": {
+   "civic_bench_03": "Children of the Two Moons",
+   "civic_bench_03_desc": "Their oldest songs tell of two moons that once were one."
+  },
+  "german": {
+   "civic_bench_03": "Kinder der zwei Monde",
+   "civic_bench_03_desc": "Ihre ältesten Lieder erzählen von zwei Monden, die einmal einer waren."
+  }
+ }
+}

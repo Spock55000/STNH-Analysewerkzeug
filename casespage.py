@@ -11,6 +11,7 @@ import cases as cs
 import digest
 import glance
 import locate
+import look
 import modnews
 import report as rp
 import merge
@@ -107,6 +108,7 @@ class CasesPage:
         self.tree.bind("<Button-3>", self._menu)
         CellTip(self.tree, "status", lambda i: cs.in_forum(self.shown[i].status) if i in self.shown else "")
         self.dots = glance.Dots(self.tree, "result", int(10 * app.scale), lambda i: glance.COLOURS[self.shown[i].level][int(app.dark)] if i in self.shown and self.shown[i].level else "")
+        self.pills = look.Pills(app, self.tree, "status", lambda i: (self.shown[i].status, tr(self.shown[i].status)) if i in self.shown else ("", ""))
         self.var_hint = tk.StringVar()
         ttk.Label(page, textvariable=self.var_hint, wraplength=1500, justify="left").pack(anchor="w", pady=(4, 0))
         self.relabel(0)
@@ -176,6 +178,7 @@ class CasesPage:
                                                           self._hint_text(c), c.forum))
         self.tree.selection_set([i for i in chosen if i in self.shown])
         self.dots.later()
+        self.pills.later()
         count = {s: sum(c.status == s for c in known) for s in cs.STATUS}
         self.var_info.set(f"{len(rows)} von {len(known)} Fällen · " + " · ".join(f"{s} ({n})" for s, n in count.items() if n or s in cs.STATUS[:3]))
 

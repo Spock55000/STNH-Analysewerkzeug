@@ -1,0 +1,13 @@
+{
+ "id": "m15",
+ "art": "eintrag",
+ "schluessel": "civic_post_apocalyptic_talos",
+ "fehler": "",
+ "loesung": "Die Eigenschaft Talos-Überlebender steht in einer anderen Datei, die die KI hier nicht sieht.",
+ "geprueft": [
+  "7e555e79"
+ ],
+ "marken": [
+  "7e6ff5804f539d81"
+ ]
+}

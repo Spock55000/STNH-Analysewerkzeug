@@ -1,7 +1,8 @@
 # Persönliche Daten, Spielstände, Protokolle
 einstellungen.json
 debug/
-faelle/
+/faelle/
+benchmarks/ergebnisse/
 fallordner/
 vorschlaege/
 testplan*.json

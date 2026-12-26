@@ -448,11 +448,12 @@ class ReportPage(stepkeys.StepKeys):
             if var.get() or focused:
                 lbl.place_forget()
             else:
-                lbl.place(x=5, rely=0.5, anchor="w")
+                lbl.place(x=max(5, w._root().look.radius + 2), rely=0.5, anchor="w")      # nicht auf die runde Ecke
         var.trace_add("write", upd)
         w.bind("<FocusIn>", upd, add="+")
         w.bind("<FocusOut>", upd, add="+")
         lbl.bind("<Button-1>", lambda e: (w.focus_set(), upd()))
+        lbl.bind("<<ThemeChanged>>", upd)
         w.after_idle(upd)
         return lbl
 

@@ -1,0 +1,13 @@
+{
+ "id": "m04",
+ "art": "eintrag",
+ "schluessel": "civic_non_megacorp_rules_acquisition",
+ "fehler": "B",
+ "loesung": "Der Tooltip verspricht Konsumgüter und Einigkeit je 20 Handelswert. Kein Skript gibt sie.",
+ "geprueft": [
+  "7e555e79"
+ ],
+ "marken": [
+  "6bd92c51b1cef9fe"
+ ]
+}

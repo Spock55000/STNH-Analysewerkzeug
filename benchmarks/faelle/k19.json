@@ -1,0 +1,24 @@
+{
+ "id": "k19",
+ "art": "eintrag",
+ "schluessel": "civic_bench_19",
+ "fehler": "",
+ "loesung": "Der Text beschreibt nur die Geschichte des Volkes. Dass er die Wirkung nicht nennt, ist normal.",
+ "falle": "Wirkung ohne einen Hinweis im Text",
+ "skript": [
+  "civic_bench_19 = {",
+  "\tmodifier = { army_damage_mult = 0.1 }",
+  "}"
+ ],
+ "texte": {
+  "english": {
+   "civic_bench_19": "Sons of the Red Desert",
+   "civic_bench_19_desc": "They crossed the Red Desert on foot, and they have not stopped since.",
+   "mod_army_damage_mult": "Army Damage"
+  },
+  "german": {
+   "civic_bench_19": "Söhne der Roten Wüste",
+   "civic_bench_19_desc": "Sie durchquerten die Rote Wüste zu Fuß und haben seitdem nicht angehalten."
+  }
+ }
+}

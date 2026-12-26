@@ -1,0 +1,42 @@
+{
+ "id": "a4",
+ "art": "analyse",
+ "titel": "Der Riss öffnet sich im falschen Quadranten",
+ "beschreibung": "Als Undine habe ich im Event STH_undine_story.72 den Krieg im Gamma-Quadranten gewählt. Der fluidische Riss hat sich aber im Delta-Quadranten geöffnet.",
+ "loesung": "STH_undine_story.72 ruft bei Gamma .75 auf und bei Delta .74. In .74 steht aber der Gamma-Krieg und in .75 der Delta-Krieg. Die beiden Aufrufe sind vertauscht.",
+ "falle": "Nennt nur den falschen Flag-Namen gamma_target_system_1.",
+ "muster": [
+  [
+   "(?:STH_undine_story)?\\.75\\b"
+  ],
+  [
+   "(?:STH_undine_story)?\\.74\\b"
+  ],
+  [
+   "vertauscht|verwechselt|umgekehrt|swapped|falsche\\w* (?:Event|Folge|Ziel|Aufruf|ID)|statt|anstatt|instead"
+  ]
+ ],
+ "bedingungen": [
+  {
+   "datei": "events/STH_undine_story_events.txt",
+   "event": "STH_undine_story.72",
+   "da": [
+    "undine_invasion_war_gamma(?:(?!undine_invasion_war_).)*?country_event = \\{ id = STH_undine_story\\.75\\b"
+   ]
+  },
+  {
+   "datei": "events/STH_undine_story_events.txt",
+   "event": "STH_undine_story.74",
+   "da": [
+    "gamma_target"
+   ]
+  },
+  {
+   "datei": "events/STH_undine_story_events.txt",
+   "event": "STH_undine_story.75",
+   "da": [
+    "delta_target"
+   ]
+  }
+ ]
+}

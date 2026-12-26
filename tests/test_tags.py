@@ -139,7 +139,7 @@ class InTheTool(AppCase):
     def test_list_in_the_settings(self):
         app = self.app
         i = self.case(chosen=["Event"])
-        w = settings.Settings(app, {"black": "Schwarz", "light": "Hell"}) if app.cfg["theme"] in ("black", "light") else None
+        w = settings.Settings(app)
         w.var_tags.set("Bug, Neuer Tag")
         w._tags()
         self.assertEqual(tags.names(app.cfg), ["Bug", "Neuer Tag"])

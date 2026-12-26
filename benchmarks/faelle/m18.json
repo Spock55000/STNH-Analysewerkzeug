@@ -1,0 +1,13 @@
+{
+ "id": "m18",
+ "art": "eintrag",
+ "schluessel": "civic_warrior_kahless",
+ "fehler": "A",
+ "loesung": "Der Tooltip verspricht 10 % weniger Flottenkapazität für klingonische Schiffe. Das Skript gibt fünf Anführer mehr und Erfahrung für den Rat.",
+ "geprueft": [
+  "7e555e79"
+ ],
+ "marken": [
+  "8ef4b6fc20c172db"
+ ]
+}

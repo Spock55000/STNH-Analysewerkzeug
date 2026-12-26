@@ -225,19 +225,26 @@ class Dots:
             if not (colour := self.colour(row)) or box[2] < self.size * 2:
                 continue
             if used == len(self.marks):
-                m = tk.Frame(tree, width=self.size, height=self.size)
-                m.bind("<Button-1>", lambda e, m=m: self._through(m))
+                m = self.new_mark()
                 self.marks.append(m)
             m = self.marks[used]
-            m.configure(bg=colour)
             m.row = row
-            m.place(x=box[0] + 4, y=box[1] + (box[3] - self.size) // 2)
+            self.put(m, row, box, colour)
             used += 1
             if row == top:
                 break
         for m in self.marks[used:]:
             m.place_forget()
 
-    def _through(self, m: tk.Frame):
+    def new_mark(self) -> tk.Widget:
+        m = tk.Frame(self.tree, width=self.size, height=self.size)
+        m.bind("<Button-1>", lambda e: self._through(m))
+        return m
+
+    def put(self, m: tk.Widget, row: str, box: tuple, colour: str):
+        m.configure(bg=colour)
+        m.place(x=box[0] + 4, y=box[1] + (box[3] - self.size) // 2)
+
+    def _through(self, m: tk.Widget):
         self.tree.selection_set(m.row)
         self.tree.focus(m.row)

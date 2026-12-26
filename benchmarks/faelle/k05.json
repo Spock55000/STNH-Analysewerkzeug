@@ -1,0 +1,26 @@
+{
+ "id": "k05",
+ "art": "eintrag",
+ "schluessel": "civic_bench_05",
+ "fehler": "A",
+ "loesung": "Der Tooltip nennt Mineralien, im Skript steht Energie.",
+ "skript": [
+  "civic_bench_05 = {",
+  "\tdescription = civic_bench_05_tooltip",
+  "\tmodifier = { country_energy_produces_mult = 0.10 }",
+  "}"
+ ],
+ "texte": {
+  "english": {
+   "civic_bench_05": "Deep Shafts",
+   "civic_bench_05_desc": "Their miners work deeper than any other people dares to dig.",
+   "civic_bench_05_tooltip": "+10% Monthly Minerals.",
+   "mod_country_energy_produces_mult": "Monthly Energy"
+  },
+  "german": {
+   "civic_bench_05": "Tiefe Schächte",
+   "civic_bench_05_desc": "Ihre Bergleute arbeiten tiefer, als irgendein anderes Volk zu graben wagt.",
+   "civic_bench_05_tooltip": "+10 % monatliche Mineralien."
+  }
+ }
+}

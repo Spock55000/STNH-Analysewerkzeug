@@ -14,6 +14,7 @@ from tkinter import font as tkfont
 from tkinter import ttk
 
 ROWS = 4000                                      # so viele Zeilen werden höchstens gemessen, sonst stockt es bei sehr langen Listen
+TILT = 60                                        # Pixel je Raste zur Seite, bei Vergrößerung 1
 WIDEST = 6000                                    # Pixel; Tk rechnet mit breiteren Fenstern nicht mehr richtig
 
 
@@ -31,6 +32,23 @@ def share(room: int, wanted: list[tuple[int, int, int]]) -> list[int]:
         for n, (_, _, w) in enumerate(wanted):
             out[n] += free * w // total
     return out
+
+
+def pixels(delta: int, scale: float = 1.0) -> int:
+    """Weg für eine Meldung des Mausrads. Eine Raste sind 120, ein Touchpad meldet auch weniger: Das wird nie zu 0."""
+    way = max(1, round(abs(delta) / 120 * TILT * scale)) if delta else 0
+    return -way if delta > 0 else way
+
+
+def tilt(app, scale: float = 1.0):
+    """Mausrad gekippt oder mit Umschalt gedreht. Tk rollt Tabellen dann nur einen Pixel je Raste. Gilt für alle Tabellen in allen Fenstern."""
+    def roll(e):
+        w = app.nametowidget(e.widget) if isinstance(e.widget, str) else e.widget
+        if tuple(w.xview()) == (0.0, 1.0):
+            return None                                      # passt alles hinein
+        w.xview_scroll(pixels(e.delta, scale), "units")      # „unit“ ist hier ein Pixel
+        return "break"                                       # sonst rollte die Spalte darunter zugleich nach oben oder unten
+    app.bind_class("Treeview", "<Shift-MouseWheel>", roll)
 
 
 class Wide:

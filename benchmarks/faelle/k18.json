@@ -1,0 +1,25 @@
+{
+ "id": "k18",
+ "art": "eintrag",
+ "schluessel": "civic_bench_18",
+ "fehler": "B",
+ "loesung": "Der Tooltip verspricht Einigkeit durch Bauern. Dafür gibt es weder einen Modifikator noch ein Skript, das danach fragt.",
+ "skript": [
+  "civic_bench_18 = {",
+  "\tdescription = civic_bench_18_tooltip",
+  "\tmodifier = { }",
+  "}"
+ ],
+ "texte": {
+  "english": {
+   "civic_bench_18": "Harvest Choirs",
+   "civic_bench_18_desc": "No field is mown in silence.",
+   "civic_bench_18_tooltip": "Farmers also produce 1 Unity each."
+  },
+  "german": {
+   "civic_bench_18": "Erntechöre",
+   "civic_bench_18_desc": "Kein Feld wird schweigend gemäht.",
+   "civic_bench_18_tooltip": "Bauern erzeugen zusätzlich je 1 Einigkeit."
+  }
+ }
+}

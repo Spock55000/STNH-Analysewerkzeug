@@ -10,6 +10,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).
 import cases  # noqa: E402
 import glance  # noqa: E402
 import gui  # noqa: E402
+import look  # noqa: E402
 import precheck  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
@@ -94,7 +95,7 @@ class InTheTool(AppCase):
         self.assertNotIn("Was machst du jetzt", app.report_page.build().body())
         box.fold()
         self.assertEqual(box.body.winfo_manager(), "")
-        for theme in gui.THEMES:
+        for theme in look.THEMES:
             app.cfg["theme"] = theme
             app.apply_theme()
             self.assertEqual(box.head.cget("bg"), glance.COLOURS[glance.YELLOW][int(app.dark)])

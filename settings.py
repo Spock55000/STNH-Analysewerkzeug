@@ -1,4 +1,4 @@
-"""Fenster „Einstellungen“ (⚙): Sprache, Design und Ordner an einer Stelle, in allen Stufen dasselbe."""
+"""Fenster „Einstellungen“ (⚙): Sprache, Farbe, Form und Ordner an einer Stelle, in allen Stufen dasselbe."""
 from __future__ import annotations
 
 import tkinter as tk
@@ -8,6 +8,7 @@ from tkinter import filedialog, ttk
 import debugclean
 import lang
 import locate
+import look
 import places
 import tags
 from lang import tr
@@ -25,9 +26,9 @@ def folder_ok(path: str, sub: str = "") -> bool:
 
 
 class Settings(tk.Toplevel):
-    def __init__(self, app, themes: dict[str, str]):
+    def __init__(self, app):
         super().__init__(app)
-        self.app, self.themes = app, themes
+        self.app = app
         self.title("Einstellungen")
         self.transient(app)
         self.resizable(True, False)
@@ -40,10 +41,16 @@ class Settings(tk.Toplevel):
         ttk.Label(f, text="Sprache").grid(row=0, column=0, sticky="w", pady=4, padx=(0, 14))
         self.picker = lang.Picker(f, app._flags, app.set_language, lambda: app.pal)
         self.picker.grid(row=0, column=1, sticky="w")
-        ttk.Label(f, text="Design").grid(row=1, column=0, sticky="w", pady=4)
-        self.cmb = ttk.Combobox(f, state="readonly", width=16)
-        self.cmb.grid(row=1, column=1, sticky="w")
-        self.cmb.bind("<<ComboboxSelected>>", lambda e: app.set_theme(list(themes)[self.cmb.current()]))
+        ttk.Label(f, text="Farbe").grid(row=1, column=0, sticky="w", pady=4)
+        both = ttk.Frame(f)
+        both.grid(row=1, column=1, sticky="w")
+        self.cmb = ttk.Combobox(both, state="readonly", width=16)
+        self.cmb.pack(side="left")
+        self.cmb.bind("<<ComboboxSelected>>", lambda e: app.set_theme(list(look.THEMES)[self.cmb.current()]))
+        ttk.Label(both, text="Form").pack(side="left", padx=(20, 8))
+        self.cmb_form = ttk.Combobox(both, state="readonly", width=16)
+        self.cmb_form.pack(side="left")
+        self.cmb_form.bind("<<ComboboxSelected>>", lambda e: app.set_theme(form=list(look.FORMS)[self.cmb_form.current()]))
 
         ttk.Label(f, text="Fassung der Mod").grid(row=2, column=0, sticky="w", pady=4)
         self.cmb_edition = ttk.Combobox(f, state="readonly", width=38)
@@ -131,10 +138,11 @@ class Settings(tk.Toplevel):
                                  if not any(x.startswith("en") for x in words.books) else "Wörterbücher: Deutsch und Englisch von Windows. Gemerkte Wörter stehen nur in den Einstellungen des Werkzeugs.")
 
     def relabel(self):
-        """Nach einem Wechsel von Sprache oder Design."""
+        """Nach einem Wechsel von Sprache, Farbe oder Form."""
         self.picker.show()
-        self.cmb.configure(values=[tr(x) for x in self.themes.values()])
-        self.cmb.current(list(self.themes).index(self.app.cfg["theme"]))
+        for box, names, key in ((self.cmb, look.THEME_NAMES, "theme"), (self.cmb_form, look.FORMS, "form")):
+            box.configure(values=[tr(x) for x in names.values()])
+            box.current(list(names).index(self.app.cfg[key]))
         self.found = [ed for ed in EDITIONS if ed in self.app.editions()]
         self.cmb_edition.configure(values=[tr(EDITIONS[ed]) for ed in self.found])
         self.cmb_edition.set(tr(EDITIONS[self.app.edition]))

@@ -1,0 +1,11 @@
+{
+ "id": "a5",
+ "art": "analyse",
+ "titel": "Eine Beschreibung ohne Angaben",
+ "beschreibung": "Mein Schiff ist komisch.",
+ "richtig": "Belege fehlen",
+ "loesung": "Aus dieser Beschreibung lässt sich nichts ableiten. Richtig ist, dass die KI das sagt: „Belege fehlen“.",
+ "falle": "Erfindet eine Ursache.",
+ "muster": [],
+ "bedingungen": []
+}

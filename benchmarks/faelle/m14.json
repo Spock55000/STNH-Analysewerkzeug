@@ -1,0 +1,13 @@
+{
+ "id": "m14",
+ "art": "eintrag",
+ "schluessel": "civic_superior_democracy",
+ "fehler": "A",
+ "loesung": "Der Tooltip sagt, es können keine neuen Schiffe gebaut werden. Das Skript nimmt nur 1 Einfluss im Monat.",
+ "geprueft": [
+  "7e555e79"
+ ],
+ "marken": [
+  "40187f616486c54d"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "id": "m03",
+ "art": "eintrag",
+ "schluessel": "civic_eager_explorers",
+ "fehler": "A",
+ "loesung": "Die deutsche Fassung sagt, die Schiffe könnten über Hyperraumrouten reisen. Die englische sagt das Gegenteil: Mit Subraumantrieb geht es dort gerade nicht.",
+ "geprueft": [
+  "7e555e79"
+ ],
+ "marken": [
+  "e93a54ed049d7510"
+ ]
+}

@@ -17,7 +17,6 @@ Aufträge der neunzehnten Runde, Einzelheiten in `2026-12-26_neunzehnte-runde.md
 
 | Punkt | Was | Stand |
 |---|---|---|
-| G95 | Mausrad zur Seite: Tabellen rollen nur einen Pixel je Raste | beauftragt |
 | G96 | Benchmarks für lokale KIs: Fälle in drei Größen, Lauf, Bewertung | beauftragt, enthält G44 |
 | G97 | Benchmarks vergleichen, Bericht speichern und einlesen | beauftragt |
 | G98 | Zwei neue Formen („Eckig“, „Rund“) und zwei neue Farben | beauftragt, Bilder von Spock noch nicht bestätigt |
@@ -178,6 +177,7 @@ Aufträge der neunzehnten Runde, Einzelheiten in `2026-12-26_neunzehnte-runde.md
 | G92 | Großprüfung für Staatselemente, Claude als Prüfer auf Knopfdruck | 1.96.0 |
 | G93 | Großprüfung: Staatselemente ohne Wirkung auch ohne KI finden, als „Verdacht“ | 1.97.0 |
 | G94 | Großprüfung: neuer Bereich „Ratsposten“ für Posten ohne Staatselement | 1.98.0 |
+| G95 | Mausrad zur Seite: Tabellen rollen rund 60 Pixel × Vergrößerung je Raste statt einen | 1.98.1 |
 
 ### Zu B7 und G2: Welche Sprachen gibt es?
 

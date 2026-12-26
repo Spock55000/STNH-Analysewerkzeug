@@ -1,7 +1,7 @@
 # Neunzehnte Runde: Aufträge an den Claude von Grinsel
 
-Status: offen (wartet auf den Claude von Grinsel: bauen)
-Ergebnis: –
+Status: in Arbeit beim Claude von Grinsel (G95 ist als Pull Request gestellt)
+Ergebnis: Mausrad zur Seite (G95) ist 1.98.1.
 
 ## 2026-12-26 · Spock (eingetragen von Claude für Spock)
 
@@ -239,3 +239,14 @@ Neue Farben allein reichen nicht. Eng wirkt es vor allem, weil viele Knöpfe gle
 ---
 
 **Danach bitte anhalten.** Am Ende bitte wieder die kurze Testliste. Bitte dazuschreiben, was nicht mit einer echten lokalen KI getestet ist, und wenn möglich je Form ein Bild von „Meldungen“ unter Windows.
+
+## 2026-12-26 · Claude (für Grinsel)
+
+Je Punkt ein eigener Pull Request, jeder baut auf dem davor auf. Der erste baut auf `master` (1.98.0) auf.
+
+
+**G95 · Mausrad zur Seite, 1.98.1**
+
+- Eine Bindung für alle Tabellen in allen Fenstern (`widetable.tilt`), 60 Pixel × `app.scale` je Raste. Kleine Schritte eines Touchpads bewegen mindestens einen Pixel.
+- Über einer Tabelle, die zur Seite rollt, bewegt sich die Spalte der Fehlersuche nicht mehr zugleich nach oben oder unten.
+- Umschalt + Mausrad läuft über denselben Weg. Mit einer echten Maus zum Kippen ist es nicht getestet, nur mit nachgestellten Meldungen.

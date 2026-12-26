@@ -1,6 +1,6 @@
 # STNH Werkzeug – Anleitung
 
-Version 1.98.0 · Stand 26.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
+Version 1.98.1 · Stand 26.12.2026 · Für Beta-Tester und Spieler von Star Trek New Horizons (Stellaris)
 
 Das Werkzeug hilft beim Finden, Testen und Melden von Fehlern in STNH, in der Beta und in der öffentlichen Fassung aus dem
 Steam-Workshop. Es ändert die Mod nie, Fork und Steam merken also nichts. Korrekturen werden in einer eigenen kleinen Mod ausprobiert.
@@ -407,7 +407,7 @@ Voreingestellt ist deine zuletzt installierte Version gegen die aktuelle.
 „Nein“ bleibt ihr Ergebnis stehen. **Nicht mehr fragen** schaltet das ab, unter ⚙ Einstellungen lässt es sich wieder einschalten. Ist das Kontingent aufgebraucht, steht da, ab wann es weitergeht,
 wenn Claude Code es nennt. Geschätzt wird nichts.
 
-**Tabellen:** Passt etwas nicht hinein, erscheint unten ein Rollbalken (oder Umschalt + Mausrad). Eine von Hand gezogene Spalte behält ihre Breite. **Strg + A** markiert alle sichtbaren Zeilen, wo man mehrere markieren kann. Ein Klick auf eine Überschrift sortiert aufsteigend (▲), der zweite absteigend (▼), der dritte stellt die alte Ordnung wieder her. **Umschalt + Klick** nimmt eine weitere Spalte dazu, z. B. erst nach „Analyse“ (▲1) und darin nach „Status“ (▲2), höchstens drei. Buchstaben tippen springt zum ersten passenden Eintrag,
+**Tabellen:** Passt etwas nicht hinein, erscheint unten ein Rollbalken (oder das Mausrad zur Seite kippen, oder Umschalt + Mausrad). Eine von Hand gezogene Spalte behält ihre Breite. **Strg + A** markiert alle sichtbaren Zeilen, wo man mehrere markieren kann. Ein Klick auf eine Überschrift sortiert aufsteigend (▲), der zweite absteigend (▼), der dritte stellt die alte Ordnung wieder her. **Umschalt + Klick** nimmt eine weitere Spalte dazu, z. B. erst nach „Analyse“ (▲1) und darin nach „Status“ (▲2), höchstens drei. Buchstaben tippen springt zum ersten passenden Eintrag,
 zuerst in der sortierten Spalte. Bei den Abhängigkeiten bleibt die Reihenfolge, sie zeigt die Verschachtelung.
 **Suche in Texten:** **Strg + F** in jedem Textfeld, z. B. in den Fundstellen. Eingabe springt weiter, Umschalt + Eingabe zurück, Esc schließt. Ein markiertes Wort wird gleich übernommen.
 

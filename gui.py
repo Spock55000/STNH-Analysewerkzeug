@@ -89,7 +89,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "1.98.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "1.98.1"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -479,6 +479,7 @@ class App(tk.Tk):
         self._ai_verdict = self._ai_session = ""            # Urteil und Sitzung dieser Anfrage; in den Fall kommen sie erst am Ende
         self.title(f"STNH Werkzeug {VERSION} – Lokalisierung & Fehlersuche")
         self.scale = self.winfo_fpixels("1i") / 96.0
+        widetable.tilt(self, self.scale)
         self.mode = self.cfg["mode"]
         self._busy = False
         self.minsize(int(1000 * self.scale), int(600 * self.scale))

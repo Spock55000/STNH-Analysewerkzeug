@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.98.1",
+  "datum": "26.12.2026",
+  "de": [
+   "Mausrad zur Seite kippen (oder Umschalt + Mausrad): Breite Tabellen rollen jetzt ein ordentliches Stück je Raste statt nur einen Pixel"
+  ],
+  "en": [
+   "Tilting the mouse wheel (or Shift + wheel): wide tables now move a proper distance per notch instead of a single pixel"
+  ],
+  "fi": [
+   "Hiiren rullan kallistus (tai Vaihto + rulla): leveät taulukot liikkuvat nyt kunnolla joka pykälällä eivätkä vain yhtä pikseliä"
+  ]
+ },
+ {
   "version": "1.98.0",
   "datum": "26.12.2026",
   "de": [

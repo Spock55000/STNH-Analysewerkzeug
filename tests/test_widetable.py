@@ -46,6 +46,41 @@ class InTheTool(AppCase):
         t.wide.layout()
         w.update()
 
+    def left(self, t):
+        """So viele Pixel ist die Tabelle nach rechts gerollt."""
+        return round(t.xview()[0] * sum(int(t.column(c, "width")) for c in t["columns"]))
+
+    def test_tilting_the_wheel_moves_a_real_step(self):
+        w, t = self.make(400, ("a", 1, "Ein sehr langer Grund. " * 40))
+        step = round(widetable.TILT * self.app.scale)
+        for turns, want in ((1, 1), (2, 3), (-1, 2)):
+            t.event_generate("<Shift-MouseWheel>", delta=-120 * turns, x=20, y=60)
+            w.update()
+            self.assertAlmostEqual(self.left(t), want * step, delta=2)
+        t.event_generate("<Shift-MouseWheel>", delta=120 * 50, x=20, y=60)
+        w.update()
+        self.assertEqual(t.xview()[0], 0)
+        t.event_generate("<Shift-MouseWheel>", delta=-120 * 200, x=20, y=60)
+        w.update()
+        self.assertEqual(t.xview()[1], 1)
+
+    def test_tilting_does_nothing_when_all_fits(self):
+        w, t = self.make(700, ("a", 1, "kurz"))
+        t.event_generate("<Shift-MouseWheel>", delta=-120, x=20, y=60)
+        w.update()
+        self.assertEqual(tuple(t.xview()), (0, 1))
+
+    def test_turning_the_wheel_still_goes_down(self):
+        w, t = self.make(400, *[("a", n, "Ein sehr langer Grund. " * 40) for n in range(80)])
+        t.event_generate("<MouseWheel>", delta=-120, x=20, y=60)
+        w.update()
+        self.assertGreater(t.yview()[0], 0)
+        self.assertEqual(t.xview()[0], 0)
+
+    def test_small_steps_of_a_touchpad_count(self):
+        self.assertEqual([widetable.pixels(d) for d in (-120, 120, -1, 1, 0)], [60, -60, 1, -1, 0])
+        self.assertEqual(widetable.pixels(-120, 2.25), 135)
+
     def test_bar_only_when_something_does_not_fit(self):
         long = "Das ist ein sehr langer Grund, der nie und nimmer in ein schmales Fenster passt. " * 3
         w, t = self.make(700, ("a", 1, "kurz"))

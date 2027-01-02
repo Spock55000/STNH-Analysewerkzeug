@@ -25,7 +25,7 @@ Zu den Blöcken 5 und 6 bitte **zuerst ein kurzer Entwurf mit Bild**, dann bauen
 
 ### G363: Die Einstellungen werden bei jedem Öffnen neu gebaut
 
-**baut Claude für Spock** (02.01.2027). Bitte hier nicht bauen.
+**gebaut von Claude für Spock** (02.01.2027, Version 2.12.0). Bitte nicht noch einmal bauen. Abweichung: Das Fenster wird beim Schließen nicht ausgeblendet, sondern schnell neu gebaut, nur mit dem gezeigten Bereich. So stimmen alle Werte immer, und es belegt keinen Speicher.
 
 Spock und Grinsel finden das Fenster beide träge. Am Code gesehen:
 

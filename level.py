@@ -33,7 +33,14 @@ class Shelf:
     def add(self, *widgets: tk.Widget) -> None:
         self.parts += widgets
         for w in widgets:
-            w.bind("<Destroy>", lambda e, w=w: e.widget is w and w in self.parts and self.parts.remove(w), add="+")
+            w.bind("<Destroy>", lambda e, w=w: e.widget is w and self._gone(w), add="+")
+
+    def _gone(self, w: tk.Widget) -> None:
+        """Auch aus der gemerkten Reihe, sonst bliebe das ganze geschlossene Fenster samt allem, was es gelesen hat, im Speicher."""
+        if w in self.parts:
+            self.parts.remove(w)
+        self.kept.pop(str(w), None)
+        self.order.pop(str(w.master), None)
 
     def show(self, on: bool) -> None:
         self.on = on

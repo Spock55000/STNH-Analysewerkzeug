@@ -10,6 +10,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).
 
 import gui  # noqa: E402
 import look  # noqa: E402
+import outlets  # noqa: E402
 import sample  # noqa: E402
 import settings  # noqa: E402
 from appcase import AppCase  # noqa: E402
@@ -50,6 +51,34 @@ class InTheTool(AppCase):
         w.close()
         self.assertEqual(gui.load_config()["settings_page"], "about")
         self.assertEqual(self.window().now, "about")                            # beim nächsten Mal wieder dort
+
+    def test_only_what_is_looked_at_gets_built(self):
+        self.addCleanup(outlets.start, {})
+        self.window("general").close()                                          # das erste Mal misst alle Bereiche
+        w = self.window("cases")
+        self.assertEqual(list(w.pages), ["cases"])
+        size = w.winfo_width(), w.winfo_height()
+        for key in settings.PAGES:
+            w.open(key)
+            self.app.update()
+            self.assertEqual((w.winfo_width(), w.winfo_height()), size, key)
+        self.assertEqual(set(w.pages), set(settings.PAGES))
+        w.close()
+        w = self.window("general")
+        w.var_after.set(True)
+        self.app.set_theme("light")                                             # auch was noch nicht gebaut ist, stört dabei nicht
+        self.app.use_discord(False)
+        self.app.set_option("ask_costs", True)
+        w.open("cases")
+        self.assertFalse(w.var_discord.get())
+        w.close()
+
+    def test_a_typed_folder_counts_when_the_window_closes(self):
+        self.window("general").close()
+        w = self.window("folders")
+        w.rows["log_dir"][0].set(str(Path(self.app.cfg["mod_root"])))
+        w.close()
+        self.assertEqual(self.app.cfg["log_dir"], self.app.cfg["mod_root"])
 
     def test_nothing_is_cut_off(self):
         for form, code in ((look.ROUND, "de"), (look.CLASSIC, "fi"), (look.SQUARE, "en")):
@@ -106,7 +135,7 @@ class InTheTool(AppCase):
         app.set_theme("contrast", look.SQUARE)
         app.set_icon("ring")
         w, places_ = self.window("look"), app.cfg["windows"]
-        before = {k: v for k, v in app.cfg.items() if k not in ("theme", "form", "icon", "zoom", "windows", "testplan_window")}
+        before = {k: v for k, v in app.cfg.items() if k not in ("theme", "form", "icon", "zoom", "windows", "testplan_window", settings.Settings.NEED)}
         w.btn_reset.invoke()                                                    # die Rückfrage im Test sagt Nein
         self.assertEqual((app.cfg["theme"], len(self.dialogs)), ("contrast", 1))
         with mock.patch.object(settings.messagebox, "askyesno", return_value=True):

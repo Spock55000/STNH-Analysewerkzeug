@@ -14,6 +14,8 @@ import tkinter as tk
 from tkinter import font as tkfont
 from tkinter import ttk
 
+import ownbind
+
 ROWS = 4000                                      # so viele Zeilen werden höchstens gemessen, sonst stockt es bei sehr langen Listen
 TILT = 60                                        # Pixel je Raste zur Seite, bei Vergrößerung 1
 NEAR = 6                                         # Pixel neben der Trennlinie, in denen sie schon zu greifen ist, bei Vergrößerung 1
@@ -88,7 +90,7 @@ class Wide:
         tree.bindtags((tag, *tree.bindtags()))
         for seq, fn in (("<Configure>", lambda e: e.width != self._room and self.later()), ("<<TreeviewOpen>>", lambda e: self.later()),
                         ("<ButtonPress-1>", self._press), ("<ButtonRelease-1>", self._release), ("<Double-ButtonPress-1>", self._double), ("<Motion>", self._over)):
-            tree.bind_class(tag, seq, fn)
+            ownbind.bind(tree, tag, seq, fn)
         tree.wide = self
 
     def _listen(self, name: str):

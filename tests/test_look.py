@@ -165,7 +165,7 @@ class Windows(AppCase):
             app.update()
             self.assertTrue({outer, inner} <= set(seen))                         # gleich beim Öffnen
             seen.clear()
-            app.set_theme("starnight")
+            app.set_theme("light")
             self.assertTrue({app, outer, inner} <= set(seen))                    # und bei jedem Wechsel
             seen.clear()
             hint = tk.Toplevel(app)

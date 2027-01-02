@@ -329,10 +329,16 @@ class Scroll(Calm, Back):
         self._hid: list[tuple] = []                          # wann und bei welchen Maßen der Balken zuletzt ging
         for w in (self.canvas, self.hull, self.body):
             w.bind("<Configure>", lambda e: self.later(), add="+")
+        self.canvas.bind("<Map>", lambda e: self._shown(), add="+")
         top = self.winfo_toplevel()
         for seq in ("<MouseWheel>", "<Button-4>", "<Button-5>"):
             top.bind(seq, self._wheel, add="+")
         top.bind("<FocusIn>", self._focus, add="+")
+
+    def _shown(self) -> None:
+        """Was eingestellt wurde, solange der Bereich verdeckt war, wendet Tk auf den Inhalt erst beim nächsten Malen an. Liegt der Inhalt über der ganzen Fläche, kommt das nie."""
+        self._last = None
+        self.later()
 
     def layout(self) -> None:
         self._job = None

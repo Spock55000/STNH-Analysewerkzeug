@@ -264,7 +264,22 @@ def install() -> None:
     def new_destroy(self):                                          # Tk ruft das für jedes Element eines Fensters, das zugeht
         destroy(self)
         _forget(self)
+        for var, mode, name in self.__dict__.pop("_traces", ()):
+            var.trace_remove(mode, name)
 
+    def new_var(self, master=None, *a, **kw):
+        new(self, master, *a, **kw)
+        self._home = None if master is None or master is self._root else master
+
+    def new_trace(self, mode, callback):
+        """Beobachter hält Tk fest und mit ihnen das Fenster, in dem sie entstanden. Darum gehen sie mit dem Element, dem die Variable gehört."""
+        name = trace(self, mode, callback)
+        if (home := getattr(self, "_home", None)) is not None:
+            home.__dict__.setdefault("_traces", []).append((self, mode, name))
+        return name
+
+    new, trace = tk.Variable.__init__, tk.Variable.trace_add
+    tk.Variable.__init__, tk.Variable.trace_add = new_var, new_trace
     tk.Misc._options = new_options
     tk.Misc.destroy = new_destroy
     ttk.Treeview.heading = new_heading

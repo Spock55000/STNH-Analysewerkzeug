@@ -372,9 +372,9 @@ class Window(tk.Toplevel):
 
         top = ttk.Frame(f)
         top.pack(fill="x", pady=(0, 8))
-        self.var_top = tk.BooleanVar(value=bool(app.cfg.get("testplan_top")))
+        self.var_top = tk.BooleanVar(self, value=bool(app.cfg.get("testplan_top")))
         ttk.Checkbutton(top, text="Immer im Vordergrund", variable=self.var_top, command=self.set_top).pack(side="left")
-        self.var_todo = tk.BooleanVar(value=bool(app.cfg.get("testplan_todo")))
+        self.var_todo = tk.BooleanVar(self, value=bool(app.cfg.get("testplan_todo")))
         ttk.Checkbutton(top, text="Nur offene", variable=self.var_todo, command=self.todo_only).pack(side="left", padx=12)
         tip(ttk.Button(top, text="🧪 Testpool …", command=lambda: pool.show(self)), "Wer testet gerade welchen Punkt? Punkte nehmen und Ergebnisse senden, immer mit Vorschau.").pack(side="right", padx=6)
 
@@ -398,7 +398,7 @@ class Window(tk.Toplevel):
         for n, (state, text) in enumerate(self.ANSWERS):
             b = self.buttons[state] = ttk.Button(low, text=text, style="Touch.TButton", command=lambda x=state: self.answer(x))
         self.low, self.few, self.flat = low, None, False     # few: alle vier in einer Reihe, flat: weniger hoch
-        self.var_info = tk.StringVar()
+        self.var_info = tk.StringVar(self)
         info = ttk.Label(f, textvariable=self.var_info, style="Muted.TLabel")
         info.pack(side="bottom", anchor="w", pady=(6, 0))
         self.fixed = (top, more, info)
@@ -1314,7 +1314,7 @@ class Edit(tk.Toplevel):
             self.cmb.pack(fill="x")
         now = win.plan.get(win.now)
         have = point or {"no": "", "title": "", "empire": now["empire"] if now else "", "steps": "", "expect": "", "wrong": ""}
-        self.vars = {k: tk.StringVar(value=have[k]) for k in ("no", "title", "empire")}
+        self.vars = {k: tk.StringVar(self, value=have[k]) for k in ("no", "title", "empire")}
         for k, text in (("no", "Nummer (freiwillig)"), ("title", "Was ist zu prüfen?"), ("empire", "Reich")):
             ttk.Label(f, text=text, style="Head.TLabel").pack(anchor="w", pady=(6, 2))
             if k == "empire":

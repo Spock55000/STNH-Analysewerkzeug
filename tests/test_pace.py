@@ -3,7 +3,9 @@ import json
 import sys
 import time
 import unittest
+import weakref
 from pathlib import Path
+from tkinter import ttk
 from unittest import mock
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
@@ -11,6 +13,8 @@ sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).
 import flow  # noqa: E402
 import look  # noqa: E402
 import pace  # noqa: E402
+import sweep  # noqa: E402
+import tables  # noqa: E402
 from appcase import AppCase  # noqa: E402
 
 
@@ -41,6 +45,56 @@ class Turning(AppCase):
                 self.settle()
             self.assertFalse([x for x in said if x[0] == "Wechsel"])
         self.assertEqual(app.pace.pages["📋 Meldungen"][0], 1)
+
+    def test_a_window_is_measured_from_the_click(self):
+        app, said = self.app, []
+        app.deiconify()
+        self.settle()
+        with mock.patch.object(pace, "SLOW", 0), mock.patch.object(app.activity, "note", lambda kind, text="": said.append((kind, text))):
+            b = ttk.Button(app, command=lambda: (time.sleep(.2), app.show_settings("care")))
+            b.invoke()
+            self.settle()
+            got, = [x[1] for x in said if x[0] == "Wechsel"]
+            self.assertRegex(got, r"^Fenster „Einstellungen“: \d+ ms$")
+            self.assertGreaterEqual(int(got.split()[-2]), 200)                # mit allem, was der Klick sonst noch tat
+            said.clear()
+            win = app._settings
+            for n in range(5):
+                win.geometry(f"{1100 + 10 * n}x800")
+                self.settle(.1)
+            self.settle(1.5)
+            got, = [x[1] for x in said if x[0] == "Wechsel"]
+            self.assertRegex(got, r"^Größe von Fenster „Einstellungen“ gezogen: bis \d+ ms je Schritt, \d Schritte$")
+            win.close()
+        self.assertEqual(app.pace.pages["Fenster „Einstellungen“"][0], 1)
+
+    def test_names_of_cases_and_files_stay_out(self):
+        win = look.tk.Toplevel(self.app)
+        for title, want in (("Antwort: Geheimer Fall", "Antwort"), ("geheim.txt – Testmod", "Testmod"), ("Testplan", "Testplan")):
+            win.title(title)
+            self.assertEqual(self.app.pace.name(win), f"Fenster „{want}“")
+
+    def test_a_new_window_leaves_the_others_alone(self):
+        app = self.app
+        with mock.patch.object(app.look, "apply") as dressed, mock.patch.object(app, "_on_engines") as asked, mock.patch.object(tables, "paint") as tables_:
+            app.show_settings()
+            app.update()
+            win = app._textbox(app._settings)
+            app.apply_theme()
+            self.assertEqual(str(win.cget("bg")), app.pal["field"])
+            self.assertEqual((dressed.call_count, asked.call_count, tables_.call_count), (0, 0, 0))
+        app.set_theme("light")
+        self.assertEqual(str(win.cget("bg")), app.pal["field"])
+        win.destroy()
+        app.texts.remove(win)
+
+    def test_the_log_names_the_ais_only_when_something_changed(self):
+        app, said = self.app, []
+        with mock.patch.object(app.activity, "note", lambda kind, text="": said.append(text) if kind == "KI" else None):
+            for got in ((["m"], True), (["m"], True), ([], True)):
+                app._on_engines(got)
+            app.set_theme("light")
+        self.assertEqual(len(said), 2, said)
 
     def test_only_the_page_that_opens_is_refreshed(self):
         app = self.app
@@ -125,15 +179,54 @@ class Saving(AppCase):
             app.pace.touched = time.monotonic() - pace.REST - 1
             with mock.patch.object(app, name, value):
                 self.assertFalse(app.let_go(), name)
-        app.main.select(app.page_text)
-        self.assertFalse(app.let_go())
-        app.main.select(app.page_bug)
+        with mock.patch.object(app.text_page, "_reading", True):
+            self.assertFalse(app.let_go())
         win = look.tk.Toplevel(app)                          # ein offenes Fenster kann ihn noch brauchen
         self.assertFalse(app.let_go())
         win.destroy()
         with app._index_lock:
             self.assertFalse(app.let_go())
         self.assertTrue(app.let_go())
+
+    def test_a_closed_window_and_the_list_of_texts_give_it_back(self):
+        """Ein geschlossenes MIDAS hielt ihn fest, und solange „Texte & Vorschau“ offen war, ging er nie (G345)."""
+        app = self.app
+        (Path(app.cfg["game_root"]) / "common").mkdir(parents=True, exist_ok=True)
+        for name in ("english", "german"):
+            f = Path(app.cfg["mod_root"]) / "localisation" / name / f"a_l_{name}.yml"
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(f"\ufeffl_{name}:\n" + "".join(f' ship_{i}:0 "Ship {i}"\n' for i in range(3)), encoding="utf-8")
+        page = app.text_page
+        app.main.select(app.page_text)
+        win = sweep.show(app)
+        win.paths = app._paths()
+        win._build()
+        held = [weakref.ref(x) for x in (app.index, app.search, win.world)]
+        win.close()
+        del win
+        page.search("Ship")
+        self.until(lambda: not app._busy and page.cat and page.key)
+        self.settle(.5)
+        app.pace.touched = time.monotonic() - pace.REST - 1
+        self.assertTrue(app.let_go())
+        self.assertEqual([r() for r in held], [None, None, None])
+        page.tree.selection_set("2")                         # der nächste Klick holt ihn von selbst zurück
+        self.until(lambda: page.key == "ship_2")
+        self.assertIsNotNone(page.cat)
+        self.assertFalse(page.working)
+
+    def until(self, done):
+        end = time.time() + 10
+        while not done() and time.time() < end:
+            self.app.update()
+            time.sleep(.01)
+        self.assertTrue(done())
+
+    def settle(self, seconds):
+        end = time.time() + seconds
+        while time.time() < end:
+            self.app.update()
+            time.sleep(.01)
 
     def test_sooner_while_the_game_runs(self):
         app = self.loaded()

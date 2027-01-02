@@ -3,6 +3,8 @@ Wie schnell und wie sparsam ist das Werkzeug? Steht im Debug-Verlauf und im Prob
 
   Pace.turn    eine Seite geht auf. Gemessen wird vom Klick, bis alles gezeichnet ist. Ab SLOW steht es im Verlauf
   Pace.pages   Seite -> (wie oft, längste Zeit in ms, Summe)
+  Pace.opened  dasselbe für ein Fenster: vom Klick, der es öffnet, sonst von seinem Entstehen an (activity.born)
+  Pace.drag    Ziehen an einem Fenster oder einer Trennlinie: der langsamste Schritt. Was ruckelt, steht danach im Verlauf
   Pace.tell    alle EVERY Minuten eine Zeile mit Arbeitsspeicher und Prozessorzeit, beim Beenden eine Zusammenfassung
   Pace.moved   Fenster auf einen anderen Bildschirm oder in eine andere Größe gebracht
   Pace.still   seit wann niemand etwas bedient hat. Danach richtet sich, wie oft nachgesehen wird und wann der Index der Mod aus dem Speicher geht
@@ -13,7 +15,10 @@ from __future__ import annotations
 
 import sys
 import time
+import tkinter as tk
 
+import activity
+import lang
 import winhelp
 from lang import num
 
@@ -45,8 +50,13 @@ class Pace:
         self._began = self._told = time.monotonic()
         self._used = time.process_time()
         self._where, self._job = "", None
+        self._steps: dict[str, list] = {}                    # was gerade gezogen wird -> [Schritte, längster in ms, Auftrag zum Aufschreiben], siehe drag
+        self._drawing = False
         for seq in ("<KeyPress>", "<ButtonPress>", "<MouseWheel>"):
             app.bind_all(seq, self.touch, add="+")
+        app.bind_class("Toplevel", "<Map>", self.opened, add="+")
+        app.bind_class("Toplevel", "<Configure>", self._sized, add="+")
+        app.bind_class("TPanedwindow", "<B1-Motion>", lambda e: self.drag(f"Trennlinie in {self.name(e.widget.winfo_toplevel())}"), add="+")
         app.bind("<Configure>", self._shifted, add="+")
         app.after(EVERY * 60_000, self._regular)
 
@@ -93,6 +103,7 @@ class Pace:
 
     def _shifted(self, e) -> None:
         if e.widget is self.app:
+            self._sized(e)
             if self._job:
                 self.app.after_cancel(self._job)
             self._job = self.app.after(1500, self.moved)     # erst, wenn es steht
@@ -116,14 +127,53 @@ class Pace:
         start = self._from if now - self._from < 1 else now
         self._from, self._run = 0.0, self._run + 1
         run = self._run
-        # erst kommt alles an die Reihe, was die Seite noch ordnet und malt. Ein zweites Mal, weil Ordnen neues Malen auslöst
-        self.app.after_idle(lambda: self.app.after(1, lambda: self.app.after_idle(lambda: self._done(page, start, run))))
+        self._drawn(lambda: run == self._run and self._done(page, start))      # sonst ging inzwischen schon die nächste auf
 
-    def _done(self, page: str, start: float, run: int) -> None:
-        if run != self._run:                                 # inzwischen ging schon die nächste auf
-            return
+    def _drawn(self, then) -> None:
+        """Erst kommt alles an die Reihe, was noch zu ordnen und zu malen ist. Ein zweites Mal, weil Ordnen neues Malen auslöst."""
+        self.app.after_idle(lambda: self.app.after(1, lambda: self.app.after_idle(then)))
+
+    def _done(self, page: str, start: float) -> None:
         took = round((time.perf_counter() - start) * 1000)
         n, most, total = self.pages.get(page, (0, 0, 0))
         self.pages[page] = n + 1, max(most, took), total + took
         if took >= SLOW:
             self.app.activity.note("Wechsel", f"{page}: {took} ms")
+
+    # ---------- Fenster ----------
+    def name(self, win: tk.Misc) -> str:
+        """Der Titel ohne das, was ein Fenster vom Fall oder von einer Datei dazuschreibt. Die Zusammenfassung geht auch in Problemberichte."""
+        title = "" if win is self.app else lang._titles.get(win, "")
+        return f"Fenster „{title.split(': ')[0].rsplit(' – ', 1)[-1]}“" if title else "Hauptfenster" if win is self.app else "Fenster"
+
+    def opened(self, e) -> None:
+        """Nur beim ersten Erscheinen. Hinweise beim Zeigen und Aufklapplisten zählen nicht."""
+        if (start := activity.born.pop(e.widget, None)) and not e.widget.wm_overrideredirect():
+            page = self.name(e.widget)
+            self._drawn(lambda: self._done(page, start))
+
+    def _sized(self, e) -> None:
+        """Nur eine andere Größe. Verschieben kostet nichts."""
+        size = e.width, e.height
+        before, e.widget.pace_size = getattr(e.widget, "pace_size", size), size
+        if before != size and (e.widget is self.app or not e.widget.wm_overrideredirect()):
+            self.drag(f"Größe von {self.name(e.widget)}")
+
+    def drag(self, what: str) -> None:
+        """Ein Schritt beim Ziehen. Gemessen wird bis zum fertigen Bild, und immer nur einer auf einmal."""
+        if self._drawing:
+            return
+        self._drawing, start = True, time.perf_counter()
+        self._drawn(lambda: self._dragged(what, start))
+
+    def _dragged(self, what: str, start: float) -> None:
+        self._drawing = False
+        n, most, job = self._steps.get(what, (0, 0, None))
+        if job:
+            self.app.after_cancel(job)
+        self._steps[what] = [n + 1, max(most, round((time.perf_counter() - start) * 1000)), self.app.after(1000, lambda: self._let_loose(what))]
+
+    def _let_loose(self, what: str) -> None:
+        n, most, _ = self._steps.pop(what)
+        if n >= 3 and most >= SLOW:                          # ein einzelner Schritt ist kein Ziehen, sondern etwa das Vergrößern auf den ganzen Bildschirm
+            self.app.activity.note("Wechsel", f"{what} gezogen: bis {most} ms je Schritt, {n} Schritte")

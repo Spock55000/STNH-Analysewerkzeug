@@ -14,6 +14,7 @@ import threading
 import tkinter as tk
 from tkinter import ttk
 
+import ownbind
 from lang import tr
 
 LEAST, WAIT, MOST = 2, 180, 10                   # Zeichen, Millisekunden nach dem letzten Tastendruck, Zeilen
@@ -31,7 +32,7 @@ class Box:
         entry.bindtags((tag, *entry.bindtags()))
         for seq, fn in (("<KeyRelease>", self._typed), ("<Down>", lambda e: self._step(1)), ("<Up>", lambda e: self._step(-1)), ("<Return>", self._enter), ("<Escape>", self._escape),
                         ("<ButtonRelease-1>", lambda e: self._empty()), ("<FocusOut>", lambda e: self.app.after(60, self._left))):
-            entry.bind_class(tag, seq, fn)
+            ownbind.bind(entry, tag, seq, fn)
         top = entry.winfo_toplevel()
         self._at = ""                                        # Lage des Fensters, als die Liste aufging
         top.bind("<Configure>", lambda e: e.widget is top and self.win and top.geometry() != self._at and self.close(), add="+")

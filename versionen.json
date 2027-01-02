@@ -1,5 +1,27 @@
 [
  {
+  "version": "2.12.0",
+  "datum": "02.01.2027",
+  "de": [
+   "Die Einstellungen gehen viel schneller auf und zu. Gebaut wird nur noch der Bereich, den du ansiehst. Nur beim ersten Mal nach einer neuen Version dauert es etwas länger.",
+   "Alle anderen Fenster öffnen sich ebenfalls schneller. Ein neues Fenster färbt nur noch sich selbst.",
+   "Weniger Speicher: Geschlossene Fenster mit Tabellen geben jetzt alles wieder frei, auch MIDAS. „Texte & Vorschau“ gibt die Texte frei, wenn du 15 Minuten nichts anklickst, und liest sie beim nächsten Klick von selbst neu.",
+   "Der Debug-Verlauf nennt Fenster, die zum Öffnen lange brauchen oder beim Ziehen ruckeln. Die Zeile „KI“ steht nur noch da, wenn sich etwas geändert hat."
+  ],
+  "en": [
+   "The settings open and close much faster. Only the section you are looking at gets built. Only the first time after a new version takes a little longer.",
+   "All other windows open faster too. A new window now only colours itself.",
+   "Less memory: closed windows with tables now release everything, including MIDAS. “Texts & Preview” releases the texts when you have not clicked anything for 15 minutes and reads them again by itself at the next click.",
+   "The debug log names windows that take long to open or stutter while being dragged. The “KI” line only appears when something has changed."
+  ],
+  "fi": [
+   "Asetukset avautuvat ja sulkeutuvat paljon nopeammin. Vain katsomasi osio rakennetaan. Vain ensimmäinen kerta uuden version jälkeen kestää hieman kauemmin.",
+   "Myös kaikki muut ikkunat avautuvat nopeammin. Uusi ikkuna värittää enää vain itsensä.",
+   "Vähemmän muistia: suljetut taulukkoikkunat vapauttavat nyt kaiken, myös MIDAS. ”Tekstit ja esikatselu” vapauttaa tekstit, kun et ole napsauttanut mitään 15 minuuttiin, ja lukee ne itse uudelleen seuraavalla napsautuksella.",
+   "Virheenkorjausloki nimeää ikkunat, joiden avaaminen kestää kauan tai jotka nykivät vedettäessä. Rivi ”KI” näkyy enää vain, kun jokin on muuttunut."
+  ]
+ },
+ {
   "version": "2.11.0",
   "datum": "02.01.2027",
   "de": [

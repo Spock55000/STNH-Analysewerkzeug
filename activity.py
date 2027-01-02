@@ -193,10 +193,18 @@ def _pressed(w, label: str = "") -> None:
     look_soon(w)
 
 
+born: "weakref.WeakKeyDictionary[tk.Toplevel, float]" = weakref.WeakKeyDictionary()      # Fenster -> wann der Klick kam, der es geöffnet hat, sonst wann es entstand. Für pace.Pace.opened
+_since = [0.0]                            # seit wann der Befehl läuft, der gerade läuft. 0 = keiner
+
+
 def _wrap(w, fn, label: str = ""):
     def run(*args):
-        _pressed(w, label)
-        return fn(*args)
+        before, _since[0] = _since[0], time.perf_counter()
+        try:
+            _pressed(w, label)
+            return fn(*args)
+        finally:
+            _since[0] = time.perf_counter() if before else 0.0      # dazwischen hat vielleicht jemand eine Rückfrage gelesen, die Zeit zählt nicht
     run._logged = True
     return run
 
@@ -209,6 +217,9 @@ def _patch() -> None:
     options, heading, show = tk.Misc._options, ttk.Treeview.heading, commondialog.Dialog.show
 
     def new_options(self, cnf, kw=None):
+        if isinstance(self, tk.Toplevel) and not hasattr(self, "tk_born"):      # läuft beim Entstehen jedes Fensters als Erstes
+            self.tk_born = True
+            born[self] = _since[0] or time.perf_counter()
         cnf = tk._cnfmerge((cnf, kw)) if kw else tk._cnfmerge(cnf)
         if isinstance(cnf, dict) and callable(cnf.get("command")) and not hasattr(cnf["command"], "_logged") \
                 and not isinstance(self, (ttk.Scrollbar, tk.Scrollbar, tk.Scale)):
@@ -233,6 +244,7 @@ def _patch() -> None:
             got = show(self, **opts)
         finally:
             asking = before
+            _since[0] = time.perf_counter() if _since[0] else 0.0      # die Zeit zum Lesen zählt nicht
         if kind in DIALOGS.values():
             files = [got] if isinstance(got, str) else list(got or ())
             got_text = ", ".join(Path(str(f)).name for f in files[:5] if f) + (f" … ({len(files)})" if len(files) > 5 else "") or "abgebrochen"

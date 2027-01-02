@@ -63,10 +63,13 @@ PAGES = {"general": "Allgemein", "look": "Aussehen", "folders": "Ordner", "ai": 
 
 
 class Settings(tk.Toplevel):
-    """Links die Bereiche, rechts nur das, was dazugehört. Alles wirkt sofort."""
+    """Links die Bereiche, rechts nur das, was dazugehört. Alles wirkt sofort.
+    Gebaut wird ein Bereich erst, wenn ihn jemand ansieht: Alle acht auf einmal kosteten auf einem großen Bildschirm über eine Sekunde."""
+    NEED = "settings_need"                                   # [wofür, Breite, Höhe]: So viel braucht der größte Bereich, siehe _fit
 
     def __init__(self, app, page: str = ""):
         super().__init__(app)
+        self.withdraw()                                      # erscheint erst, wenn alles steht
         self.app, s = app, app.scale
         self.title("Einstellungen")
         self.transient(app)
@@ -88,30 +91,54 @@ class Settings(tk.Toplevel):
         self.stage.grid_columnconfigure(0, weight=1)
         self.pages: dict[str, ttk.Frame] = {}
         self.notes: list[ttk.Label] = []
-        for key in self.parts:
-            name = PAGES[key]
-            self.pages[key] = ttk.Frame(self.stage)
-            ttk.Label(self.pages[key], text=name, style="Title.TLabel").pack(anchor="w", pady=(0, 6))
-            getattr(self, "_page_" + key)(self.pages[key])
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.bind("<Escape>", lambda e: self.close())
-        self.now = ""
+        self.now, self.need = "", self._known()
         self.open(page if page in self.parts else app.cfg.get("settings_page") if app.cfg.get("settings_page") in self.parts else "general")
-        app.apply_theme()                                    # ruft auch relabel
-        self.relabel()
-        self.update_idletasks()
+        if not any(self.need):                               # einmal je Version, Sprache, Form und Stufe: Nur so ist bekannt, wie groß das Fenster sein muss
+            self.all()
+        app.apply_theme()
+        self._parts_shown()
+        self._fit()
         places.remember(app, self, "settings_size", (self.winfo_reqwidth(), self.winfo_reqheight()))
-        self._watch()
+        self.deiconify()
         self.nav.focus_set()
 
     # ---------- Bereiche ----------
+    def _build(self, key: str):
+        """Ein Bereich mit allem, was darin steht."""
+        if key not in self.pages:
+            page = self.pages[key] = ttk.Frame(self.stage)
+            ttk.Label(page, text=PAGES[key], style="Title.TLabel").pack(anchor="w", pady=(0, 6))
+            getattr(self, "_page_" + key)(page)
+            self._fresh(key)
+
+    def all(self):
+        """Jeden Bereich, auch die noch nie gezeigten."""
+        for key in self.parts:
+            self._build(key)
+
+    def _for(self) -> str:
+        """Wovon abhängt, wie groß die Bereiche sind."""
+        app = self.app
+        return f"{app.TOOL} {lang.current} {app.cfg['form']} {app.scale:.3f} {app.expert} {role.of(app.cfg)}"
+
+    def _known(self) -> tuple[int, int]:
+        old = self.app.cfg.get(self.NEED)
+        ok = isinstance(old, list) and len(old) == 3 and old[0] == self._for() and all(type(x) is int and 0 < x < 20_000 for x in old[1:])
+        return (old[1], old[2]) if ok else (0, 0)
+
     def open(self, key: str):
+        new = key not in self.pages
+        self._build(key)
         if key != self.now:
             if self.now:
                 self._leave()
                 self.pages[self.now].grid_remove()
             self.now = key
             self.pages[key].grid(row=0, column=0, sticky="nsew")
+            if new and self.winfo_viewable():                # beim Öffnen des Fensters kommt das erst am Ende
+                self._fit()
             if self.app.cfg.get("settings_page") != key:
                 self.app.set_option("settings_page", key)
         self.nav.selection_clear(0, "end")
@@ -119,15 +146,20 @@ class Settings(tk.Toplevel):
         self.nav.activate(self.parts.index(key))
 
     def _fit(self):
-        """So groß wie der größte Bereich, dann ändert sich beim Wechseln nichts."""
-        self.stage.grid_propagate(True)
+        """So groß wie der größte Bereich, dann ändert sich beim Wechseln nichts. Die noch nicht gebauten zählen mit dem, was sie beim letzten Mal brauchten."""
         for w in self.pages.values():
             w.grid(row=0, column=0, sticky="nsew")
         self.update_idletasks()
-        wide, high = max(w.winfo_reqwidth() for w in self.pages.values()), max(w.winfo_reqheight() for w in self.pages.values())
+        if "ai" in self.pages:                               # der rollende Bereich sagt sonst erst, wie breit er sein möchte, wenn er zu sehen war
+            self.roll.layout()
+            self.update_idletasks()
+        least = self._known()                                # nach einem Wechsel von Sprache oder Form unbekannt, dann zählt nur, was gebaut ist
+        wide, high = max(least[0], *(w.winfo_reqwidth() for w in self.pages.values())), max(least[1], *(w.winfo_reqheight() for w in self.pages.values()))
         for k, w in self.pages.items():
             if k != self.now:
                 w.grid_remove()
+        if len(self.pages) == len(self.parts) and (wide, high) != least or any(least) and (wide > least[0] or high > least[1]):
+            self.app.cfg[self.NEED] = [self._for(), wide, high]      # gespeichert wird es mit dem Platz des Fensters beim Schließen
         self.stage.configure(width=wide, height=high)
         self.stage.grid_propagate(False)
         self.update_idletasks()
@@ -215,8 +247,6 @@ class Settings(tk.Toplevel):
         text = lang.note(lang.current)
         self.lbl_lang.configure(text=text)
         self.row_lang.pack(fill="x", pady=(0, 10), before=self.at_lang) if text else self.row_lang.pack_forget()
-        if hasattr(self, "lbl_about"):
-            self.lbl_about.configure(text=text)
 
     def _editors(self) -> list[tuple[str, str]]:
         """(Wert, Name) der Auswahl. Ein selbst gewähltes Programm bleibt in der Liste."""
@@ -293,6 +323,7 @@ class Settings(tk.Toplevel):
         low.pack(fill="x")
         self.lbl_link = ttk.Label(low, style="Muted.TLabel", wraplength=int(520 * app.scale), justify="left")
         self.lbl_link.pack(side="left", anchor="w")
+        self._watch()
 
     def _choose_role(self, n: int):
         self.app.set_role(list(role.ROLES)[n])
@@ -643,7 +674,6 @@ class Settings(tk.Toplevel):
         ttk.Button(self.item(page, "Problem mit A.R.G.U.S.?", "Für Fehler im Werkzeug selbst, nicht in der Mod"), text="🛠 Problem melden …", command=app.show_trouble).pack()
         self.lbl_about = ttk.Label(page, style="Muted.TLabel", wraplength=int(680 * app.scale), justify="left")
         self.lbl_about.pack(anchor="w")
-        self._lang_note()
         brand.about(page, app)
 
     def _look(self, key: str, value: str):
@@ -689,8 +719,8 @@ class Settings(tk.Toplevel):
     def _leave(self):
         """Was in einem Feld steht, das den Zeiger noch hat, gilt auch."""
         if self.now == "folders":
-            for key in self.rows:
-                self.apply(key)
+            if self._keep_folders():
+                self.relabel()
         elif self.now == "cases":
             self._tags()
 
@@ -742,47 +772,74 @@ class Settings(tk.Toplevel):
                                  if not any(x.startswith("en") for x in words.books) else "Wörterbücher: Deutsch und Englisch von Windows. Gemerkte Wörter stehen nur in den Einstellungen des Werkzeugs.")
 
     def relabel(self):
-        """Nach einem Wechsel von Sprache, Farbe oder Form."""
-        self.picker.show()
-        self._lang_note()
+        """Nach einem Wechsel von Sprache, Farbe oder Form, und wenn sich anderswo etwas geändert hat, das hier steht."""
+        for key in self.pages:
+            self._fresh(key)
+        self._parts_shown()
+        self._fit()
+
+    def _fresh(self, key: str):
+        """Was in einem Bereich von Sprache, Farbe oder einer Einstellung abhängt."""
+        getattr(self, f"_fresh_{key}", lambda: None)()
+
+    def _fresh_look(self):
         cfg = self.app.cfg
         for (key, value), b in self.btn_looks.items():       # Farben in der Form von jetzt, Formen in der Farbe von jetzt
             img = sample.show(self.app, f"{key} {value}", *((value, cfg["form"]) if key == "theme" else (cfg["theme"], value)))
             b.configure(image=img, style="Pick.TButton" if value == cfg[key] else "Choice.TButton")
         self._zoomed()
-        self._show_editor()
-        self._show_tips()
+        for which, b in self.btn_icons.items():
+            b.configure(style="Pick.TButton" if which == brand.chosen(cfg) else "Choice.TButton")
+
+    def _fresh_ai(self):
         self._show_choice()
         self._cloud_show()
+
+    def _fresh_about(self):
+        self.lbl_about.configure(text=lang.note(lang.current))
+
+    def _fresh_cases(self):
         self.cmb_archive.configure(values=[tr(x) for x in ARCHIVE.values()])
         self.cmb_archive.current(self.app.cfg.get("archive") == "show")
         self.var_discord.set(outlets.discord())              # der gemeinsame Schalter kann sich ändern, während das Fenster offen ist
         self.cmb_place.configure(values=[tr("Discord-App"), tr("Browser")])
         self.cmb_place.current(int(self.app.cfg.get(outlets.PLACE) == outlets.BROWSER))
-        for which, b in self.btn_icons.items():
-            b.configure(style="Pick.TButton" if which == brand.chosen(self.app.cfg) else "Choice.TButton")
+
+    def _fresh_general(self):
+        cfg = self.app.cfg
+        self.picker.show()
+        self._lang_note()
+        self._show_editor()
+        self._show_tips()
         self.found = [ed for ed in EDITIONS if ed in self.app.editions()]
         self.cmb_edition.configure(values=[tr(EDITIONS[ed]) for ed in self.found])
         self.cmb_edition.set(tr(EDITIONS[self.app.edition]))
-        self.mods.fill()
         self.cmb_role.configure(values=[tr(x) for x in role.ROLES.values()])
         self.cmb_role.set(tr(role.ROLES[role.of(cfg)]))
         self.lbl_misfit.configure(text=self.app.misfit(), foreground=self.app.pal["warn"])
-        fine = True
+
+    def _fresh_folders(self):
+        self.mods.fill()
         for key, (var, mark, sub) in self.rows.items():
             ok = folder_ok(var.get(), sub)
             if key in role.KEYS and not var.get().strip():   # die braucht nicht jeder
                 mark.configure(text="–", foreground="")
                 continue
-            fine = fine and ok
             mark.configure(text="✓" if ok else "✗", foreground=self.app.pal["ok" if ok else "warn"])
-        at = self.parts.index(self.now)
+
+    def _fine(self) -> bool:
+        """Sind alle Ordner da, die jeder braucht?"""
+        typed = getattr(self, "rows", {})
+        return all(folder_ok(typed[key][0].get() if key in typed else str(self.app.cfg[key]), sub) for _, key, sub in FOLDERS if key not in role.KEYS or (typed[key][0].get() if key in typed else str(self.app.cfg[key])).strip())
+
+    def _parts_shown(self):
+        """Die Liste links."""
+        at, fine = self.parts.index(self.now), self._fine()
         self.nav.delete(0, "end")
         for key, name in ((k, PAGES[k]) for k in self.parts):
             self.nav.insert("end", f" {tr(name)}" + ("  ⚠" if key == "folders" and not fine else ""))
         self.nav.selection_set(at)
         self.nav.activate(at)
-        self._fit()
 
     def _choose_edition(self):
         self.app.set_edition(self.found[self.cmb_edition.current()])
@@ -796,14 +853,25 @@ class Settings(tk.Toplevel):
             self.apply(key)
 
     def apply(self, key: str):
-        var = self.rows[key][0]
-        if not self.app.set_folder(key, var.get().strip()):
-            var.set(self.app.cfg[key])
+        self._keep_folder(key)
         self.relabel()
 
+    def _keep_folder(self, key: str) -> bool:
+        """Hat sich etwas geändert?"""
+        var, before = self.rows[key][0], self.app.cfg[key]
+        if self.app.set_folder(key, var.get().strip()):
+            return self.app.cfg[key] != before
+        var.set(before)
+        return True
+
+    def _keep_folders(self) -> bool:
+        return any([self._keep_folder(key) for key in self.rows])
+
     def close(self):
-        for key in self.rows:                               # auch das Feld, in dem der Mauszeiger noch steht
-            self.apply(key)
-        self._tags()
-        self._nick()
+        """Übernimmt auch das Feld, in dem der Zeiger noch steht. Was nie gebaut wurde, hat nichts zu übernehmen."""
+        if "folders" in self.pages:
+            self._keep_folders()
+        if "cases" in self.pages:
+            self._tags()
+            self._nick()
         self.destroy()

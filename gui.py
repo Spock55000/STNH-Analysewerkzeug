@@ -149,7 +149,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "2.11.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "2.12.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -610,6 +610,7 @@ class App(tk.Tk):
         self._own_model = self.cfg["ollama_model"]
         self.ai_parts: list[aibutton.Button] = []
         self.ai_menus: list[aibutton.More] = []
+        self._worn = self._engines_told = None               # Design, Form und Größe beim letzten Färben; was zuletzt über die KIs im Verlauf stand
         self._held: tuple = ()                               # Knöpfe, die gerade deswegen gesperrt sind
         self.mirrors: dict[str, places.Mirror] = {}         # Texte im eigenen Fenster
         if not places.remember(self, self, "main", (int(1500 * self.scale), int(900 * self.scale)), first=False) and sys.platform == "win32":
@@ -1046,19 +1047,54 @@ class App(tk.Tk):
         return self.cfg["theme"] in look.DARK
 
     def apply_theme(self):
+        """Nach einem Wechsel von Design, Form oder Größe alles. Sonst nur, was seit dem letzten Mal dazukam: Jedes Fenster ruft das beim Öffnen, und alles neu zu färben dauerte auf einem großen Bildschirm länger als das Fenster selbst."""
+        now = self.cfg["theme"], self.cfg["form"], bool(self.cfg.get("safe_colours")), self.scale
+        if now == self._worn:
+            self._dress_new()
+            return
+        self._worn = now
+        self._dress_all()
+
+    def _fresh_ones(self, things) -> list:
+        """Was noch nicht die Farben von jetzt trägt. Danach gilt es als gefärbt."""
+        out = [w for w in things if getattr(w, "worn", None) != self._worn]
+        for w in out:
+            w.worn = self._worn
+        return out
+
+    def _dress_fields(self):
+        p = self.pal
+        for lb in self._fresh_ones(self.texts_extra):
+            lb.configure(bg=p["field"], fg=p["fg"], selectbackground=p["sel"], selectforeground=p["selfg"])
+        for t in self._fresh_ones(self.texts):
+            t.configure(bg=p["field"], fg=p["fg"], insertbackground=p["fg"], selectbackground=p["sel"],
+                        selectforeground=p["selfg"], highlightthickness=0)
+            t.tag_configure("hit", background=p["hit"])
+            t.tag_configure("head", foreground=p["fg"])
+
+    def _dress_testplan(self):
+        win = self._testplan
+        if win and win.winfo_exists() and self._fresh_ones([win.tree]):
+            win.panel.paint()
+            for tag, colour in (("head", "fg"), (testplan.OK, "ok"), (testplan.BUG, "bad"), (testplan.SKIP, "muted"), (testplan.LATER, "warn")):
+                win.tree.tag_configure(tag, foreground=self.pal[colour])
+
+    def _dress_new(self):
+        self._dress_fields()
+        self._dress_testplan()
+        for win in self._fresh_ones(self.windows()):
+            self._dark_titlebar(win)
+        for b in self._fresh_ones((*self.ai_parts, *self.ai_menus)):
+            b.show()
+
+    def _dress_all(self):
         glance.safe = bool(self.cfg.get("safe_colours"))
         p = self.pal
         self.look.apply()
         self.header.show(self._header_line())
         self.minsize(int(1000 * self.scale), int((650 + look.Header.HIGH * self.look.modern) * self.scale))
         zoom.clamp(self, self)
-        for lb in getattr(self, "texts_extra", []):
-            lb.configure(bg=p["field"], fg=p["fg"], selectbackground=p["sel"], selectforeground=p["selfg"])
-        for t in self.texts:
-            t.configure(bg=p["field"], fg=p["fg"], insertbackground=p["fg"], selectbackground=p["sel"],
-                        selectforeground=p["selfg"], highlightthickness=0)
-            t.tag_configure("hit", background=p["hit"])
-            t.tag_configure("head", foreground=p["fg"])
+        self._dress_fields()
         trees = [self.tree, self.bug_tree, self.deps_page.tree] + ([self.testmod_page.tree] if hasattr(self, "testmod_page") else []) + \
             ([self.news_page.tree] if hasattr(self, "news_page") else []) + \
             ([self.text_page.tree] if hasattr(self, "text_page") else []) + ([self.log_page.tree] if hasattr(self, "log_page") else []) + \
@@ -1066,12 +1102,8 @@ class App(tk.Tk):
             ([self.audit_page.tree] if hasattr(self, "audit_page") else [])
         if self._devtalk and self._devtalk.winfo_exists():
             self._devtalk.fill()                             # die Nachrichten tragen ihre Farben selbst
-        if self._testplan and self._testplan.winfo_exists():
-            self._testplan.panel.paint()
-            t = self._testplan.tree
-            for tag, colour in (("head", "fg"), (testplan.OK, "ok"), (testplan.BUG, "bad"), (testplan.SKIP, "muted"), (testplan.LATER, "warn")):
-                t.tag_configure(tag, foreground=p[colour])
-        tables.paint()
+        self._dress_testplan()
+        tables.paint()                                       # neue Tabellen färben sich beim Entstehen selbst
         for tree in trees:
             for st, (_, light, dark, _) in STATUS_INFO.items():
                 tree.tag_configure(st, background=dark if self.dark else light, foreground=p["fg"])
@@ -1089,7 +1121,7 @@ class App(tk.Tk):
             if isinstance(w, ttk.Combobox) and self.tk.eval(f"winfo exists {w}.popdown.f.l") == "1":
                 self.tk.call(f"{w}.popdown.f.l", "configure", "-background", p["field"], "-foreground", p["fg"],
                              "-selectbackground", p["sel"], "-selectforeground", p["selfg"])
-        for win in self.windows():
+        for win in self._fresh_ones(self.windows()):
             self._dark_titlebar(win)
         self._on_engines(getattr(self, "_engines", ([], False)), self.engines_known)
 
@@ -1114,7 +1146,7 @@ class App(tk.Tk):
 
     @classmethod
     def _widgets(cls, w):
-        for c in w.winfo_children():
+        for c in list(w.children.values()):                  # das Verzeichnis von tkinter: Tk nach jedem einzeln zu fragen kostet ein Vielfaches
             yield c
             yield from cls._widgets(c)
 
@@ -2038,6 +2070,8 @@ class App(tk.Tk):
         self.away_note()
         self._discord(on)
 
+    TOOL = VERSION
+
     ALL_OFF = "Discord wird für Fehlerberichte nicht mehr benutzt. Melde ab jetzt im Berichte-Repo. Vorhandene Links bleiben in deinen Fällen. Wieder einschalten kannst du es unter ⚙ Einstellungen, „Meldungen“."
 
     def discord_for_all(self, on: bool):
@@ -2125,7 +2159,7 @@ class App(tk.Tk):
     def set_option(self, key: str, value):
         self.cfg[key] = value
         save_config(self.cfg)
-        if key == costs.OPTION and self._settings and self._settings.winfo_exists():
+        if key == costs.OPTION and self._settings and self._settings.winfo_exists() and hasattr(self._settings, "var_costs"):
             self._settings.var_costs.set(value)
 
     def set_folder(self, key: str, path: str) -> bool:
@@ -2276,12 +2310,22 @@ class App(tk.Tk):
                 self.let_go()
             self.after(100, self._poll)
 
+    def _forget_closed(self):
+        """Geschlossene Fenster, auf die hier noch ein Name zeigt. Das von MIDAS hielt damit die ganze eingelesene Mod fest, auch nachdem der Index weg war."""
+        for name, w in list(vars(self).items()):
+            if isinstance(w, tk.Toplevel) and not w.winfo_exists():
+                setattr(self, name, None)
+        for d in (self.log_windows, self._big):
+            for key in [k for k, w in d.items() if not w.winfo_exists()]:
+                del d[key]
+
     def let_go(self) -> bool:
         """Der Index der Mod belegt ein paar hundert MB. Arbeitet länger niemand damit oder läuft Stellaris, geht er aus dem Speicher. Die nächste Suche liest ihn neu, das dauert ein paar Sekunden.
         Nie, solange etwas läuft oder ein Fenster oder eine Liste ihn noch braucht."""
+        self._forget_closed()
         if self.index is None and self.search is None or self.pace.still() < (pace.PLAYING if self.playing.start else pace.REST):
             return False
-        if self._busy or self.batch or self._beside or self.findings or self.main.select() == str(self.page_text) or any(isinstance(w, tk.Toplevel) and not isinstance(w, logwin.Window) for w in self.winfo_children()):
+        if self._busy or self.batch or self._beside or self.findings or self.text_page.working or any(isinstance(w, tk.Toplevel) and not isinstance(w, logwin.Window) for w in self.winfo_children()):
             return False
         if not self._index_lock.acquire(blocking=False):     # gerade liest ihn jemand
             return False
@@ -5305,7 +5349,8 @@ class App(tk.Tk):
         """known: False, solange noch niemand nachgesehen hat. Dann ist nichts grau."""
         self._engines, self.engines_known = payload, known
         models, has_claude = payload
-        if known:
+        if known and self._engines_told != payload:          # das hier läuft auch nach einem Wechsel von Farbe oder Sprache
+            self._engines_told = payload
             self.activity.note("KI", f"Modelle: {', '.join(models) or 'keine'}; Claude Code: {'da' if has_claude else 'nicht gefunden'}")
         p = self.pal
         name = self.model()

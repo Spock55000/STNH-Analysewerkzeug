@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import tkinter as tk
 
+import ownbind
 from lang import tr
 
 DELAY = 500                 # Millisekunden
@@ -78,9 +79,9 @@ class HeadTip(Tip):
 
     def __init__(self, tree, tag: str, text: str):
         self.widget, self.text, self.win, self._job = tree, text, None, None
-        tree.bind_class(tag, "<Motion>", self._moved)
+        ownbind.bind(tree, tag, "<Motion>", self._moved)
         for ev in ("<Leave>", "<ButtonPress>", "<Destroy>", "<Unmap>"):
-            tree.bind_class(tag, ev, self.hide)
+            ownbind.bind(tree, tag, ev, self.hide)
 
     def _moved(self, e):
         if self.widget.identify_region(e.x, e.y) != "heading":

@@ -86,7 +86,7 @@ class Asking(AppCase):
         app, end = self.app, time.time() + 20
 
         def poll():
-            for w in app.winfo_children():
+            for w in app.windows():                          # auch eine, die zu den Einstellungen gehört
                 if isinstance(w, costs.Question) and w.winfo_exists():
                     self.asked.append(str(w.winfo_children()[0].winfo_children()[0].cget("text")))
                     w.var_never.set(never)

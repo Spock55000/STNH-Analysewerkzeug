@@ -24,6 +24,7 @@ from tkinter import filedialog, ttk
 
 import lang
 import tablefilter
+import ownbind
 import tips
 import widetable
 from lang import tr
@@ -147,10 +148,10 @@ class Table:
         self.note = ""                                       # Hinweis in der Zeile mit den Filtern
         tag = f"Table{id(self)}"                             # vor allem anderen: Mit Umschalt markiert Tk nur Zeilen, der Befehl der Überschrift kommt nie an
         tree.bindtags((tag, *tree.bindtags()))
-        tree.bind_class(tag, "<ButtonPress-3>", self._right)
-        tree.bind_class(tag, "<<TreeviewSelect>>", lambda e: self.count())
+        ownbind.bind(tree, tag, "<ButtonPress-3>", self._right)
+        ownbind.bind(tree, tag, "<<TreeviewSelect>>", lambda e: self.count())
         for seq in ("<<TreeviewOpen>>", "<<TreeviewClose>>"):
-            tree.bind_class(tag, seq, lambda e: self.soon())
+            ownbind.bind(tree, tag, seq, lambda e: self.soon())
         for seq in ("<Control-c>", "<Control-C>"):
             tree.bind(seq, lambda e: self.copy_rows() or "break")
         self._item, tree.item = tree.item, self.item
@@ -170,10 +171,10 @@ class Table:
                 tree.heading(c, command=lambda c=c: self.click(c))
             self._insert, tree.insert = tree.insert, self.insert
             self._delete, tree.delete = tree.delete, self.delete
-            tree.bind_class(tag, "<Shift-ButtonPress-1>", self._more)
-            tree.bind_class(tag, "<ButtonPress-1>", self._arrow)
-            tree.bind_class(tag, "<B1-Motion>", self._drag)
-            tree.bind_class(tag, "<ButtonRelease-1>", self._drop)
+            ownbind.bind(tree, tag, "<Shift-ButtonPress-1>", self._more)
+            ownbind.bind(tree, tag, "<ButtonPress-1>", self._arrow)
+            ownbind.bind(tree, tag, "<B1-Motion>", self._drag)
+            ownbind.bind(tree, tag, "<ButtonRelease-1>", self._drop)
             for seq in ("<Control-Shift-L>", "<Control-Shift-l>"):
                 tree.bind(seq, self._keys_menu)
             tips.HeadTip(tree, tag, self.HINT)

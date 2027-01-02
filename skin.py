@@ -14,6 +14,8 @@ import tkinter as tk
 from tkinter import font as tkfont
 from tkinter import ttk
 
+import ownbind
+
 BARE = "Skin.Treeview"                           # Stil der Tabelle unter der Fläche: Zellen ohne Text. Den sähe niemand, er kostete beim Rollen aber die meiste Zeit
 MOUSE = ("<ButtonPress-1>", "<B1-Motion>", "<ButtonRelease-1>", "<ButtonPress-3>", "<Motion>", "<Leave>", "<MouseWheel>")
 
@@ -60,7 +62,7 @@ class Skin:
         tag = f"Skin{id(self)}"
         tree.bindtags((*tree.bindtags(), tag))
         for seq in ("<Configure>", "<Map>", "<<TreeviewSelect>>", "<ButtonRelease-1>"):
-            tree.bind_class(tag, seq, lambda e: self.later())
+            ownbind.bind(tree, tag, seq, lambda e: self.later())
         for seq in MOUSE:
             c.bind(seq, lambda e, seq=seq: self._pass(e, seq))
         c.bind("<ButtonPress-1>", self._press)

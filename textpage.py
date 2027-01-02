@@ -55,6 +55,7 @@ class TextPage:
         self._after = None
         self.quick: textquick.Quick | None = None      # für die Vorschläge beim Tippen
         self._reading = False
+        self._coming: list = []                              # was noch zu tun ist, sobald der Index wieder da ist, siehe back
         self._translating = ""                         # Schlüssel, für den die lokale KI gerade übersetzt
         self.base = dict(self.orig)                    # was ohne eigene Eingabe in den Feldern stünde: Text der Mod oder der Sammlung
         self.drafts = textdrafts.Store(app.CASES.parent / "staende" / "textentwuerfe.json")
@@ -303,6 +304,37 @@ class TextPage:
             self.cat = pv.Catalog(app.search, self._game, lambda m: app.q.put(("info", m)), self.lang)
         return self.cat
 
+    @property
+    def working(self) -> bool:
+        """Liest oder übersetzt gerade im Hintergrund, der Index wird also gebraucht."""
+        return bool(self._coming or self._translating or self._reading)
+
+    def back(self, then) -> bool:
+        """Liegt der Index noch im Speicher? Nach einer Weile ohne Bedienung geht er (gui.App.let_go), auch wenn diese Seite offen ist. Dann hier im Hintergrund neu lesen und danach then ausführen."""
+        if self.cat:
+            return True
+        self._coming.append(then)
+        if len(self._coming) > 1:                            # wird schon gelesen
+            return False
+        self._mod, self._game = self.app._paths()
+        self.app.var_info.set("Die Texte werden gerade eingelesen …")
+
+        def done(why: str = ""):
+            todo, self._coming = self._coming, []
+            self.app.var_info.set(f"Textsuche fehlgeschlagen: {why}" if why else "Texte eingelesen.")
+            for do in () if why else dict.fromkeys(todo):    # dreimal getippt heißt nur einmal zeigen
+                do()
+
+        def work():
+            try:
+                self._catalog()
+                self.app.q.put(("callback", done))
+            except Exception as exc:  # noqa: BLE001
+                why = str(exc) or type(exc).__name__
+                self.app.q.put(("callback", lambda: done(why)))
+        threading.Thread(target=work, daemon=True).start()
+        return False
+
     def search(self, query: str = "", exact: bool = False):
         app = self.app
         q = (query or self.var_q.get()).strip().strip("„“\"")
@@ -380,7 +412,7 @@ class TextPage:
 
     def _picked(self):
         sel = self.tree.selection()
-        if not sel or not self.cat:
+        if not sel or not self.back(self._picked):
             return
         key = self._key_of(sel[0])
         if self._translating and self.app.locked and key != self._translating:      # die Antwort läuft gerade in das Feld „Deutsch“
@@ -504,7 +536,7 @@ class TextPage:
         self._after = None
         self.drafts.save()
         i, v = self.info, self.view
-        if not i or not self.cat:
+        if not i or not self.back(self.render):
             return
         self._clear()
         v.insert("end", f"{tr(i.kind)}\n", "title")
@@ -552,6 +584,8 @@ class TextPage:
         en = self._value("english")
         if not self.key or not en.strip():
             messagebox.showinfo("Übersetzen", "Erst einen Eintrag mit englischem Text auswählen.")
+            return
+        if not self.back(self.translate):
             return
         engine = ais.pick(self.app, ais.LOCAL)
         if not engine or not self.app.may_ask(engine):

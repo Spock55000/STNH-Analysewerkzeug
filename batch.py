@@ -176,7 +176,7 @@ class Batch(tk.Toplevel):
         self.transient(app)
         f = ttk.Frame(self, padding=14)
         f.pack(fill="both", expand=True)
-        self.var_head, self.var_now = tk.StringVar(), tk.StringVar()
+        self.var_head, self.var_now = tk.StringVar(self), tk.StringVar(self)
         ttk.Label(f, textvariable=self.var_head, style="Head.TLabel").pack(anchor="w")
         self.var_wait = tk.StringVar(self)
         self.lbl_wait = ttk.Label(f, textvariable=self.var_wait)

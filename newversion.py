@@ -44,7 +44,7 @@ HOSTS = (FILES, "https://release-assets.githubusercontent.com/", "https://object
 BIGGEST, UNPACKED = 80 << 20, 400 << 20
 LINES, LONG = 60, 600                             # so viele Zeilen zeigt „Was ist neu?“ höchstens, und so lang darf eine sein
 # Gehört dem Tester. Steht so etwas in einem Zip, wird es ganz abgelehnt
-OWN = ("faelle", "fallordner", "vorschlaege", "testplan*.json", "testplaene", "einstellungen.json", "einstellungen_vor_fassungen.json", "bugreports", "screenshots", "staende", "grosspruefung", "prompts", "debug", "grundspiel", "testmod_archiv", "spiellogs", KEPT + "*", STAGE, ".git", "*.sav", "*.log")
+OWN = ("faelle", "fallordner", "vorschlaege", "testplan*.json", "testplaene", "einstellungen.json", "einstellungen_vor_fassungen.json", "bugreports", "screenshots", "staende", "grosspruefung", "prompts", "debug", "grundspiel", "testmod_archiv", "spiellogs", "spielstaende", KEPT + "*", STAGE, ".git", "*.sav", "*.log")
 SAVED = ("faelle", "vorschlaege", "testplan*.json", "testplaene", "einstellungen.json")      # klein und nicht zu ersetzen. Bilder und Spielstände bleiben ohnehin liegen
 
 

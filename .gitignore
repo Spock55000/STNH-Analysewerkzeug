@@ -14,6 +14,7 @@ staende/
 grosspruefung/
 prompts/
 /spiellogs/
+/spielstaende/
 *.sav
 *.log
 # Dateien aus der Mod und aus Stellaris (dürfen nicht weitergegeben werden)

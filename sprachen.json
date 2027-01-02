@@ -18802,5 +18802,353 @@
  "{} Fälle ohne Spielstand zählen nicht mit.": {
   "en": "{} cases without a save are not counted.",
   "fi": "{} tapausta ilman tallennusta ei lasketa mukaan."
+ },
+ "Spielstände ließen sich nicht sichern: {}": {
+  "en": "Saves could not be backed up: {}",
+  "fi": "Tallennuksia ei voitu varmuuskopioida: {}"
+ },
+ "Gesicherte Spielstände belegen mehr als {} GB, aufräumen geht unter ⚙ Einstellungen, „Spiel-Logs“.": {
+  "en": "Backed-up saves take up more than {} GB, you can clean up under ⚙ Settings, “Game logs”.",
+  "fi": "Varmuuskopioidut tallennukset vievät yli {} Gt, siivota voi kohdassa ⚙ Asetukset, ”Pelin lokit”."
+ },
+ "Spielstände beim Spielen: {} gesichert, zuletzt {} Uhr.": {
+  "en": "Saves while playing: {} backed up, last at {}.",
+  "fi": "Tallennukset pelatessa: {} varmuuskopioitu, viimeksi klo {}."
+ },
+ "Auf der Platte sind weniger als 5 GB frei.": {
+  "en": "Less than 5 GB are free on the drive.",
+  "fi": "Levyllä on vapaana alle 5 Gt."
+ },
+ "Stellaris überschreibt seine automatischen Spielstände. Mit diesem Schalter legt A.R.G.U.S. beim Spielen jeden neuen in den Ordner „spielstaende“, mit Datum und Uhrzeit. Ob du als Mitspieler im Mehrspieler eigene automatische Spielstände bekommst, ist nicht sicher. Sonst brauchst du die vom Host.": {
+  "en": "Stellaris overwrites its autosaves. With this switch on, A.R.G.U.S. puts every new one into the folder “spielstaende” while you play, with date and time. It is not certain that you get autosaves of your own in multiplayer when you are not the host. If not, you need the host’s saves.",
+  "fi": "Stellaris korvaa automaattitallennuksensa. Kun tämä kytkin on päällä, A.R.G.U.S. laittaa pelatessa jokaisen uuden kansioon ”spielstaende” päivämäärän ja kellonajan kanssa. Ei ole varmaa, saatko moninpelissä omia automaattitallennuksia, jos et ole isäntä. Muuten tarvitset isännän tallennukset."
+ },
+ "Spielstände beim Spielen mitsichern": {
+  "en": "Back up saves while playing",
+  "fi": "Varmuuskopioi tallennukset pelatessa"
+ },
+ "Es wird nur kopiert. Ist „Logs auch im Hintergrund sichern“ an, geht es auch bei geschlossenem Werkzeug.": {
+  "en": "It only copies. If “Save logs in the background too” is on, it also works while the tool is closed.",
+  "fi": "Vain kopioidaan. Jos ”Tallenna lokit myös taustalla” on päällä, se toimii myös työkalun ollessa kiinni."
+ },
+ "Platz für Spielstände": {
+  "en": "Space for saves",
+  "fi": "Tila tallennuksille"
+ },
+ "Öffnet den Ordner mit den gesicherten Spielständen.": {
+  "en": "Opens the folder with the backed-up saves.",
+  "fi": "Avaa kansion, jossa varmuuskopioidut tallennukset ovat."
+ },
+ "{} Spielstände aus {} Partien belegen {}.": {
+  "en": "{} saves from {} games take up {}.",
+  "fi": "{} tallennusta {} pelistä vie {}."
+ },
+ "Spielstände aufräumen": {
+  "en": "Clean up saves",
+  "fi": "Siivoa tallennukset"
+ },
+ "{} ältere Spielstände mit zusammen {} in den Papierkorb legen? Es sind nur die Kopien von A.R.G.U.S., die Spielstände von Stellaris bleiben.": {
+  "en": "Move {} older saves, {} in total, to the recycle bin? These are only the copies made by A.R.G.U.S., the saves of Stellaris stay.",
+  "fi": "Siirretäänkö {} vanhempaa tallennusta, yhteensä {}, roskakoriin? Ne ovat vain A.R.G.U.S.-ohjelman kopioita, Stellaris-pelin tallennukset jäävät."
+ },
+ "Energie": {
+  "en": "Energy",
+  "fi": "Energia"
+ },
+ "Mineralien": {
+  "en": "Minerals",
+  "fi": "Mineraalit"
+ },
+ "Nahrung": {
+  "en": "Food",
+  "fi": "Ruoka"
+ },
+ "Legierungen": {
+  "en": "Alloys",
+  "fi": "Metalliseokset"
+ },
+ "Konsumgüter": {
+  "en": "Consumer goods",
+  "fi": "Kulutustavarat"
+ },
+ "Latinum": {
+  "en": "Latinum",
+  "fi": "Latinum"
+ },
+ "Dilithium": {
+  "en": "Dilithium",
+  "fi": "Dilitium"
+ },
+ "Handelswert": {
+  "en": "Trade value",
+  "fi": "Kauppa-arvo"
+ },
+ "Einfluss": {
+  "en": "Influence",
+  "fi": "Vaikutusvalta"
+ },
+ "Einigkeit": {
+  "en": "Unity",
+  "fi": "Yhtenäisyys"
+ },
+ "Physikforschung": {
+  "en": "Physics research",
+  "fi": "Fysiikan tutkimus"
+ },
+ "Gesellschaftsforschung": {
+  "en": "Society research",
+  "fi": "Yhteiskuntatutkimus"
+ },
+ "Ingenieursforschung": {
+  "en": "Engineering research",
+  "fi": "Insinööritieteiden tutkimus"
+ },
+ "Vorrat springt": {
+  "en": "Stock jumps",
+  "fi": "Varasto hyppää"
+ },
+ "Flotte wächst schnell": {
+  "en": "Fleet grows fast",
+  "fi": "Laivasto kasvaa nopeasti"
+ },
+ "Einseitiger Handel": {
+  "en": "One-sided trade",
+  "fi": "Yksipuolinen kauppa"
+ },
+ "Hohe Abgaben trotz Unzufriedenheit": {
+  "en": "High taxes despite discontent",
+  "fi": "Suuret verot tyytymättömyydestä huolimatta"
+ },
+ "Harmlos wäre: Sofortkauf am Markt, Geschenk, Ereignis, Kriegsbeute oder übernommene Reiche.": {
+  "en": "Harmless reasons: an instant purchase on the market, a gift, an event, spoils of war or integrated empires.",
+  "fi": "Viaton syy olisi: pikaostos markkinoilta, lahja, tapahtuma, sotasaalis tai liitetyt valtakunnat."
+ },
+ "Harmlos wäre: lange gespart, Schiffe aus Ereignissen, übernommene Reiche oder Flotten von Untertanen.": {
+  "en": "Harmless reasons: long saving, ships from events, integrated empires or fleets from subjects.",
+  "fi": "Viaton syy olisi: pitkä säästäminen, tapahtumista saadut laivat, liitetyt valtakunnat tai alamaisten laivastot."
+ },
+ "Harmlos wäre: ein Gegenwert, der nicht jeden Monat fließt, ein Freundschaftsdienst, oder ein Rohstoff, der gerade dringend fehlt.": {
+  "en": "Harmless reasons: something in return that does not flow every month, a favour between friends, or a resource that is badly needed right now.",
+  "fi": "Viaton syy olisi: vastine, joka ei kulje joka kuukausi, ystävänpalvelus tai raaka-aine, josta on juuri kova pula."
+ },
+ "Das kann so gewollt sein: Wie sich ein Untertan wehren darf, legt die Mod fest.": {
+  "en": "This may be intended: the mod decides how a subject may fight back.",
+  "fi": "Tämä voi olla tarkoituksellista: modi määrää, miten alamainen saa puolustautua."
+ },
+ "In diesem Spielstand steht kein Reich eines Spielers.": {
+  "en": "There is no player empire in this save.",
+  "fi": "Tässä tallennuksessa ei ole pelaajan valtakuntaa."
+ },
+ "{}: von {} auf {}. Die Einnahmen in dieser Zeit reichen für höchstens {}.": {
+  "en": "{}: from {} to {}. The income in this time covers {} at most.",
+  "fi": "{}: {} → {}. Tämän ajan tulot riittävät enintään määrään {}."
+ },
+ "Flotte: von {} auf {} in {} Monaten. Legierungen: {} im Monat, {} waren im Vorrat.": {
+  "en": "Fleet: from {} to {} in {} months. Alloys: {} a month, {} were in stock.",
+  "fi": "Laivasto: {} → {}, aika {} kk. Metalliseokset: {} kuukaudessa, {} oli varastossa."
+ },
+ "Bekommt im Monat {} und gibt {}. Nach Marktpreisen {} gegen {}.": {
+  "en": "Gets {} a month and gives {}. At market prices {} against {}.",
+  "fi": "Saa kuukaudessa {} ja antaa {}. Markkinahinnoin {} vastaan {}."
+ },
+ "{} gibt {} % seiner Einnahmen an {} ab, Loyalität {}.": {
+  "en": "{} hands over {}% of its income of {}, loyalty {}.",
+  "fi": "{} luovuttaa {} % tuloistaan ({}), uskollisuus {}."
+ },
+ "Flottengröße": {
+  "en": "Fleet size",
+  "fi": "Laivaston koko"
+ },
+ "Militärstärke": {
+  "en": "Military power",
+  "fi": "Sotilaallinen voima"
+ },
+ "Legierungen im Monat": {
+  "en": "Alloys per month",
+  "fi": "Metalliseokset kuukaudessa"
+ },
+ "Legierungen im Vorrat": {
+  "en": "Alloys in stock",
+  "fi": "Metalliseokset varastossa"
+ },
+ "Energie im Monat": {
+  "en": "Energy per month",
+  "fi": "Energia kuukaudessa"
+ },
+ "Mineralien im Monat": {
+  "en": "Minerals per month",
+  "fi": "Mineraalit kuukaudessa"
+ },
+ "Dilithium im Vorrat": {
+  "en": "Dilithium in stock",
+  "fi": "Dilitium varastossa"
+ },
+ "Latinum im Vorrat": {
+  "en": "Latinum in stock",
+  "fi": "Latinum varastossa"
+ },
+ "Legierungen von Untertanen im Monat": {
+  "en": "Alloys from subjects per month",
+  "fi": "Metalliseokset alamaisilta kuukaudessa"
+ },
+ "Energie von Untertanen im Monat": {
+  "en": "Energy from subjects per month",
+  "fi": "Energia alamaisilta kuukaudessa"
+ },
+ "Selbst gewählte Dateien": {
+  "en": "Files you chose",
+  "fi": "Itse valitut tiedostot"
+ },
+ "Gedacht zum Nachsehen nach der Partie. Ein Spielstand zeigt auch, was du im Spiel über deine Mitspieler nicht sehen darfst. Darum wird erst ausgewertet, wenn Stellaris beendet ist.": {
+  "en": "Meant for looking things up after the game. A save also shows what you may not see about the other players while playing. That is why nothing is evaluated until Stellaris is closed.",
+  "fi": "Tarkoitettu katsottavaksi pelin jälkeen. Tallennus näyttää myös sen, mitä et pelissä saa nähdä muista pelaajista. Siksi arvioidaan vasta, kun Stellaris on suljettu."
+ },
+ "Hier gibt es noch nichts zu zeigen.": {
+  "en": "Nothing to show here yet.",
+  "fi": "Täällä ei ole vielä mitään näytettävää."
+ },
+ "Wirtschaft je Reich": {
+  "en": "Economy by empire",
+  "fi": "Talous valtakunnittain"
+ },
+ "📈 Wirtschaft …": {
+  "en": "📈 Economy …",
+  "fi": "📈 Talous …"
+ },
+ "Zeigt aus den Spielständen einer Partie, wie sich Einkommen, Flotten, Handel und Untertanen der Spieler entwickeln.": {
+  "en": "Shows from the saves of a game how income, fleets, trade and subjects of the players develop.",
+  "fi": "Näyttää pelin tallennuksista, miten pelaajien tulot, laivastot, kauppa ja alamaiset kehittyvät."
+ },
+ "Liest alle Spielstände der gewählten Partie, einen nach dem anderen. Geändert wird nichts.": {
+  "en": "Reads all saves of the chosen game, one after the other. Nothing is changed.",
+  "fi": "Lukee valitun pelin kaikki tallennukset yksi kerrallaan. Mitään ei muuteta."
+ },
+ "Hört nach diesem Spielstand auf und zeigt, was bis dahin gelesen ist.": {
+  "en": "Stops after this save and shows what has been read so far.",
+  "fi": "Lopettaa tämän tallennuksen jälkeen ja näyttää siihen asti luetun."
+ },
+ "Nimmt Spielstände aus einem anderen Ordner, zum Beispiel die vom Host. Mehrere markierst du mit Strg oder Umschalt.": {
+  "en": "Takes saves from another folder, for example the host’s. Select several with Ctrl or Shift.",
+  "fi": "Ottaa tallennuksia toisesta kansiosta, esimerkiksi isännän. Valitse useita Ctrl- tai vaihtonäppäimellä."
+ },
+ "Was die Linien zeigen. Jeder Punkt ist ein Spielstand.": {
+  "en": "What the lines show. Every dot is one save.",
+  "fi": "Mitä viivat näyttävät. Jokainen piste on yksi tallennus."
+ },
+ "Zwischen zwei Punkten weiß A.R.G.U.S. nichts, die Linie verbindet sie nur. Die Militärstärke schwankt auch mit dem Vorrat an Dilithium.": {
+  "en": "Between two dots A.R.G.U.S. knows nothing, the line only connects them. Military power also varies with the stock of dilithium.",
+  "fi": "Kahden pisteen väliltä A.R.G.U.S. ei tiedä mitään, viiva vain yhdistää ne. Sotilaallinen voima vaihtelee myös dilitiumvaraston mukaan."
+ },
+ "Was auffällt": {
+  "en": "What stands out",
+  "fi": "Mikä pistää silmään"
+ },
+ "Stand am:": {
+  "en": "As of:",
+  "fi": "Tilanne:"
+ },
+ "Die drei Tabellen darunter zeigen den Spielstand von diesem Datum.": {
+  "en": "The three tables below show the save from this date.",
+  "fi": "Alla olevat kolme taulukkoa näyttävät tämän päivän tallennuksen."
+ },
+ "Reiche der Spieler": {
+  "en": "Player empires",
+  "fi": "Pelaajien valtakunnat"
+ },
+ "Untertanen": {
+  "en": "Subjects",
+  "fi": "Alamaiset"
+ },
+ "Von Untertanen im Monat": {
+  "en": "From subjects per month",
+  "fi": "Alamaisilta kuukaudessa"
+ },
+ "Untertan": {
+  "en": "Subject",
+  "fi": "Alamainen"
+ },
+ "Lehnsherr": {
+  "en": "Overlord",
+  "fi": "Yliherra"
+ },
+ "Vertrag": {
+  "en": "Agreement",
+  "fi": "Sopimus"
+ },
+ "Seit": {
+  "en": "Since",
+  "fi": "Alkaen"
+ },
+ "Loyalität": {
+  "en": "Loyalty",
+  "fi": "Uskollisuus"
+ },
+ "Höchster Anteil": {
+  "en": "Highest share",
+  "fi": "Suurin osuus"
+ },
+ "Gibt im Monat ab": {
+  "en": "Hands over per month",
+  "fi": "Luovuttaa kuukaudessa"
+ },
+ "Handelsverträge": {
+  "en": "Trade deals",
+  "fi": "Kauppasopimukset"
+ },
+ "Gibt im Monat": {
+  "en": "Gives per month",
+  "fi": "Antaa kuukaudessa"
+ },
+ "Partner": {
+  "en": "Partner",
+  "fi": "Kumppani"
+ },
+ "Bekommt im Monat": {
+  "en": "Gets per month",
+  "fi": "Saa kuukaudessa"
+ },
+ "Wert am Markt": {
+  "en": "Market value",
+  "fi": "Markkina-arvo"
+ },
+ "Verglichen werden nur die Mengen je Monat, mit den Marktpreisen aus der Mod. Steht ein Strich da, gibt es zu einem Rohstoff keinen Marktpreis.": {
+  "en": "Only the monthly amounts are compared, at the market prices from the mod. A dash means that one of the resources has no market price.",
+  "fi": "Vain kuukausimääriä verrataan modin markkinahinnoin. Viiva tarkoittaa, ettei jollakin raaka-aineella ole markkinahintaa."
+ },
+ "Keine Spielstände gefunden. Mit „Spielstände wählen …“ nimmst du welche aus einem anderen Ordner.": {
+  "en": "No saves found. With “Choose saves …” you can take some from another folder.",
+  "fi": "Tallennuksia ei löytynyt. Painikkeella ”Valitse tallennukset …” voit ottaa niitä toisesta kansiosta."
+ },
+ "Stellaris läuft gerade. Ausgewertet wird erst nach dem Beenden.": {
+  "en": "Stellaris is running. Evaluation starts only after it is closed.",
+  "fi": "Stellaris on käynnissä. Arvioidaan vasta sulkemisen jälkeen."
+ },
+ "In diesen Spielständen ließ sich nichts lesen.": {
+  "en": "Nothing could be read in these saves.",
+  "fi": "Näistä tallennuksista ei saatu luettua mitään."
+ },
+ "{} Spielstände, {} bis {}.": {
+  "en": "{} saves, {} to {}.",
+  "fi": "{} tallennusta, {} – {}."
+ },
+ "Weggelassen, weil danach ein älterer Spielstand geladen wurde: {}.": {
+  "en": "Left out because an older save was loaded afterwards: {}.",
+  "fi": "Jätetty pois, koska sen jälkeen ladattiin vanhempi tallennus: {}."
+ },
+ "Aus einer anderen Partie: {}.": {
+  "en": "From another game: {}.",
+  "fi": "Toisesta pelistä: {}."
+ },
+ "Mehr als 2 Jahre liegen zwischen: {}. Dort lassen sich Vorrat und Flotte nicht beurteilen.": {
+  "en": "More than 2 years lie between: {}. Stock and fleet cannot be judged there.",
+  "fi": "Yli 2 vuotta on välissä: {}. Siellä varastoa ja laivastoa ei voi arvioida."
+ },
+ "Auffällig heißt nicht geschummelt. Klick eine Zeile an, dann steht hier, wie es harmlos zustande kommt.": {
+  "en": "Standing out does not mean cheating. Click a row to see here how it can come about harmlessly.",
+  "fi": "Silmiinpistävä ei tarkoita huijausta. Napsauta riviä, niin tässä lukee, miten se voi syntyä viattomasti."
+ },
+ "Nichts Auffälliges gefunden. Das beweist nichts: Geprüft wird nur, was in den Spielständen steht.": {
+  "en": "Nothing stands out. That proves nothing: only what is in the saves is checked.",
+  "fi": "Mitään silmiinpistävää ei löytynyt. Se ei todista mitään: vain tallennusten sisältö tarkistetaan."
  }
 }

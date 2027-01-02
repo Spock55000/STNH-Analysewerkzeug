@@ -24,6 +24,7 @@ import gamelogs
 import places
 import report as rp
 import refuse
+import savekeeper
 import winhelp
 from lang import tr
 
@@ -124,12 +125,26 @@ def keep_logs(app, late: bool = False, running=None, started: str = "") -> None:
     threading.Thread(target=work, daemon=True).start()
 
 
+def keep_saves(app, since: float) -> savekeeper.Keeper:
+    """Spielstände mitsichern, bis stop(). Was gesichert ist, steht in der Zeile unten, kein Fenster stört beim Spielen."""
+    store, count = savekeeper.Store(app.app_dir / savekeeper.FOLDER), [0]
+
+    def said(copies, why):
+        count[0] += len(copies)
+        limit = app.cfg.get(savekeeper.LIMIT)
+        app.q.put(("info", f"Spielstände ließen sich nicht sichern: {tr(why)}" if why else
+                   f"Gesicherte Spielstände belegen mehr als {limit} GB, aufräumen geht unter ⚙ Einstellungen, „Spiel-Logs“." if limit and store.size() > limit * 1024 ** 3 else
+                   f"Spielstände beim Spielen: {count[0]} gesichert, zuletzt {time.strftime('%H:%M')} Uhr."))
+    return savekeeper.Keeper(app.save_root, store, since).start(said)
+
+
 class Watch:
     """Läuft das Spiel? Gefragt wird nur die Programmliste von Windows."""
 
     def __init__(self, app, running=None):
         self.app, self.running = app, running or (lambda: winhelp.running("stellaris.exe"))
         self.start = 0.0                        # seit wann es läuft, 0 = läuft nicht
+        self.keeper: savekeeper.Keeper | None = None      # sichert gerade Spielstände mit
         self.loaded = ("", "")                  # (Fassung, Version) im Ordner der Mod, als es startete. Holt Fork währenddessen eine neue, hat das Spiel sie nicht geladen
 
     def run(self):
@@ -140,8 +155,10 @@ class Watch:
 
     def look(self):
         app = self.app
-        if not (app.cfg.get(OPTION, True) or app.cfg.get(gamelogs.OPTION, True)):
+        saves = bool(app.cfg.get(savekeeper.OPTION))
+        if not (app.cfg.get(OPTION, True) or app.cfg.get(gamelogs.OPTION, True) or saves):
             self.start = 0.0
+            self.save(False)
             return
         on, now = self.running(), time.time()
         if on and not self.start:
@@ -155,6 +172,15 @@ class Watch:
             app.after(4000, lambda: keep_logs(app, started=started))            # Log und Spielstand sind dann fertig geschrieben
             if app.cfg.get(OPTION, True):
                 app.after(4000, lambda: self.gather(start, now, started))
+        self.save(saves and bool(self.start))
+
+    def save(self, on: bool):
+        """Der Schalter gilt sofort, auch mitten in der Partie."""
+        if on and not self.keeper:
+            self.keeper = keep_saves(self.app, self.start)
+        elif not on and self.keeper:
+            self.keeper.stop()
+            self.keeper = None
 
     def began(self, now: float) -> float:
         """Lief das Spiel schon vor dem Werkzeug, verrät system.log den Beginn: Stellaris schreibt es beim Start."""

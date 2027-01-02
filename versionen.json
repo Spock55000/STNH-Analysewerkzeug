@@ -1,5 +1,46 @@
 [
  {
+  "version": "2.14.0",
+  "datum": "02.01.2027",
+  "de": [
+   "Neu in „🎮 Partien“: „📈 Wirtschaft …“. Aus den Spielständen einer Partie zeigt A.R.G.U.S. für jedes Reich der Spieler den Verlauf von Flotte, Militärstärke, Einkommen und Vorräten. Gut für den Mehrspieler.",
+   "Zu jedem Datum stehen dort auch die Handelsverträge mit ihrem Wert am Markt und die Untertanen mit Abgaben und Loyalität.",
+   "„Was auffällt“ nennt Zahlen, nie ein Urteil: ein Vorrat, der stärker springt als das Einkommen hergibt, eine Flotte, die sich schnell verdoppelt, ein einseitiger Handel, hohe Abgaben trotz Unzufriedenheit. Ein Klick zeigt, wie es harmlos zustande kommt.",
+   "Ausgewertet wird erst, wenn Stellaris beendet ist. Namen von Spielern werden nicht gelesen. Auch Spielstände aus anderen Ordnern gehen, zum Beispiel die vom Host."
+  ],
+  "en": [
+   "New in “🎮 Games”: “📈 Economy …”. From the saves of a game, A.R.G.U.S. shows how fleet, military power, income and stocks develop for every player empire. Good for multiplayer.",
+   "For every date it also lists the trade deals with their market value and the subjects with what they hand over and their loyalty.",
+   "“What stands out” gives numbers, never a verdict: a stock that jumps more than the income allows, a fleet that doubles quickly, a one-sided trade, high taxes despite discontent. One click shows how it can come about harmlessly.",
+   "Nothing is evaluated until Stellaris is closed. Player names are not read. Saves from other folders work too, for example the host’s."
+  ],
+  "fi": [
+   "Uutta pelien ikkunassa: ”📈 Talous …”. Pelin tallennuksista A.R.G.U.S. näyttää jokaisen pelaajan valtakunnan laivaston, sotilaallisen voiman, tulojen ja varastojen kehityksen. Hyvä moninpeliin.",
+   "Jokaiselle päivälle näkyvät myös kauppasopimukset markkina-arvoineen sekä alamaiset veroineen ja uskollisuuksineen.",
+   "”Mikä pistää silmään” antaa lukuja, ei koskaan tuomiota: varasto, joka hyppää tuloja enemmän, laivasto, joka kaksinkertaistuu nopeasti, yksipuolinen kauppa, suuret verot tyytymättömyydestä huolimatta. Napsautus näyttää, miten se voi syntyä viattomasti.",
+   "Arvioidaan vasta, kun Stellaris on suljettu. Pelaajien nimiä ei lueta. Myös muiden kansioiden tallennukset käyvät, esimerkiksi isännän."
+  ]
+ },
+ {
+  "version": "2.13.0",
+  "datum": "02.01.2027",
+  "de": [
+   "Neu unter ⚙ Einstellungen, „Spiel-Logs“: „Spielstände beim Spielen mitsichern“. Stellaris überschreibt seine automatischen Spielstände. A.R.G.U.S. kopiert auf Wunsch jeden neuen in den Ordner „spielstaende“, mit Datum und Uhrzeit. Ab Werk ist das aus.",
+   "An den Spielständen von Stellaris ändert A.R.G.U.S. nichts, es wird nur gelesen und kopiert. Sind weniger als 5 GB frei, wird nicht mehr kopiert.",
+   "Wie viel Platz die Kopien belegen, steht daneben. Aufgeräumt wird nur, wenn du es anklickst, und dann in den Papierkorb."
+  ],
+  "en": [
+   "New under ⚙ Settings, “Game logs”: “Back up saves while playing”. Stellaris overwrites its autosaves. If you want, A.R.G.U.S. copies every new one into the folder “spielstaende”, with date and time. It is off by default.",
+   "A.R.G.U.S. changes nothing in the saves of Stellaris, it only reads and copies. With less than 5 GB free it stops copying.",
+   "How much space the copies take up is shown next to it. They are only cleaned up when you click, and then into the recycle bin."
+  ],
+  "fi": [
+   "Uutta kohdassa ⚙ Asetukset, ”Pelin lokit”: ”Varmuuskopioi tallennukset pelatessa”. Stellaris korvaa automaattitallennuksensa. Halutessasi A.R.G.U.S. kopioi jokaisen uuden kansioon ”spielstaende” päivämäärän ja kellonajan kanssa. Oletuksena se on pois.",
+   "A.R.G.U.S. ei muuta Stellaris-pelin tallennuksia, se vain lukee ja kopioi. Kun vapaana on alle 5 Gt, kopiointi loppuu.",
+   "Vieressä näkyy, paljonko tilaa kopiot vievät. Siivotaan vain, kun napsautat, ja silloin roskakoriin."
+  ]
+ },
+ {
   "version": "2.12.0",
   "datum": "02.01.2027",
   "de": [

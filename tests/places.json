@@ -749,6 +749,15 @@
    "📋 Kurz auf Englisch"
   ]
  },
+ "economywin.Window": {
+  "place": "Testen › Partien",
+  "kind": "Fenster",
+  "items": [
+   "▶ Auswerten",
+   "⏹ Anhalten",
+   "Spielstände wählen …"
+  ]
+ },
  "pool.Window": {
   "place": "Testen › Testplan",
   "kind": "Fenster",

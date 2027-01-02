@@ -318,6 +318,8 @@ class Window(tk.Toplevel):
         bar = ttk.Frame(left)
         bar.pack(side="bottom", fill="x", pady=(6, 0))
         tip(ttk.Button(bar, text="⚙ Spiel-Logs …", style="Small.TButton", command=lambda: app.show_settings("logs")), "Ob und wo gesichert wird, wie viel Platz es braucht, und alte Sicherungen einlesen.").pack(side="left")
+        self.btn_economy = tip(ttk.Button(bar, text="📈 Wirtschaft …", style="Small.TButton", command=app.show_economy), "Zeigt aus den Spielständen einer Partie, wie sich Einkommen, Flotten, Handel und Untertanen der Spieler entwickeln.")
+        self.btn_economy.pack(side="left", padx=(6, 0))
         self.btn_measure = tip(ttk.Button(bar, text="⏱ Messlauf …", style="Small.TButton", command=lambda: measurewin.Window(app, self)), "Vergleicht zwei Fassungen der Mod mit demselben Spielstand und führt dich Schritt für Schritt durch.")
         if app.expert:
             self.btn_measure.pack(side="left", padx=(6, 0))

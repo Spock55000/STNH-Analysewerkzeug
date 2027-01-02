@@ -65,6 +65,7 @@ import digest
 import deps
 import devtalk
 import depspage
+import economywin
 import errorlog
 import faces
 import finder
@@ -149,7 +150,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "2.12.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "2.14.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -205,6 +206,8 @@ DEFAULTS = {
     "keep_logs": True,           # game.log und error.log nach dem Spielen sichern, siehe gamelogs.py
     "keep_logs_always": False,   # auch bei geschlossenem Werkzeug, siehe logkeeper.py
     "keep_logs_gb": 5,           # ab dieser Größe sagt das Werkzeug Bescheid, 0 = nie
+    "keep_saves": False,         # Spielstände beim Spielen mitsichern, siehe savekeeper.py
+    "keep_saves_gb": 20,
     "lang": "de",                # Oberfläche: de, en (britisch), fi
 }
 
@@ -4820,6 +4823,13 @@ class App(tk.Tk):
             win.lift()
             return win
         return playwin.Window(self)
+
+    def show_economy(self):
+        """Wirtschaft je Reich, höchstens ein Fenster."""
+        if win := next((w for w in self.winfo_children() if isinstance(w, economywin.Window)), None):
+            win.lift()
+            return win
+        return economywin.Window(self)
 
     def show_testplan(self):
         """Eigenes Fenster mit den Punkten, die in diesem Durchgang zu prüfen sind."""

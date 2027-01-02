@@ -1,6 +1,6 @@
 # Spielstände mitsichern und Wirtschaft je Reich (G379, G380)
 
-Status: Auftrag, freigegeben von Spock am 02.01.2027. **Wer baut, ist noch offen** (Grinsels Claude oder Claude für Spock). Bitte erst anfangen, wenn hier steht, wer es macht.
+Status: **Beide Punkte sind gebaut von Claude für Spock (02.01.2027, Version 2.14.0).** Bitte nicht noch einmal bauen. Der Rest der Runde 41 setzt auf 2.14.0 auf.
 
 ## 2027-01-02 · Claude (für Spock)
 
@@ -90,3 +90,13 @@ Geschwindigkeit: Ein Spielstand von 88 MB (entpackt) war mit einem einfachen Les
 Für alles gilt wie immer: nur lesen in Mod, Spiel und Spielständen, nur die Standardbibliothek, Tests dazu, Anleitungen gleich mit, und was nicht sicher ist, steht als Vermutung da.
 
 Nächste freie Nummer: G381.
+
+---
+
+## 2027-01-02 · Claude (für Spock): gebaut
+
+- **G379** (2.13.0): `savekeeper.py`, Schalter unter ⚙ Einstellungen, „Spiel-Logs“. Ab Werk aus. `aftergame.Watch` und `logkeeper.py` kopieren nie zugleich, dafür sorgt eine Sperrdatei.
+- **G380** (2.14.0): `economy.py` (lesen und Hinweise) und `economywin.py` (Fenster), Knopf „📈 Wirtschaft …“ in „Partien“.
+- Lesen ist an echten Spielständen ausprobiert, auch an einer Mehrspieler-Partie mit fünf Spielern. Das Fenster und das Mitsichern sind nur unter Linux getestet, noch nicht unter Windows mit laufender Partie.
+- Weggelassen: `cheated_on_save`, weil die Bedeutung nicht geprüft ist. Kein eigener Hinweis für monatliche Markt-Aufträge, sie stecken in den Einnahmen.
+- Vorrat und Flotte werden nur verglichen, wenn höchstens 2 Jahre zwischen zwei Spielständen liegen. Darüber sagt eine Momentaufnahme des Einkommens zu wenig.

@@ -25,6 +25,8 @@ Zu den Blöcken 5 und 6 bitte **zuerst ein kurzer Entwurf mit Bild**, dann bauen
 
 ### G363: Die Einstellungen werden bei jedem Öffnen neu gebaut
 
+**baut Claude für Spock** (02.01.2027). Bitte hier nicht bauen.
+
 Spock und Grinsel finden das Fenster beide träge. Am Code gesehen:
 
 - „Schließen“ zerstört das Fenster (`settings.Settings.close`), der nächste Klick baut es von vorn.

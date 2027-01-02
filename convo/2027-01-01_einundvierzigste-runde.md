@@ -36,6 +36,8 @@ Spock hat zehn Meldungen zu `LITHOID2` markiert (im Protokoll: „10 markiert“
 
 ### G345: Jedes Fenster malt das ganze Werkzeug neu
 
+**baut Claude für Spock** (02.01.2027). Bitte hier nicht bauen.
+
 Aus Spocks Protokoll: Die Einstellungen brauchen vom Klick bis „offen“ rund 1,1 Sekunden, andere Fenster 0,2 bis 0,7 Sekunden. Davor steht jedes Mal eine Zeile „KI  Modelle: …“.
 
 - **Am Code gesehen:** Jedes Fenster ruft am Ende `app.apply_theme()`. Das färbt alle Tabellen, Texte und Fenster neu, auch die unsichtbaren, und ruft `_on_engines`. Gefragt wird die KI dabei nicht, die Zeile ist nur Lärm.
